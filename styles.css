@@ -1074,7 +1074,7 @@ section[id] {
    -------------------------------------------------------------------------- */
 .gallery {
   background: #fff;
-  padding: clamp(72px, 10vw, 120px) 0 clamp(64px, 8vw, 108px);
+  padding: clamp(84px, 8vw, 104px) 0 clamp(108px, 12vw, 140px);
   overflow-x: clip;
 }
 
@@ -1089,7 +1089,7 @@ section[id] {
 
 .gallery-head {
   width: min(1180px, calc(100% - 2 * var(--gutter)));
-  margin: 0 auto 28px;
+  margin: 0 auto 18px;
   text-align: center;
 }
 
@@ -1136,7 +1136,7 @@ section[id] {
 
 .gallery-stage {
   position: relative;
-  height: min(72vh, 680px);
+  height: min(60vh, 580px);
   perspective: 1100px;
   overflow: hidden;
   overflow-x: clip;
@@ -1150,9 +1150,9 @@ section[id] {
 
 .gallery-card {
   position: absolute;
-  top: 46%;
+  top: 48%;
   left: 50%;
-  width: min(62vw, 960px);
+  width: min(56vw, 960px);
   aspect-ratio: 16 / 9;
   padding: 0;
   border: 0;
@@ -1245,16 +1245,16 @@ section[id] {
   z-index: 2;
   opacity: 1;
   pointer-events: auto;
-  width: min(42vw, 620px);
+  width: min(34vw, 520px);
 }
 
 .gallery-card.is-prev {
-  transform: translate(calc(-50% - 58%), -50%) rotateY(-34deg);
+  transform: translate(calc(-50% - min(36vw, 520px)), -50%) rotateY(-34deg);
   transform-origin: 100% 50%;
 }
 
 .gallery-card.is-next {
-  transform: translate(calc(-50% + 58%), -50%) rotateY(34deg);
+  transform: translate(calc(-50% + min(36vw, 520px)), -50%) rotateY(34deg);
   transform-origin: 0% 50%;
 }
 
@@ -1265,7 +1265,7 @@ section[id] {
 
 .gallery-arrow {
   position: absolute;
-  top: 46%;
+  top: 48%;
   z-index: 6;
   width: 48px;
   height: 48px;
@@ -1287,7 +1287,7 @@ section[id] {
 .gallery-switcher {
   position: absolute;
   left: 50%;
-  bottom: 18px;
+  bottom: 22px;
   z-index: 7;
   display: flex;
   align-items: center;
@@ -1307,6 +1307,7 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .gallery-thumb {
@@ -2113,26 +2114,26 @@ body.has-float-nav {
   }
 
   .gallery-stage {
-    height: min(78vw, 420px);
-    min-height: 340px;
+    height: min(92vw, 460px);
+    min-height: 360px;
   }
 
   .gallery-card {
-    width: min(78vw, 420px);
+    width: min(74vw, 420px);
     border-radius: 18px;
   }
 
   .gallery-card.is-prev,
   .gallery-card.is-next {
-    width: min(52vw, 280px);
+    width: min(46vw, 240px);
   }
 
   .gallery-card.is-prev {
-    transform: translate(calc(-50% - 62%), -50%) rotateY(-34deg);
+    transform: translate(calc(-50% - 58vw), -50%) rotateY(-34deg);
   }
 
   .gallery-card.is-next {
-    transform: translate(calc(-50% + 62%), -50%) rotateY(34deg);
+    transform: translate(calc(-50% + 58vw), -50%) rotateY(34deg);
   }
 
   .gallery-arrow {
@@ -2146,26 +2147,32 @@ body.has-float-nav {
     max-width: none;
     gap: 10px;
     padding: 8px 10px;
-    overflow-x: auto;
-    scrollbar-width: none;
   }
 
-  .gallery-switcher::-webkit-scrollbar {
+  .gallery-thumbs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+  }
+
+  .gallery-thumbs::-webkit-scrollbar {
     display: none;
   }
 
   .gallery-thumb {
-    width: 56px;
-    height: 36px;
+    width: 48px;
+    height: 32px;
+    flex: none;
   }
 
   .gallery-switcher-meta {
+    flex: none;
     padding-left: 10px;
   }
 
   .gallery-switcher-meta strong {
-    max-width: 120px;
-    font-size: 12.5px;
+    max-width: 92px;
+    font-size: 12px;
   }
 }
 
@@ -2183,11 +2190,11 @@ body.has-float-nav {
   }
 
   .gallery-card.is-prev {
-    transform: translate(calc(-50% - 58%), -50%);
+    transform: translate(calc(-50% - min(36vw, 520px)), -50%);
   }
 
   .gallery-card.is-next {
-    transform: translate(calc(-50% + 58%), -50%);
+    transform: translate(calc(-50% + min(36vw, 520px)), -50%);
   }
 }
 
