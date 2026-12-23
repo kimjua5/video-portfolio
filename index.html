@@ -14,7 +14,33 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    document.documentElement.classList.add("motion-ready");
+    window.setTimeout(function () {
+      if (!window.__motionBooted) {
+        document.documentElement.classList.remove("motion-ready");
+      }
+    }, 1400);
+  </script>
+  <noscript>
+    <style>
+      .motion-ready [data-reveal],
+      .motion-ready .hero-kicker,
+      .motion-ready .hero-title span,
+      .motion-ready .hero-lead,
+      .motion-ready .hero-copy-right .btn,
+      .motion-ready .hero-stage,
+      .motion-ready .prompt-chip,
+      .motion-ready .select-frame,
+      .motion-ready .play-orb {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -85,6 +111,9 @@
         <!-- 실제 쇼릴이 없을 때 보이는 밝은 에디토리얼 플레이스홀더 -->
         <div class="hero-placeholder" aria-hidden="true">
           <div class="hero-glow"></div>
+          <div class="hero-wash hero-wash-a"></div>
+          <div class="hero-wash hero-wash-b"></div>
+          <div class="hero-wash hero-wash-c"></div>
           <div class="hero-stage">
             <div class="hero-stage-inner">
               <span class="hero-stage-label">SHOWREEL · 16:9</span>
@@ -148,7 +177,7 @@
           </article>
           <article class="stat-card">
             <span class="mono-label">수록 작업</span>
-            <strong>와이드 영상 3편 · 숏폼 2편</strong>
+            <strong>와이드 영상 <span class="stat-num" data-count="3">3</span>편 · 숏폼 <span class="stat-num" data-count="2">2</span>편</strong>
           </article>
           <article class="stat-card">
             <span class="mono-label">핵심 방향</span>
@@ -175,7 +204,8 @@
           </p>
         </div>
 
-        <div class="filter-row" role="tablist" aria-label="작업 형식 필터">
+        <div class="filter-row" id="worksFilter" role="tablist" aria-label="작업 형식 필터">
+          <span class="filter-pill" aria-hidden="true"></span>
           <button type="button" class="pill-tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
           <button type="button" class="pill-tab" data-filter="wide" role="tab" aria-selected="false">와이드 16:9</button>
           <button type="button" class="pill-tab" data-filter="short" role="tab" aria-selected="false">숏폼 9:16</button>
@@ -186,8 +216,9 @@
         <!-- W-01 대표 와이드 -->
         <article class="work-card is-wide" data-project-id="w-01" data-format="wide" id="widescreen-works">
           <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 01 상세 보기">
-            <div class="media-slot ratio-16-9 scene-w01">
+            <div class="media-slot ratio-16-9">
               <!-- 썸네일 교체 위치: assets/w-01.jpg -->
+              <span class="media-zoom scene-w01" aria-hidden="true"></span>
               <div class="media-hold" aria-hidden="true">
                 <span class="mono-label">콘셉트 프레임</span>
               </div>
@@ -197,6 +228,7 @@
                 <span>브랜드·제품</span>
               </div>
               <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <span class="play-pill" aria-hidden="true"><span></span></span>
             </div>
             <div class="work-meta">
               <div class="chip-row">
@@ -213,8 +245,9 @@
         <!-- W-02 -->
         <article class="work-card is-wide" data-project-id="w-02" data-format="wide">
           <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 02 상세 보기">
-            <div class="media-slot ratio-16-9 scene-w02">
+            <div class="media-slot ratio-16-9">
               <!-- 썸네일 교체 위치: assets/w-02.jpg -->
+              <span class="media-zoom scene-w02" aria-hidden="true"></span>
               <div class="media-hold" aria-hidden="true">
                 <span class="mono-label">콘셉트 프레임</span>
               </div>
@@ -224,6 +257,7 @@
                 <span>제품 콘셉트</span>
               </div>
               <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <span class="play-pill" aria-hidden="true"><span></span></span>
             </div>
             <div class="work-meta">
               <div class="chip-row">
@@ -239,8 +273,9 @@
         <!-- W-03 -->
         <article class="work-card is-wide" data-project-id="w-03" data-format="wide">
           <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 03 상세 보기">
-            <div class="media-slot ratio-16-9 scene-w03">
+            <div class="media-slot ratio-16-9">
               <!-- 썸네일 교체 위치: assets/w-03.jpg -->
+              <span class="media-zoom scene-w03" aria-hidden="true"></span>
               <div class="media-hold" aria-hidden="true">
                 <span class="mono-label">콘셉트 프레임</span>
               </div>
@@ -250,6 +285,7 @@
                 <span>브랜드 필름</span>
               </div>
               <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <span class="play-pill" aria-hidden="true"><span></span></span>
             </div>
             <div class="work-meta">
               <div class="chip-row">
@@ -265,8 +301,9 @@
         <!-- S-01 -->
         <article class="work-card is-short" data-project-id="s-01" data-format="short" id="shortform-works">
           <button type="button" class="work-card-btn" aria-label="숏폼 프로젝트 01 상세 보기">
-            <div class="media-slot ratio-9-16 scene-s01">
+            <div class="media-slot ratio-9-16">
               <!-- 썸네일 교체 위치: assets/s-01.jpg 또는 s-01.mp4 -->
+              <span class="media-zoom scene-s01" aria-hidden="true"></span>
               <div class="media-hold" aria-hidden="true">
                 <span class="mono-label">콘셉트 프레임</span>
               </div>
@@ -276,6 +313,7 @@
                 <span>00:15</span>
               </div>
               <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <span class="play-pill" aria-hidden="true"><span></span></span>
             </div>
             <div class="work-meta">
               <div class="chip-row">
@@ -291,8 +329,9 @@
         <!-- S-02 -->
         <article class="work-card is-short" data-project-id="s-02" data-format="short">
           <button type="button" class="work-card-btn" aria-label="숏폼 프로젝트 02 상세 보기">
-            <div class="media-slot ratio-9-16 scene-s02">
+            <div class="media-slot ratio-9-16">
               <!-- 썸네일 교체 위치: assets/s-02.jpg 또는 s-02.mp4 -->
+              <span class="media-zoom scene-s02" aria-hidden="true"></span>
               <div class="media-hold" aria-hidden="true">
                 <span class="mono-label">콘셉트 프레임</span>
               </div>
@@ -302,6 +341,7 @@
                 <span>00:30</span>
               </div>
               <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <span class="play-pill" aria-hidden="true"><span></span></span>
             </div>
             <div class="work-meta">
               <div class="chip-row">
@@ -619,8 +659,10 @@
                 FRAME ARCHIVE는 어떤 작업을 하나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>AI 기반 브랜드·제품 콘텐츠를 중심으로, 와이드 시네마틱 영상과 숏폼, 비주얼 디렉션을 함께 다룹니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>AI 기반 브랜드·제품 콘텐츠를 중심으로, 와이드 시네마틱 영상과 숏폼, 비주얼 디렉션을 함께 다룹니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -628,8 +670,10 @@
                 와이드 영상과 숏폼은 어떻게 다른가요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>와이드 16:9는 브랜드 무드와 제품 디테일을 가로 시네마틱으로 담고, 숏폼 9:16은 짧은 시간 안에 훅과 메시지를 전달합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>와이드 16:9는 브랜드 무드와 제품 디테일을 가로 시네마틱으로 담고, 숏폼 9:16은 짧은 시간 안에 훅과 메시지를 전달합니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -637,8 +681,10 @@
                 협업은 어떻게 시작하나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>이메일 또는 인스타그램으로 제품, 원하는 분위기, 활용 채널을 보내주시면 브리프를 정리한 뒤 비주얼 방향을 제안합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>이메일 또는 인스타그램으로 제품, 원하는 분위기, 활용 채널을 보내주시면 브리프를 정리한 뒤 비주얼 방향을 제안합니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -646,8 +692,10 @@
                 어떤 도구를 사용하나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>Adobe Photoshop, Illustrator, Premiere Pro, After Effects와 생성형 AI 이미지·영상 도구를 사용합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Adobe Photoshop, Illustrator, Premiere Pro, After Effects와 생성형 AI 이미지·영상 도구를 사용합니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -655,8 +703,10 @@
                 제작은 어떤 순서로 진행되나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>브리프 정리 → 비주얼 디렉션 → AI 제작과 후반 편집 → 납품 순으로 진행하며, 각 단계에서 제품의 매력과 메시지가 함께 남는지 확인합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>브리프 정리 → 비주얼 디렉션 → AI 제작과 후반 편집 → 납품 순으로 진행하며, 각 단계에서 제품의 매력과 메시지가 함께 남는지 확인합니다.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -681,6 +731,7 @@
 
   <!-- 히어로를 지난 뒤 나타나는 하단 플로팅 내비 -->
   <nav class="float-nav" id="floatNav" aria-label="빠른 섹션 이동" hidden>
+    <span class="float-nav-pill" aria-hidden="true"></span>
     <a href="#works">영상</a>
     <a href="#shortform-works">숏폼</a>
     <a href="#compare">비교</a>
