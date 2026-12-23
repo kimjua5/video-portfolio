@@ -769,7 +769,7 @@ section[id] {
 
 .shortform-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 220px));
+  grid-template-columns: repeat(3, minmax(0, 260px));
   gap: 18px;
 }
 
@@ -830,6 +830,10 @@ section[id] {
 
 .work-card.is-short .work-meta {
   padding-bottom: 12px;
+}
+
+.work-card.is-short .chip-row span {
+  white-space: nowrap;
 }
 
 .shortform-yt-link {
