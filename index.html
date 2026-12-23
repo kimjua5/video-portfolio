@@ -76,7 +76,7 @@
 
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴" hidden>
       <a href="#works">영상 작업</a>
-      <a href="#gallery">3D 갤러리</a>
+      <a href="#gallery">갤러리</a>
       <a href="#philosophy">제작 철학</a>
       <a href="#about">소개</a>
       <a href="#expertise">핵심 역량</a>
@@ -283,24 +283,38 @@
     </section>
 
     <!-- ================================================================
-         04. 스크롤 연동 3D 오비탈 갤러리
-         카드는 script.js 의 WORKS 배열에서 렌더링합니다.
+         04. Krea 스타일 커브드 가로 캐러셀
+         카드·썸네일은 script.js 의 WORKS 배열에서 렌더링합니다.
          ================================================================ -->
-    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-runway">
-        <div class="gallery-stage" id="galleryStage">
-          <div class="gallery-vignette" aria-hidden="true"></div>
-          <div class="gallery-scene" id="galleryScene">
-            <h2 id="gallery-title" class="gallery-title">
-              <span>프레임의 리듬</span>
-              <span>시선을 멈추다</span>
-            </h2>
-            <div class="gallery-ring" id="galleryRing"></div>
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="0">
+      <div class="gallery-head">
+        <h2 id="gallery-title" class="gallery-title">Every Frame</h2>
+        <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="갤러리 카테고리">
+          <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-gallery-tab="all">전체</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="0">침구 · 브랜드</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="1">일상 스토리</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="2">뷰티 · 커머셜</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="3">뷰티 디바이스</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="4">스킨케어</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="5">카페 필름</button>
+        </div>
+      </div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <button type="button" class="gallery-arrow gallery-arrow-prev" id="galleryPrev" aria-label="이전 작업">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div class="gallery-track" id="galleryTrack"></div>
+        <button type="button" class="gallery-arrow gallery-arrow-next" id="galleryNext" aria-label="다음 작업">
+          <span aria-hidden="true">›</span>
+        </button>
+
+        <div class="gallery-switcher" id="gallerySwitcher">
+          <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="작업 썸네일"></div>
+          <div class="gallery-switcher-meta">
+            <strong id="galleryActiveTitle">HAU 침구 브랜드 광고</strong>
+            <span id="galleryActiveIndex">01 / 06</span>
           </div>
-          <p class="gallery-caption" id="galleryCaption" aria-live="polite">
-            <span class="gallery-caption-title">작업을 눌러 영상을 재생하세요</span>
-            <span class="gallery-caption-meta">스크롤로 회전</span>
-          </p>
         </div>
       </div>
     </section>

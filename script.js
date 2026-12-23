@@ -3,7 +3,7 @@
    - 헤더 스크롤 상태 / 모바일 메뉴
    - 와이드 작업 데이터 렌더링, 필터, 상세 모달
    - 프리뷰 영상 IntersectionObserver 재생/일시정지
-   - 스크롤 연동 3D 오비탈 갤러리
+   - Krea 스타일 커브드 가로 캐러셀
    - FAQ 아코디언, 하단 플로팅 내비
    - 히어로 등장, 스크롤 리빌, 마이크로 인터랙션
 
@@ -123,8 +123,14 @@
   const widescreenBlock = document.getElementById("widescreen-works");
   const shortformBlock = document.getElementById("shortform-works");
   const gallery = document.getElementById("gallery");
-  const galleryRing = document.getElementById("galleryRing");
-  const galleryCaption = document.getElementById("galleryCaption");
+  const galleryStage = document.getElementById("galleryStage");
+  const galleryTrack = document.getElementById("galleryTrack");
+  const galleryTabs = document.getElementById("galleryTabs");
+  const galleryThumbs = document.getElementById("galleryThumbs");
+  const galleryPrev = document.getElementById("galleryPrev");
+  const galleryNext = document.getElementById("galleryNext");
+  const galleryActiveTitle = document.getElementById("galleryActiveTitle");
+  const galleryActiveIndex = document.getElementById("galleryActiveIndex");
 
   const modal = document.getElementById("projectModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
@@ -216,7 +222,7 @@
   };
 
   const pausePreviewVideos = () => {
-    document.querySelectorAll(".preview-video").forEach((video) => {
+    document.querySelectorAll(".preview-video, .gallery-preview").forEach((video) => {
       video.pause();
     });
   };
@@ -227,6 +233,7 @@
       const visible = rect.bottom > 0 && rect.top < window.innerHeight;
       if (visible) video.play().catch(() => {});
     });
+    if (typeof resumeGalleryPreview === "function") resumeGalleryPreview();
   };
 
   const renderExternalSlot = (work) => {
@@ -388,135 +395,223 @@
     syncFloatNavPill();
   };
 
-  const renderGallery = () => {
-    if (!galleryRing) return;
+  let galleryIndex = 0;
+  let galleryTabMode = "all";
+  let galleryInView = false;
+  let resumeGalleryPreview = () => {};
 
-    galleryRing.innerHTML = WORKS.map((work, index) => `
-      <button
-        type="button"
+  const wrapIndex = (index) => (index + WORKS.length) % WORKS.length;
+
+  const renderGallery = () => {
+    if (!galleryTrack || !galleryThumbs) return;
+
+    galleryTrack.innerHTML = WORKS.map((work, index) => `
+      <article
         class="gallery-card"
+        data-index="${index}"
         data-project-id="${work.id}"
-        style="--i: ${index}"
         aria-label="${work.title} 영상 재생, ${work.duration}"
       >
         <img src="${work.poster}" alt="${work.title}" />
-        <span class="gallery-card-caption">
-          <strong>${work.title}</strong>
-          <span>${work.duration}</span>
-        </span>
+        <video
+          class="gallery-preview"
+          src="${work.preview}"
+          poster="${work.poster}"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="gallery-card-tint" aria-hidden="true"></div>
+        <div class="gallery-card-pills">
+          <span>${work.code}</span>
+          <span>${work.title} · ${work.duration}</span>
+        </div>
+      </article>
+    `).join("");
+
+    galleryThumbs.innerHTML = WORKS.map((work, index) => `
+      <button
+        type="button"
+        class="gallery-thumb"
+        data-index="${index}"
+        aria-label="${work.title} 보기"
+      >
+        <img src="${work.poster}" alt="" />
       </button>
     `).join("");
   };
 
-  const bindGalleryCards = () => {
-    document.querySelectorAll(".gallery-card[data-project-id]").forEach((card) => {
-      const workId = card.getAttribute("data-project-id");
-      if (!workId) return;
-      card.addEventListener("click", () => openModal(workId, card));
+  const setGalleryTab = (mode) => {
+    galleryTabMode = mode;
+    if (!galleryTabs) return;
+    galleryTabs.querySelectorAll(".gallery-tab").forEach((tab) => {
+      const active = tab.getAttribute("data-gallery-tab") === String(mode);
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
     });
   };
 
-  const setGalleryCaption = (work) => {
-    if (!galleryCaption || !work) return;
-    const titleEl = galleryCaption.querySelector(".gallery-caption-title");
-    const metaEl = galleryCaption.querySelector(".gallery-caption-meta");
-    if (titleEl) titleEl.textContent = work.title;
-    if (metaEl) metaEl.textContent = work.duration;
+  const pauseGalleryVideos = () => {
+    document.querySelectorAll(".gallery-preview").forEach((video) => {
+      video.pause();
+      video.classList.remove("is-ready");
+    });
   };
 
-  const initGalleryOrbit = () => {
-    if (!gallery || !galleryRing) return;
+  const playCenterPreview = () => {
+    pauseGalleryVideos();
+    if (!galleryInView || (modal && !modal.hidden)) return;
+    const card = galleryTrack ? galleryTrack.querySelector(`.gallery-card[data-index="${galleryIndex}"]`) : null;
+    const video = card ? card.querySelector(".gallery-preview") : null;
+    if (!video) return;
+    const markReady = () => video.classList.add("is-ready");
+    video.addEventListener("playing", markReady, { once: true });
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(markReady).catch(() => {});
+    }
+  };
 
-    const cards = Array.from(galleryRing.querySelectorAll(".gallery-card"));
-    if (!cards.length) return;
+  resumeGalleryPreview = () => {
+    playCenterPreview();
+  };
 
-    if (reduceMotion) {
-      gallery.classList.add("is-static");
-      cards.forEach((card) => {
-        card.style.opacity = "1";
-        card.style.pointerEvents = "auto";
-        card.classList.remove("is-front");
+  const applyGalleryState = () => {
+    if (!galleryTrack) return;
+    const prev = wrapIndex(galleryIndex - 1);
+    const next = wrapIndex(galleryIndex + 1);
+
+    galleryTrack.querySelectorAll(".gallery-card").forEach((card) => {
+      const index = Number(card.getAttribute("data-index"));
+      card.classList.toggle("is-center", index === galleryIndex);
+      card.classList.toggle("is-prev", index === prev);
+      card.classList.toggle("is-next", index === next);
+      card.setAttribute("aria-hidden", index === galleryIndex || index === prev || index === next ? "false" : "true");
+    });
+
+    if (galleryThumbs) {
+      galleryThumbs.querySelectorAll(".gallery-thumb").forEach((thumb) => {
+        thumb.classList.toggle("is-active", Number(thumb.getAttribute("data-index")) === galleryIndex);
       });
-      setGalleryCaption(WORKS[0]);
-      return;
     }
 
-    const STEP = 360 / WORKS.length;
-    const LERP = 0.085;
-    let currentAngle = 0;
-    let targetAngle = 0;
-    let rafId = 0;
-    let running = false;
+    const work = WORKS[galleryIndex];
+    if (galleryActiveTitle) galleryActiveTitle.textContent = work.title;
+    if (galleryActiveIndex) {
+      galleryActiveIndex.textContent = `${String(galleryIndex + 1).padStart(2, "0")} / ${String(WORKS.length).padStart(2, "0")}`;
+    }
 
-    const readProgress = () => {
-      const rect = gallery.getBoundingClientRect();
-      const runway = Math.max(1, gallery.offsetHeight - window.innerHeight);
-      const scrolled = Math.min(runway, Math.max(0, -rect.top));
-      return scrolled / runway;
-    };
+    playCenterPreview();
+  };
 
-    const applyOrbit = (angle) => {
-      galleryRing.style.transform = `rotateX(-4deg) rotateY(${-angle}deg)`;
+  const goToGallery = (index, tabMode) => {
+    galleryIndex = wrapIndex(index);
+    if (tabMode !== undefined) setGalleryTab(tabMode);
+    else setGalleryTab(String(galleryIndex));
+    applyGalleryState();
+  };
 
-      let frontIndex = 0;
-      let frontScore = -Infinity;
+  const initGalleryCarousel = () => {
+    if (!gallery || !galleryTrack) return;
 
-      cards.forEach((card, index) => {
-        const world = ((index * STEP - angle) % 360 + 360) % 360;
-        const signed = world > 180 ? world - 360 : world;
-        const facing = Math.cos((signed * Math.PI) / 180);
-        const depth = (facing + 1) / 2;
-        const opacity = facing > 0.18
-          ? 0.72 + facing * 0.28
-          : Math.max(0.08, 0.22 + facing * 0.18);
+    applyGalleryState();
 
-        card.style.opacity = opacity.toFixed(3);
-        card.style.pointerEvents = facing > 0.12 ? "auto" : "none";
-        card.classList.toggle("is-front", facing > 0.86);
-        card.setAttribute("aria-hidden", facing > 0.12 ? "false" : "true");
-
-        if (facing > frontScore) {
-          frontScore = facing;
-          frontIndex = index;
-        }
-
-        card.style.filter = facing < 0.2 ? `saturate(${0.72 + depth * 0.28})` : "none";
+    if (galleryTabs) {
+      galleryTabs.querySelectorAll(".gallery-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const value = tab.getAttribute("data-gallery-tab");
+          if (value === "all") {
+            goToGallery(galleryIndex, "all");
+            return;
+          }
+          goToGallery(Number(value), value);
+        });
       });
+    }
 
-      setGalleryCaption(WORKS[frontIndex]);
-    };
+    if (galleryPrev) galleryPrev.addEventListener("click", () => goToGallery(galleryIndex - 1));
+    if (galleryNext) galleryNext.addEventListener("click", () => goToGallery(galleryIndex + 1));
 
-    const tick = () => {
-      targetAngle = readProgress() * 360;
-      currentAngle += (targetAngle - currentAngle) * LERP;
-      if (Math.abs(targetAngle - currentAngle) < 0.02) currentAngle = targetAngle;
-      applyOrbit(currentAngle);
-      rafId = window.requestAnimationFrame(tick);
-    };
+    if (galleryThumbs) {
+      galleryThumbs.querySelectorAll(".gallery-thumb").forEach((thumb) => {
+        thumb.addEventListener("click", () => goToGallery(Number(thumb.getAttribute("data-index"))));
+      });
+    }
 
-    const start = () => {
-      if (running) return;
-      running = true;
-      rafId = window.requestAnimationFrame(tick);
-    };
+    galleryTrack.querySelectorAll(".gallery-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (suppressCardClick) {
+          suppressCardClick = false;
+          return;
+        }
+        const index = Number(card.getAttribute("data-index"));
+        if (index === galleryIndex) {
+          openModal(card.getAttribute("data-project-id"), card);
+          return;
+        }
+        if (card.classList.contains("is-prev") || card.classList.contains("is-next")) {
+          goToGallery(index);
+        }
+      });
+    });
 
-    const stop = () => {
-      running = false;
-      if (rafId) window.cancelAnimationFrame(rafId);
-      rafId = 0;
-    };
+    gallery.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToGallery(galleryIndex - 1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToGallery(galleryIndex + 1);
+      }
+    });
 
-    applyOrbit(0);
-    start();
-    window.addEventListener("pagehide", stop, { once: true });
+    const swipeTarget = galleryStage || gallery;
+    let swipeX = 0;
+    let swiping = false;
+    let suppressCardClick = false;
+    swipeTarget.addEventListener("pointerdown", (event) => {
+      if (event.target.closest(".gallery-arrow, .gallery-switcher, .gallery-tabs")) return;
+      swiping = true;
+      swipeX = event.clientX;
+    });
+    swipeTarget.addEventListener("pointerup", (event) => {
+      if (!swiping) return;
+      swiping = false;
+      const delta = event.clientX - swipeX;
+      if (Math.abs(delta) < 42) return;
+      suppressCardClick = true;
+      if (delta < 0) goToGallery(galleryIndex + 1);
+      else goToGallery(galleryIndex - 1);
+    });
+    swipeTarget.addEventListener("pointercancel", () => {
+      swiping = false;
+    });
+
+    if ("IntersectionObserver" in window) {
+      const galleryObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            galleryInView = entry.isIntersecting;
+            if (galleryInView) playCenterPreview();
+            else pauseGalleryVideos();
+          });
+        },
+        { threshold: 0.28 }
+      );
+      galleryObserver.observe(gallery);
+    } else {
+      galleryInView = true;
+      playCenterPreview();
+    }
   };
 
   renderWorks();
   bindWorkCards();
   bindPreviewObserver();
   renderGallery();
-  bindGalleryCards();
-  initGalleryOrbit();
+  initGalleryCarousel();
 
   const openHeroShowreel = (event) => {
     if (event) event.preventDefault();
