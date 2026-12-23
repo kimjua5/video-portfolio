@@ -3,7 +3,7 @@
    - 헤더 스크롤 상태 / 모바일 메뉴
    - 와이드 작업 데이터 렌더링, 필터, 상세 모달
    - 프리뷰 영상 IntersectionObserver 재생/일시정지
-   - 비포·애프터 드래그 슬라이더 (마우스 + 터치)
+   - Krea 스타일 커브드 가로 캐러셀
    - FAQ 아코디언, 하단 플로팅 내비
    - 히어로 등장, 스크롤 리빌, 마이크로 인터랙션
 
@@ -109,24 +109,6 @@
 
   const HERO_WORK_ID = "work-4";
 
-  const PRESETS = {
-    concept: {
-      beforeClass: "scene-before-concept",
-      afterClass: "scene-after-concept",
-      caption: "콘셉트 스케치를 시네마틱 브랜드 프레임으로 확장합니다. 핸들을 드래그해 전후를 비교해 보세요."
-    },
-    still: {
-      beforeClass: "scene-before-still",
-      afterClass: "scene-after-still",
-      caption: "정지 스틸을 움직임이 느껴지는 모션 프레임으로 확장합니다. 핸들을 드래그해 전후를 비교해 보세요."
-    },
-    prompt: {
-      beforeClass: "scene-before-prompt",
-      afterClass: "scene-after-prompt",
-      caption: "프롬프트 문장을 룩북 톤의 완성 화면으로 옮깁니다. 핸들을 드래그해 전후를 비교해 보세요."
-    }
-  };
-
   const body = document.body;
   const header = document.querySelector(".site-header");
   const menuBtn = document.getElementById("menuBtn");
@@ -140,6 +122,15 @@
   const worksGrid = document.getElementById("worksGrid");
   const widescreenBlock = document.getElementById("widescreen-works");
   const shortformBlock = document.getElementById("shortform-works");
+  const gallery = document.getElementById("gallery");
+  const galleryStage = document.getElementById("galleryStage");
+  const galleryTrack = document.getElementById("galleryTrack");
+  const galleryTabs = document.getElementById("galleryTabs");
+  const galleryThumbs = document.getElementById("galleryThumbs");
+  const galleryPrev = document.getElementById("galleryPrev");
+  const galleryNext = document.getElementById("galleryNext");
+  const galleryActiveTitle = document.getElementById("galleryActiveTitle");
+  const galleryActiveIndex = document.getElementById("galleryActiveIndex");
 
   const modal = document.getElementById("projectModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
@@ -231,7 +222,7 @@
   };
 
   const pausePreviewVideos = () => {
-    document.querySelectorAll(".preview-video").forEach((video) => {
+    document.querySelectorAll(".preview-video, .gallery-preview").forEach((video) => {
       video.pause();
     });
   };
@@ -242,6 +233,7 @@
       const visible = rect.bottom > 0 && rect.top < window.innerHeight;
       if (visible) video.play().catch(() => {});
     });
+    if (typeof resumeGalleryPreview === "function") resumeGalleryPreview();
   };
 
   const renderExternalSlot = (work) => {
@@ -403,9 +395,223 @@
     syncFloatNavPill();
   };
 
+  let galleryIndex = 0;
+  let galleryTabMode = "all";
+  let galleryInView = false;
+  let resumeGalleryPreview = () => {};
+
+  const wrapIndex = (index) => (index + WORKS.length) % WORKS.length;
+
+  const renderGallery = () => {
+    if (!galleryTrack || !galleryThumbs) return;
+
+    galleryTrack.innerHTML = WORKS.map((work, index) => `
+      <article
+        class="gallery-card"
+        data-index="${index}"
+        data-project-id="${work.id}"
+        aria-label="${work.title} 영상 재생, ${work.duration}"
+      >
+        <img src="${work.poster}" alt="${work.title}" />
+        <video
+          class="gallery-preview"
+          src="${work.preview}"
+          poster="${work.poster}"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <div class="gallery-card-tint" aria-hidden="true"></div>
+        <div class="gallery-card-pills">
+          <span>${work.code}</span>
+          <span>${work.title} · ${work.duration}</span>
+        </div>
+      </article>
+    `).join("");
+
+    galleryThumbs.innerHTML = WORKS.map((work, index) => `
+      <button
+        type="button"
+        class="gallery-thumb"
+        data-index="${index}"
+        aria-label="${work.title} 보기"
+      >
+        <img src="${work.poster}" alt="" />
+      </button>
+    `).join("");
+  };
+
+  const setGalleryTab = (mode) => {
+    galleryTabMode = mode;
+    if (!galleryTabs) return;
+    galleryTabs.querySelectorAll(".gallery-tab").forEach((tab) => {
+      const active = tab.getAttribute("data-gallery-tab") === String(mode);
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+  };
+
+  const pauseGalleryVideos = () => {
+    document.querySelectorAll(".gallery-preview").forEach((video) => {
+      video.pause();
+      video.classList.remove("is-ready");
+    });
+  };
+
+  const playCenterPreview = () => {
+    pauseGalleryVideos();
+    if (!galleryInView || (modal && !modal.hidden)) return;
+    const card = galleryTrack ? galleryTrack.querySelector(`.gallery-card[data-index="${galleryIndex}"]`) : null;
+    const video = card ? card.querySelector(".gallery-preview") : null;
+    if (!video) return;
+    const markReady = () => video.classList.add("is-ready");
+    video.addEventListener("playing", markReady, { once: true });
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(markReady).catch(() => {});
+    }
+  };
+
+  resumeGalleryPreview = () => {
+    playCenterPreview();
+  };
+
+  const applyGalleryState = () => {
+    if (!galleryTrack) return;
+    const prev = wrapIndex(galleryIndex - 1);
+    const next = wrapIndex(galleryIndex + 1);
+
+    galleryTrack.querySelectorAll(".gallery-card").forEach((card) => {
+      const index = Number(card.getAttribute("data-index"));
+      card.classList.toggle("is-center", index === galleryIndex);
+      card.classList.toggle("is-prev", index === prev);
+      card.classList.toggle("is-next", index === next);
+      card.setAttribute("aria-hidden", index === galleryIndex || index === prev || index === next ? "false" : "true");
+    });
+
+    if (galleryThumbs) {
+      galleryThumbs.querySelectorAll(".gallery-thumb").forEach((thumb) => {
+        thumb.classList.toggle("is-active", Number(thumb.getAttribute("data-index")) === galleryIndex);
+      });
+    }
+
+    const work = WORKS[galleryIndex];
+    if (galleryActiveTitle) galleryActiveTitle.textContent = work.title;
+    if (galleryActiveIndex) {
+      galleryActiveIndex.textContent = `${String(galleryIndex + 1).padStart(2, "0")} / ${String(WORKS.length).padStart(2, "0")}`;
+    }
+
+    playCenterPreview();
+  };
+
+  const goToGallery = (index, tabMode) => {
+    galleryIndex = wrapIndex(index);
+    if (tabMode !== undefined) setGalleryTab(tabMode);
+    else setGalleryTab(String(galleryIndex));
+    applyGalleryState();
+  };
+
+  const initGalleryCarousel = () => {
+    if (!gallery || !galleryTrack) return;
+
+    applyGalleryState();
+
+    if (galleryTabs) {
+      galleryTabs.querySelectorAll(".gallery-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const value = tab.getAttribute("data-gallery-tab");
+          if (value === "all") {
+            goToGallery(galleryIndex, "all");
+            return;
+          }
+          goToGallery(Number(value), value);
+        });
+      });
+    }
+
+    if (galleryPrev) galleryPrev.addEventListener("click", () => goToGallery(galleryIndex - 1));
+    if (galleryNext) galleryNext.addEventListener("click", () => goToGallery(galleryIndex + 1));
+
+    if (galleryThumbs) {
+      galleryThumbs.querySelectorAll(".gallery-thumb").forEach((thumb) => {
+        thumb.addEventListener("click", () => goToGallery(Number(thumb.getAttribute("data-index"))));
+      });
+    }
+
+    galleryTrack.querySelectorAll(".gallery-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        if (suppressCardClick) {
+          suppressCardClick = false;
+          return;
+        }
+        const index = Number(card.getAttribute("data-index"));
+        if (index === galleryIndex) {
+          openModal(card.getAttribute("data-project-id"), card);
+          return;
+        }
+        if (card.classList.contains("is-prev") || card.classList.contains("is-next")) {
+          goToGallery(index);
+        }
+      });
+    });
+
+    gallery.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToGallery(galleryIndex - 1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToGallery(galleryIndex + 1);
+      }
+    });
+
+    const swipeTarget = galleryStage || gallery;
+    let swipeX = 0;
+    let swiping = false;
+    let suppressCardClick = false;
+    swipeTarget.addEventListener("pointerdown", (event) => {
+      if (event.target.closest(".gallery-arrow, .gallery-switcher, .gallery-tabs")) return;
+      swiping = true;
+      swipeX = event.clientX;
+    });
+    swipeTarget.addEventListener("pointerup", (event) => {
+      if (!swiping) return;
+      swiping = false;
+      const delta = event.clientX - swipeX;
+      if (Math.abs(delta) < 42) return;
+      suppressCardClick = true;
+      if (delta < 0) goToGallery(galleryIndex + 1);
+      else goToGallery(galleryIndex - 1);
+    });
+    swipeTarget.addEventListener("pointercancel", () => {
+      swiping = false;
+    });
+
+    if ("IntersectionObserver" in window) {
+      const galleryObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            galleryInView = entry.isIntersecting;
+            if (galleryInView) playCenterPreview();
+            else pauseGalleryVideos();
+          });
+        },
+        { threshold: 0.28 }
+      );
+      galleryObserver.observe(gallery);
+    } else {
+      galleryInView = true;
+      playCenterPreview();
+    }
+  };
+
   renderWorks();
   bindWorkCards();
   bindPreviewObserver();
+  renderGallery();
+  initGalleryCarousel();
 
   const openHeroShowreel = (event) => {
     if (event) event.preventDefault();
@@ -470,7 +676,6 @@
     ".center-head",
     ".stat-card",
     ".work-card",
-    ".compare-stage-wrap",
     ".soft-card",
     ".about-visual",
     ".about-copy",
@@ -660,134 +865,6 @@
     }
   });
 
-  const stage = document.getElementById("compareStage");
-  const beforeLayer = document.getElementById("compareBefore");
-  const afterLayer = document.getElementById("compareAfter");
-  const handle = document.getElementById("compareHandle");
-  const caption = document.getElementById("compareCaption");
-  const presetTabs = Array.from(document.querySelectorAll(".compare .pill-tab"));
-
-  let sliderValue = 50;
-  let dragging = false;
-  let nudgeRaf = 0;
-  let nudgePlayed = false;
-  let nudgeCancelled = false;
-
-  const setSlider = (value) => {
-    sliderValue = Math.min(100, Math.max(0, value));
-    if (beforeLayer) beforeLayer.style.width = `${sliderValue}%`;
-    if (handle) {
-      handle.style.left = `${sliderValue}%`;
-      handle.setAttribute("aria-valuenow", String(Math.round(sliderValue)));
-    }
-  };
-
-  const valueFromPointer = (clientX) => {
-    if (!stage) return sliderValue;
-    const rect = stage.getBoundingClientRect();
-    return ((clientX - rect.left) / rect.width) * 100;
-  };
-
-  const cancelNudge = () => {
-    nudgeCancelled = true;
-    if (nudgeRaf) window.cancelAnimationFrame(nudgeRaf);
-    nudgeRaf = 0;
-    if (stage) stage.classList.remove("is-nudging");
-  };
-
-  const playNudge = () => {
-    if (!stage || nudgePlayed || nudgeCancelled || reduceMotion) return;
-    nudgePlayed = true;
-    stage.classList.add("is-nudging");
-    const start = performance.now();
-    const duration = 1700;
-
-    const tick = (now) => {
-      if (nudgeCancelled) return;
-      const t = Math.min(1, (now - start) / duration);
-      const wave = Math.sin(t * Math.PI * 2) * (1 - t) * 12;
-      setSlider(50 + wave);
-      if (t < 1) {
-        nudgeRaf = window.requestAnimationFrame(tick);
-      } else {
-        setSlider(50);
-        stage.classList.remove("is-nudging");
-      }
-    };
-
-    nudgeRaf = window.requestAnimationFrame(tick);
-  };
-
-  if (stage && handle) {
-    const onPointerMove = (event) => {
-      if (!dragging) return;
-      setSlider(valueFromPointer(event.clientX));
-    };
-
-    const stopDrag = () => {
-      dragging = false;
-    };
-
-    stage.addEventListener("pointerdown", (event) => {
-      cancelNudge();
-      dragging = true;
-      stage.setPointerCapture(event.pointerId);
-      setSlider(valueFromPointer(event.clientX));
-    });
-    stage.addEventListener("pointermove", onPointerMove);
-    stage.addEventListener("pointerup", stopDrag);
-    stage.addEventListener("pointercancel", stopDrag);
-
-    handle.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") cancelNudge();
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setSlider(sliderValue - 4);
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setSlider(sliderValue + 4);
-      }
-    });
-
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      const compareObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            playNudge();
-            compareObserver.disconnect();
-          });
-        },
-        { threshold: 0.45 }
-      );
-      compareObserver.observe(stage);
-    }
-  }
-
-  presetTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const preset = tab.getAttribute("data-preset");
-      const data = PRESETS[preset];
-      if (!data || !stage) return;
-
-      presetTabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-
-      stage.setAttribute("data-preset", preset);
-      if (beforeLayer) beforeLayer.className = `compare-layer compare-before ${data.beforeClass}`;
-      if (afterLayer) afterLayer.className = `compare-layer compare-after ${data.afterClass}`;
-      if (caption) caption.textContent = data.caption;
-      cancelNudge();
-      setSlider(50);
-    });
-  });
-
-  setSlider(50);
-
   document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       const expanded = trigger.getAttribute("aria-expanded") === "true";
@@ -805,7 +882,7 @@
   });
 
   const navLinks = Array.from(document.querySelectorAll(".site-nav a, .float-nav a"));
-  const sections = ["works", "shortform-works", "compare", "about", "contact"]
+  const sections = ["works", "shortform-works", "gallery", "about", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
