@@ -122,7 +122,6 @@
   const floatNav = document.getElementById("floatNav");
   const hero = document.getElementById("hero");
   const heroVideo = document.getElementById("heroVideo");
-  const heroPlayBtn = document.getElementById("heroPlayBtn");
   const heroMedia = document.getElementById("heroMedia");
   const worksGrid = document.getElementById("worksGrid");
   const widescreenBlock = document.getElementById("widescreen-works");
@@ -363,12 +362,8 @@
 
   const openHeroShowreel = (event) => {
     if (event) event.preventDefault();
-    openModal(HERO_WORK_ID, heroPlayBtn || heroVideo);
+    openModal(HERO_WORK_ID, heroVideo);
   };
-
-  if (heroPlayBtn) {
-    heroPlayBtn.addEventListener("click", openHeroShowreel);
-  }
 
   if (heroMedia) {
     heroMedia.addEventListener("click", openHeroShowreel);

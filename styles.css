@@ -355,51 +355,6 @@ section[id] {
     radial-gradient(ellipse at center, transparent 46%, rgba(255, 255, 255, 0.16) 100%);
 }
 
-.hero-play-btn {
-  position: absolute;
-  top: 42%;
-  left: 50%;
-  z-index: 5;
-  transform: translate(-50%, -50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 0 18px 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--ink);
-  font-size: 0.88rem;
-  font-weight: 600;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--glass-shadow);
-}
-
-.hero-play-btn:hover {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.hero-play-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #22c55e;
-  position: relative;
-}
-
-.hero-play-icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 52%;
-  transform: translate(-40%, -50%);
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 8px solid white;
-}
-
 .hero-placeholder {
   z-index: 0;
   background:
@@ -480,65 +435,6 @@ section[id] {
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-
-.hero-ui {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.prompt-chip {
-  position: absolute;
-  top: 28%;
-  left: 38%;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 600;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--glass-shadow);
-}
-
-.prompt-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #ff4d8d;
-}
-
-.select-frame {
-  position: absolute;
-  top: 32%;
-  left: 48%;
-  width: min(24vw, 260px);
-  height: min(16vw, 150px);
-  border: 1.5px solid rgba(17, 17, 17, 0.28);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(2px);
-}
-
-.handle {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: var(--white);
-  border: 1px solid rgba(17, 17, 17, 0.22);
-  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.08);
-}
-
-.handle.tl { top: -4px; left: -4px; }
-.handle.tr { top: -4px; right: -4px; }
-.handle.bl { bottom: -4px; left: -4px; }
-.handle.br { bottom: -4px; right: -4px; }
 
 .hero-copy {
   position: absolute;
@@ -1659,14 +1555,6 @@ body.has-float-nav {
     justify-self: start;
   }
 
-  .hero-ui {
-    display: none;
-  }
-
-  .hero-play-btn {
-    top: 36%;
-  }
-
   .works-grid,
   .shortform-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1705,10 +1593,6 @@ body.has-float-nav {
   .works-grid,
   .shortform-grid {
     grid-template-columns: 1fr;
-  }
-
-  .hero-play-btn {
-    top: 32%;
   }
 
   .compare-stage {
