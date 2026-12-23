@@ -14,6 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -65,25 +66,25 @@
   <main id="main-content">
     <!-- ================================================================
          01. 히어로 쇼릴
-         영상 교체: assets/showreel.mp4 를 넣고 아래 video > source 주석을 해제하세요.
-         포스터 이미지: assets/showreel-poster.jpg
+         루프: assets/videos/hero-loop.mp4 (Video #4)
+         포스터: assets/videos/poster-4.jpg
+         클릭 시 모달에서 assets/videos/work-4.mp4 를 소리와 함께 재생합니다.
          ================================================================ -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-media">
+      <div class="hero-media" id="heroMedia">
         <video
           class="hero-video"
           id="heroVideo"
+          src="assets/videos/hero-loop.mp4"
+          poster="assets/videos/poster-4.jpg"
           autoplay
           muted
           loop
           playsinline
-          poster=""
-          aria-hidden="true"
-        >
-          <!-- <source src="./assets/showreel.mp4" type="video/mp4" /> -->
-        </video>
-        <!-- 실제 쇼릴이 없을 때 보이는 밝은 에디토리얼 플레이스홀더 -->
-        <div class="hero-placeholder" aria-hidden="true">
+          preload="auto"
+          aria-label="뷰티 디바이스 커머셜 쇼릴 루프"
+        ></video>
+        <div class="hero-placeholder" id="heroPlaceholder" hidden aria-hidden="true">
           <div class="hero-glow"></div>
           <div class="hero-stage">
             <div class="hero-stage-inner">
@@ -93,6 +94,7 @@
           <div class="hero-grain"></div>
           <div class="hero-vignette"></div>
         </div>
+        <div class="hero-video-scrim" aria-hidden="true"></div>
       </div>
 
       <!-- Krea 스타일 UI 오버레이: 선택 프레임 + 프롬프트 칩 -->
@@ -107,10 +109,17 @@
           <span class="handle bl"></span>
           <span class="handle br"></span>
         </div>
-        <div class="play-orb">
-          <span></span>
-        </div>
       </div>
+
+      <button
+        type="button"
+        class="hero-play-btn"
+        id="heroPlayBtn"
+        aria-label="뷰티 디바이스 커머셜 쇼릴 전체 영상 재생"
+      >
+        <span class="hero-play-icon" aria-hidden="true"></span>
+        <span>쇼릴 재생</span>
+      </button>
 
       <div class="hero-copy">
         <div class="hero-copy-left">
@@ -148,7 +157,7 @@
           </article>
           <article class="stat-card">
             <span class="mono-label">수록 작업</span>
-            <strong>와이드 영상 3편 · 숏폼 2편</strong>
+            <strong>와이드 영상 6편 · 숏폼 준비 중</strong>
           </article>
           <article class="stat-card">
             <span class="mono-label">핵심 방향</span>
@@ -160,8 +169,8 @@
 
     <!-- ================================================================
          03. 작업 쇼케이스
-         썸네일 교체: 각 .media-slot 안에 <img> 또는 <video>를 넣으면 됩니다.
-         예) <img src="./assets/w-01.jpg" alt="W-01 썸네일" />
+         와이드 카드는 script.js 의 WORKS 배열에서 렌더링합니다.
+         제목·설명·외부 링크는 그 배열만 수정하면 됩니다.
          ================================================================ -->
     <section class="section works" id="works" aria-labelledby="works-title">
       <div class="container">
@@ -171,7 +180,7 @@
             <span>하나의 아카이브</span>
           </h2>
           <p class="split-desc">
-            브랜드와 제품의 분위기, 디테일, 메시지를 가로형 시네마틱 비율과 세로형 숏폼으로 구성한 개인 영상 아카이브입니다. 카드를 누르면 상세를 볼 수 있고, 길게 누르면 콘셉트 프레임을 확인할 수 있습니다.
+            브랜드와 제품의 분위기, 디테일, 메시지를 가로형 시네마틱 비율과 세로형 숏폼으로 구성한 개인 영상 아카이브입니다. 와이드 카드를 누르면 전체 영상을 재생합니다.
           </p>
         </div>
 
@@ -182,137 +191,83 @@
         </div>
       </div>
 
-      <div class="works-rail" id="worksRail">
-        <!-- W-01 대표 와이드 -->
-        <article class="work-card is-wide" data-project-id="w-01" data-format="wide" id="widescreen-works">
-          <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 01 상세 보기">
-            <div class="media-slot ratio-16-9 scene-w01">
-              <!-- 썸네일 교체 위치: assets/w-01.jpg -->
-              <div class="media-hold" aria-hidden="true">
-                <span class="mono-label">콘셉트 프레임</span>
-              </div>
-              <div class="media-chips">
-                <span>W-01</span>
-                <span>16:9</span>
-                <span>브랜드·제품</span>
-              </div>
-              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>AI 영상 제작</span>
-                <span>비주얼 디렉션</span>
-                <span>후반 편집</span>
-              </div>
-              <h3>브랜드·제품 필름</h3>
-              <p>제품의 핵심 특징과 브랜드 무드를 정돈된 구도·조명·질감으로 담아낸 대표 가로형 AI 영상 프로젝트입니다.</p>
-            </div>
-          </button>
-        </article>
+      <div class="container works-block" id="widescreen-works">
+        <div class="works-block-head">
+          <p class="mono-label">WIDESCREEN · 16:9</p>
+          <h3 class="works-block-title">와이드스크린 작업</h3>
+        </div>
+        <div class="works-grid" id="worksGrid" data-format="wide"></div>
+      </div>
 
-        <!-- W-02 -->
-        <article class="work-card is-wide" data-project-id="w-02" data-format="wide">
-          <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 02 상세 보기">
-            <div class="media-slot ratio-16-9 scene-w02">
-              <!-- 썸네일 교체 위치: assets/w-02.jpg -->
-              <div class="media-hold" aria-hidden="true">
-                <span class="mono-label">콘셉트 프레임</span>
-              </div>
-              <div class="media-chips">
-                <span>W-02</span>
-                <span>16:9</span>
-                <span>제품 콘셉트</span>
-              </div>
-              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>AI 이미지·영상</span>
-                <span>제품 스토리텔링</span>
-              </div>
-              <h3>제품 콘셉트 영상</h3>
-              <p>제품의 장점과 사용 맥락을 직관적으로 보여주는 두 번째 개인 가로형 영상 프로젝트입니다.</p>
-            </div>
-          </button>
-        </article>
-
-        <!-- W-03 -->
-        <article class="work-card is-wide" data-project-id="w-03" data-format="wide">
-          <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 03 상세 보기">
-            <div class="media-slot ratio-16-9 scene-w03">
-              <!-- 썸네일 교체 위치: assets/w-03.jpg -->
-              <div class="media-hold" aria-hidden="true">
-                <span class="mono-label">콘셉트 프레임</span>
-              </div>
-              <div class="media-chips">
-                <span>W-03</span>
-                <span>16:9</span>
-                <span>브랜드 필름</span>
-              </div>
-              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>모션그래픽</span>
-                <span>합성·색보정</span>
-              </div>
-              <h3>브랜드 필름</h3>
-              <p>색감, 미장센, 사운드 리듬을 중심으로 브랜드 세계관을 표현하는 세 번째 개인 가로형 영상 프로젝트입니다.</p>
-            </div>
-          </button>
-        </article>
-
-        <!-- S-01 -->
-        <article class="work-card is-short" data-project-id="s-01" data-format="short" id="shortform-works">
-          <button type="button" class="work-card-btn" aria-label="숏폼 프로젝트 01 상세 보기">
-            <div class="media-slot ratio-9-16 scene-s01">
-              <!-- 썸네일 교체 위치: assets/s-01.jpg 또는 s-01.mp4 -->
-              <div class="media-hold" aria-hidden="true">
-                <span class="mono-label">콘셉트 프레임</span>
-              </div>
+      <div class="container shortform-block" id="shortform-works">
+        <div class="works-block-head">
+          <p class="mono-label">SHORTFORM · 9:16</p>
+          <h3 class="works-block-title">숏폼 작업</h3>
+        </div>
+        <div class="shortform-grid" id="shortformGrid" data-format="short">
+          <article class="work-card is-short is-placeholder" data-format="short">
+            <div class="media-slot ratio-9-16 shortform-slot">
               <div class="media-chips">
                 <span>S-01</span>
                 <span>9:16</span>
-                <span>00:15</span>
               </div>
-              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <div class="shortform-empty">
+                <strong>세로 숏폼 영상 준비 중</strong>
+                <span>9:16 Shorts Slot</span>
+              </div>
             </div>
             <div class="work-meta">
               <div class="chip-row">
                 <span>숏폼</span>
                 <span>릴스 · 쇼츠</span>
               </div>
-              <h3>숏폼 프로젝트 01</h3>
-              <p>짧은 호흡 안에서 제품의 첫인상과 핵심 포인트를 전달하는 세로형 영상입니다.</p>
+              <h3>세로 숏폼 영상 준비 중</h3>
+              <p>9:16 Shorts Slot · 세로형 영상을 이 자리에 연결할 예정입니다.</p>
             </div>
-          </button>
-        </article>
+          </article>
 
-        <!-- S-02 -->
-        <article class="work-card is-short" data-project-id="s-02" data-format="short">
-          <button type="button" class="work-card-btn" aria-label="숏폼 프로젝트 02 상세 보기">
-            <div class="media-slot ratio-9-16 scene-s02">
-              <!-- 썸네일 교체 위치: assets/s-02.jpg 또는 s-02.mp4 -->
-              <div class="media-hold" aria-hidden="true">
-                <span class="mono-label">콘셉트 프레임</span>
-              </div>
+          <article class="work-card is-short is-placeholder" data-format="short">
+            <div class="media-slot ratio-9-16 shortform-slot">
               <div class="media-chips">
                 <span>S-02</span>
                 <span>9:16</span>
-                <span>00:30</span>
               </div>
-              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+              <div class="shortform-empty">
+                <strong>세로 숏폼 영상 준비 중</strong>
+                <span>9:16 Shorts Slot</span>
+              </div>
             </div>
             <div class="work-meta">
               <div class="chip-row">
-                <span>AI 캐릭터</span>
-                <span>제품 숏폼</span>
+                <span>숏폼</span>
+                <span>릴스 · 쇼츠</span>
               </div>
-              <h3>숏폼 프로젝트 02</h3>
-              <p>흥미와 메시지를 균형 있게 연결하여 기억에 남도록 연출한 세로형 영상입니다.</p>
+              <h3>세로 숏폼 영상 준비 중</h3>
+              <p>9:16 Shorts Slot · 세로형 영상을 이 자리에 연결할 예정입니다.</p>
             </div>
-          </button>
-        </article>
+          </article>
+
+          <article class="work-card is-short is-placeholder" data-format="short">
+            <div class="media-slot ratio-9-16 shortform-slot">
+              <div class="media-chips">
+                <span>S-03</span>
+                <span>9:16</span>
+              </div>
+              <div class="shortform-empty">
+                <strong>세로 숏폼 영상 준비 중</strong>
+                <span>9:16 Shorts Slot</span>
+              </div>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>숏폼</span>
+                <span>릴스 · 쇼츠</span>
+              </div>
+              <h3>세로 숏폼 영상 준비 중</h3>
+              <p>9:16 Shorts Slot · 세로형 영상을 이 자리에 연결할 예정입니다.</p>
+            </div>
+          </article>
+        </div>
       </div>
 
       <div class="container works-foot">
@@ -709,17 +664,21 @@
 
       <div class="modal-body">
         <div class="modal-media-wrap" id="modalMediaWrap">
-          <!-- 상세 영상 교체: 모달이 열릴 때 script.js에서 video/img를 연결할 수 있습니다. -->
-          <div class="media-slot ratio-16-9" id="modalMediaBox">
-            <div class="media-chips">
-              <span>상세 영상</span>
-              <span id="modalRatioLabel">16:9</span>
-            </div>
+          <div class="media-slot ratio-16-9 modal-player-slot" id="modalMediaBox">
+            <video
+              id="modalVideo"
+              class="modal-video"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
           </div>
         </div>
 
         <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
         <p class="modal-desc" id="modalDesc">프로젝트 설명</p>
+
+        <div class="modal-external" id="modalExternalSlot"></div>
 
         <div class="modal-meta-grid">
           <div>
@@ -743,16 +702,6 @@
         <div class="modal-section">
           <h4>연출 노트</h4>
           <p id="modalNote">브랜드 콘셉트, 핵심 전달 메시지, 색감·조명·구도 의도, AI 이미지/영상 생성 및 후반 작업 과정을 이곳에 정리합니다.</p>
-        </div>
-
-        <div class="modal-section">
-          <h4>스틸컷</h4>
-          <!-- 스틸컷 교체: assets/w-01-still-01.jpg 등 -->
-          <div class="still-grid">
-            <div class="media-slot ratio-16-9 scene-still"></div>
-            <div class="media-slot ratio-16-9 scene-still"></div>
-            <div class="media-slot ratio-16-9 scene-still"></div>
-          </div>
         </div>
       </div>
     </div>
