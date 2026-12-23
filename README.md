@@ -10,11 +10,13 @@
 
 ## 실제 영상·이미지 넣는 방법
 
-1. `assets/` 폴더를 만들고 쇼릴·썸네일·스틸을 넣습니다.
-2. 히어로 쇼릴: `index.html`의 `#heroVideo` 안 `source` 주석을 해제하고 `./assets/showreel.mp4`를 연결합니다.
-3. 작업 썸네일: 각 `.media-slot` 안에 `<img src="./assets/w-01.jpg" alt="..." />` 또는 `<video>`를 넣습니다.
-4. 소개 이미지: `.about-photo` 안에 프로필 또는 무드보드 이미지를 넣습니다.
-5. 비교 섹션: `.compare-before` / `.compare-after` 배경을 실제 스틸로 바꿉니다.
-6. 문의 이메일·인스타그램·채널 링크를 실제 주소로 교체합니다.
+1. 와이드 작업 파일은 `assets/videos/`에 있습니다. (`hero-loop.mp4`, `preview-N.mp4`, `work-N.mp4`, `poster-N.jpg`)
+2. 히어로 쇼릴은 Video #4 루프(`assets/videos/hero-loop.mp4`)를 재생하고, 클릭하면 `work-4.mp4`를 모달에서 소리와 함께 엽니다.
+3. 와이드 작업 제목·설명·파일 경로·외부 링크는 `script.js`의 `WORKS` 배열에서 수정합니다.
+4. YouTube 또는 Google Drive 백업 링크는 각 항목의 `externalUrl`에 붙여 넣습니다. 비어 있으면 모달에 `외부 링크 준비 중` 슬롯이 표시됩니다.
+5. 숏폼 9:16 카드는 아직 빈 슬롯입니다. 세로 영상이 준비되면 해당 카드에 연결하면 됩니다.
+6. 소개 이미지: `.about-photo` 안에 프로필 또는 무드보드 이미지를 넣습니다.
+7. 비교 섹션: `.compare-before` / `.compare-after` 배경을 실제 스틸로 바꿉니다.
+8. 문의 이메일·인스타그램·채널 링크를 실제 주소로 교체합니다.
 
 연락 수단은 이메일과 인스타그램만 사용합니다.
