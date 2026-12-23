@@ -107,6 +107,49 @@
     }
   ];
 
+  // 두배기 AI 캐릭터 숏폼 3편. 카드 마크업은 index.html 에 있고, 모달 재생 정보는 여기서 관리합니다.
+  const SHORTS = [
+    {
+      id: "short-1",
+      code: "S-01",
+      title: "면접 N번째 보고 내가 이룬 것들",
+      description: "면접을 수없이 보고 지친 취준생 공감을 담은 두배기 숏폼입니다.",
+      duration: "0:05",
+      type: "AI 캐릭터 · 숏폼",
+      format: "short",
+      video: "assets/shortform/char_01.mp4",
+      poster: "assets/shortform/char_01.jpg",
+      externalUrl: "https://youtube.com/shorts/SGHlD9wuYqE",
+      externalLabel: "YouTube Shorts"
+    },
+    {
+      id: "short-2",
+      code: "S-02",
+      title: "나는 돈이 필요 하G",
+      description: "입사지원서가 잘 써져서 신난 두배기의 모습입니다.",
+      duration: "0:09",
+      type: "AI 캐릭터 · 숏폼",
+      format: "short",
+      video: "assets/shortform/char_02.mp4",
+      poster: "assets/shortform/char_02.jpg",
+      externalUrl: "https://youtube.com/shorts/ndxk6nOlZVw",
+      externalLabel: "YouTube Shorts"
+    },
+    {
+      id: "short-3",
+      code: "S-03",
+      title: "취준할 때 인별그램 하지말기",
+      description: "침대에 누워 남들 스토리를 구경하다 시무룩해진 취준생 두배기입니다.",
+      duration: "0:07",
+      type: "AI 캐릭터 · 숏폼",
+      format: "short",
+      video: "assets/shortform/char_03.mp4",
+      poster: "assets/shortform/char_03.jpg",
+      externalUrl: "https://youtube.com/shorts/8FiWNUOnh74",
+      externalLabel: "YouTube Shorts"
+    }
+  ];
+
   const HERO_WORK_ID = "work-4";
 
   const PRESETS = {
@@ -160,7 +203,7 @@
   let previewObserver = null;
   let modalCloseTimer = 0;
 
-  const findWork = (workId) => WORKS.find((item) => item.id === workId);
+  const findWork = (workId) => WORKS.find((item) => item.id === workId) || SHORTS.find((item) => item.id === workId);
 
   const renderWorks = () => {
     if (!worksGrid) return;
@@ -203,6 +246,14 @@
     const previews = Array.from(document.querySelectorAll(".preview-video"));
     if (!previews.length) return;
 
+    if (reduceMotion) {
+      previews.forEach((video) => {
+        video.pause();
+        video.removeAttribute("autoplay");
+      });
+      return;
+    }
+
     if (!("IntersectionObserver" in window)) {
       previews.forEach((video) => {
         video.play().catch(() => {});
@@ -237,6 +288,7 @@
   };
 
   const resumeVisiblePreviews = () => {
+    if (reduceMotion) return;
     document.querySelectorAll(".preview-video").forEach((video) => {
       const rect = video.getBoundingClientRect();
       const visible = rect.bottom > 0 && rect.top < window.innerHeight;
@@ -287,21 +339,29 @@
     const work = findWork(workId);
     if (!work || !modal || !modalVideo) return;
 
+    const isShort = work.format === "short";
+
     window.clearTimeout(modalCloseTimer);
     lastFocusedEl = triggerEl || document.activeElement;
     modalCode.textContent = work.code;
-    modalFormat.textContent = "와이드 16:9";
+    modalFormat.textContent = isShort ? "숏폼" : "와이드 16:9";
     modalTitle.textContent = work.title;
     modalDesc.textContent = work.description;
     modalType.textContent = work.type;
-    modalDuration.textContent = `16:9 · ${work.duration}`;
-    modalTools.textContent = "Adobe Premiere Pro · After Effects · 생성형 AI";
+    modalDuration.textContent = isShort ? `숏폼 · ${work.duration}` : `16:9 · ${work.duration}`;
+    modalTools.textContent = isShort
+      ? "생성형 AI · 캐릭터 영상"
+      : "Adobe Premiere Pro · After Effects · 생성형 AI";
     if (modalNote) {
-      modalNote.textContent = `${work.title}의 브랜드 콘셉트, 핵심 전달 메시지, 색감·조명·구도 의도를 이 자리에 이어서 정리할 수 있습니다.`;
+      modalNote.textContent = isShort
+        ? work.description
+        : `${work.title}의 브랜드 콘셉트, 핵심 전달 메시지, 색감·조명·구도 의도를 이 자리에 이어서 정리할 수 있습니다.`;
     }
 
-    modalMediaBox.className = "media-slot ratio-16-9 modal-player-slot";
-    modalMediaWrap.classList.remove("is-shortform");
+    modalMediaBox.className = isShort
+      ? "media-slot ratio-shortform modal-player-slot"
+      : "media-slot ratio-16-9 modal-player-slot";
+    modalMediaWrap.classList.toggle("is-shortform", isShort);
 
     modalVideo.poster = work.poster;
     modalVideo.src = work.video;
@@ -624,8 +684,8 @@
       }
     });
 
-    if (showWide) resumeVisiblePreviews();
-    else pausePreviewVideos();
+    pausePreviewVideos();
+    if (showWide || showShort) resumeVisiblePreviews();
     window.requestAnimationFrame(revealVisibleNow);
   };
 

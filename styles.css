@@ -808,29 +808,43 @@ section[id] {
 }
 
 .shortform-slot {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(245, 247, 251, 0.82)),
-    radial-gradient(circle at 50% 18%, rgba(186, 214, 255, 0.38), transparent 42%),
-    #eef2f7;
+  background: #0f0f0f;
   border-color: rgba(255, 255, 255, 0.8);
   box-shadow: var(--glass-shadow);
 }
 
-.shortform-empty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 18px;
-  text-align: center;
+.shortform-video,
+.shortform-slot video {
+  object-fit: contain;
+  background: #0f0f0f;
 }
 
-.shortform-empty strong {
-  font-size: 0.95rem;
-  letter-spacing: -0.02em;
+.work-card.is-short .work-meta {
+  padding-bottom: 0;
+}
+
+.shortform-yt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  margin: 12px 4px 0;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.shortform-yt-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(17, 17, 17, 0.16);
+  background: var(--bg-soft);
 }
 
 .work-card {
@@ -838,12 +852,6 @@ section[id] {
     opacity 0.42s var(--ease-out),
     transform 0.42s var(--ease-out),
     filter 0.42s var(--ease-out);
-}
-
-.shortform-empty span {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-soft);
 }
 
 .work-card.is-filtered-out {
@@ -901,6 +909,7 @@ section[id] {
 
 .ratio-16-9 { aspect-ratio: 16 / 9; }
 .ratio-9-16 { aspect-ratio: 9 / 16; }
+.ratio-shortform { aspect-ratio: 540 / 676; }
 
 .media-slot img,
 .media-slot video {
@@ -1638,8 +1647,17 @@ body.has-float-nav {
 }
 
 .modal-media-wrap.is-shortform {
-  max-width: 280px;
+  max-width: min(320px, 100%);
   margin-inline: auto;
+}
+
+.modal-media-wrap.is-shortform .modal-player-slot,
+.modal-media-wrap.is-shortform .modal-video {
+  background: #0f0f0f;
+}
+
+.modal-media-wrap.is-shortform .modal-video {
+  object-fit: contain;
 }
 
 .modal-title {

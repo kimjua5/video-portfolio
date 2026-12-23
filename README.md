@@ -14,7 +14,7 @@
 2. 히어로 쇼릴은 Video #4 루프(`assets/videos/hero-loop.mp4`)를 재생하고, 클릭하면 `work-4.mp4`를 모달에서 소리와 함께 엽니다.
 3. 와이드 작업 제목·설명·파일 경로·외부 링크는 `script.js`의 `WORKS` 배열에서 수정합니다.
 4. YouTube 또는 Google Drive 백업 링크는 각 항목의 `externalUrl`에 붙여 넣습니다. 비어 있으면 모달에 `외부 링크 준비 중` 슬롯이 표시됩니다.
-5. 숏폼 9:16 카드는 아직 빈 슬롯입니다. 세로 영상이 준비되면 해당 카드에 연결하면 됩니다.
+5. 숏폼 카드 3편은 `assets/shortform/`의 두배기 AI 캐릭터 영상을 재생합니다. 제목·설명·YouTube Shorts 링크는 `index.html` 카드와 `script.js`의 `SHORTS` 배열에서 수정합니다.
 6. 소개 이미지: `.about-photo` 안에 프로필 또는 무드보드 이미지를 넣습니다.
 7. 비교 섹션: `.compare-before` / `.compare-after` 배경을 실제 스틸로 바꿉니다.
 8. 문의 이메일·인스타그램·채널 링크를 실제 주소로 교체합니다.
