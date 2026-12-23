@@ -16,6 +16,28 @@
   />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    document.documentElement.classList.add("motion-ready");
+    window.setTimeout(function () {
+      if (!window.__motionBooted) {
+        document.documentElement.classList.remove("motion-ready");
+      }
+    }, 1400);
+  </script>
+  <noscript>
+    <style>
+      .motion-ready [data-reveal],
+      .motion-ready .hero-kicker,
+      .motion-ready .hero-title span,
+      .motion-ready .hero-lead,
+      .motion-ready .hero-copy-right .btn,
+      .motion-ready .hero-stage {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -86,6 +108,9 @@
         ></video>
         <div class="hero-placeholder" id="heroPlaceholder" hidden aria-hidden="true">
           <div class="hero-glow"></div>
+          <div class="hero-wash hero-wash-a"></div>
+          <div class="hero-wash hero-wash-b"></div>
+          <div class="hero-wash hero-wash-c"></div>
           <div class="hero-stage">
             <div class="hero-stage-inner">
               <span class="hero-stage-label">SHOWREEL · 16:9</span>
@@ -94,6 +119,9 @@
           <div class="hero-grain"></div>
           <div class="hero-vignette"></div>
         </div>
+        <div class="hero-wash hero-wash-a" aria-hidden="true"></div>
+        <div class="hero-wash hero-wash-b" aria-hidden="true"></div>
+        <div class="hero-wash hero-wash-c" aria-hidden="true"></div>
         <div class="hero-video-scrim" aria-hidden="true"></div>
       </div>
 
@@ -133,7 +161,7 @@
           </article>
           <article class="stat-card">
             <span class="mono-label">수록 작업</span>
-            <strong>와이드 영상 6편 · 숏폼 준비 중</strong>
+            <strong>와이드 영상 <span class="stat-num" data-count="6">6</span>편 · 숏폼 준비 중</strong>
           </article>
           <article class="stat-card">
             <span class="mono-label">핵심 방향</span>
@@ -160,7 +188,8 @@
           </p>
         </div>
 
-        <div class="filter-row" role="tablist" aria-label="작업 형식 필터">
+        <div class="filter-row" id="worksFilter" role="tablist" aria-label="작업 형식 필터">
+          <span class="filter-pill" aria-hidden="true"></span>
           <button type="button" class="pill-tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
           <button type="button" class="pill-tab" data-filter="wide" role="tab" aria-selected="false">와이드 16:9</button>
           <button type="button" class="pill-tab" data-filter="short" role="tab" aria-selected="false">숏폼 9:16</button>
@@ -550,8 +579,10 @@
                 FRAME ARCHIVE는 어떤 작업을 하나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>AI 기반 브랜드·제품 콘텐츠를 중심으로, 와이드 시네마틱 영상과 숏폼, 비주얼 디렉션을 함께 다룹니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>AI 기반 브랜드·제품 콘텐츠를 중심으로, 와이드 시네마틱 영상과 숏폼, 비주얼 디렉션을 함께 다룹니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -559,8 +590,10 @@
                 와이드 영상과 숏폼은 어떻게 다른가요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>와이드 16:9는 브랜드 무드와 제품 디테일을 가로 시네마틱으로 담고, 숏폼 9:16은 짧은 시간 안에 훅과 메시지를 전달합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>와이드 16:9는 브랜드 무드와 제품 디테일을 가로 시네마틱으로 담고, 숏폼 9:16은 짧은 시간 안에 훅과 메시지를 전달합니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -568,8 +601,10 @@
                 협업은 어떻게 시작하나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>이메일 또는 인스타그램으로 제품, 원하는 분위기, 활용 채널을 보내주시면 브리프를 정리한 뒤 비주얼 방향을 제안합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>이메일 또는 인스타그램으로 제품, 원하는 분위기, 활용 채널을 보내주시면 브리프를 정리한 뒤 비주얼 방향을 제안합니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -577,8 +612,10 @@
                 어떤 도구를 사용하나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>Adobe Photoshop, Illustrator, Premiere Pro, After Effects와 생성형 AI 이미지·영상 도구를 사용합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>Adobe Photoshop, Illustrator, Premiere Pro, After Effects와 생성형 AI 이미지·영상 도구를 사용합니다.</p>
+                </div>
               </div>
             </div>
             <div class="accordion-item">
@@ -586,8 +623,10 @@
                 제작은 어떤 순서로 진행되나요?
                 <span aria-hidden="true">+</span>
               </button>
-              <div class="accordion-panel" hidden>
-                <p>브리프 정리 → 비주얼 디렉션 → AI 제작과 후반 편집 → 납품 순으로 진행하며, 각 단계에서 제품의 매력과 메시지가 함께 남는지 확인합니다.</p>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>브리프 정리 → 비주얼 디렉션 → AI 제작과 후반 편집 → 납품 순으로 진행하며, 각 단계에서 제품의 매력과 메시지가 함께 남는지 확인합니다.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -612,6 +651,7 @@
 
   <!-- 히어로를 지난 뒤 나타나는 하단 플로팅 내비 -->
   <nav class="float-nav" id="floatNav" aria-label="빠른 섹션 이동" hidden>
+    <span class="float-nav-pill" aria-hidden="true"></span>
     <a href="#works">영상</a>
     <a href="#shortform-works">숏폼</a>
     <a href="#compare">비교</a>
