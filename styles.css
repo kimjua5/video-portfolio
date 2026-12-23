@@ -1073,6 +1073,9 @@ section[id] {
    Krea 스타일 커브드 가로 캐러셀
    -------------------------------------------------------------------------- */
 .gallery {
+  --gallery-center-w: min(56vw, 960px);
+  --gallery-side-w: min(34vw, 520px);
+  --gallery-side-shift: calc(var(--gallery-center-w) / 2 + var(--gallery-side-w) / 2 + 20px);
   background: #fff;
   padding: clamp(84px, 8vw, 104px) 0 clamp(108px, 12vw, 140px);
   overflow-x: clip;
@@ -1138,6 +1141,7 @@ section[id] {
   position: relative;
   height: min(60vh, 580px);
   perspective: 1100px;
+  transform-style: flat;
   overflow: hidden;
   overflow-x: clip;
 }
@@ -1145,14 +1149,14 @@ section[id] {
 .gallery-track {
   position: absolute;
   inset: 0 0 56px;
-  transform-style: preserve-3d;
+  transform-style: flat;
 }
 
 .gallery-card {
   position: absolute;
   top: 48%;
   left: 50%;
-  width: min(56vw, 960px);
+  width: var(--gallery-center-w);
   aspect-ratio: 16 / 9;
   padding: 0;
   border: 0;
@@ -1230,7 +1234,7 @@ section[id] {
 }
 
 .gallery-card.is-center {
-  z-index: 4;
+  z-index: 5;
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, -50%) rotateY(0deg);
@@ -1245,16 +1249,16 @@ section[id] {
   z-index: 2;
   opacity: 1;
   pointer-events: auto;
-  width: min(34vw, 520px);
+  width: var(--gallery-side-w);
 }
 
 .gallery-card.is-prev {
-  transform: translate(calc(-50% - min(36vw, 520px)), -50%) rotateY(-34deg);
+  transform: translate(calc(-50% - var(--gallery-side-shift)), -50%) translateZ(-120px) rotateY(-34deg);
   transform-origin: 100% 50%;
 }
 
 .gallery-card.is-next {
-  transform: translate(calc(-50% + min(36vw, 520px)), -50%) rotateY(34deg);
+  transform: translate(calc(-50% + var(--gallery-side-shift)), -50%) translateZ(-120px) rotateY(34deg);
   transform-origin: 0% 50%;
 }
 
@@ -1308,6 +1312,7 @@ section[id] {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  padding: 5px 8px;
 }
 
 .gallery-thumb {
@@ -2118,22 +2123,28 @@ body.has-float-nav {
     min-height: 360px;
   }
 
+  .gallery {
+    --gallery-center-w: min(74vw, 420px);
+    --gallery-side-w: min(46vw, 240px);
+    --gallery-side-shift: calc(var(--gallery-center-w) / 2 + var(--gallery-side-w) / 2 + 12px);
+  }
+
   .gallery-card {
-    width: min(74vw, 420px);
+    width: var(--gallery-center-w);
     border-radius: 18px;
   }
 
   .gallery-card.is-prev,
   .gallery-card.is-next {
-    width: min(46vw, 240px);
+    width: var(--gallery-side-w);
   }
 
   .gallery-card.is-prev {
-    transform: translate(calc(-50% - 58vw), -50%) rotateY(-34deg);
+    transform: translate(calc(-50% - var(--gallery-side-shift)), -50%) translateZ(-120px) rotateY(-34deg);
   }
 
   .gallery-card.is-next {
-    transform: translate(calc(-50% + 58vw), -50%) rotateY(34deg);
+    transform: translate(calc(-50% + var(--gallery-side-shift)), -50%) translateZ(-120px) rotateY(34deg);
   }
 
   .gallery-arrow {
@@ -2153,6 +2164,7 @@ body.has-float-nav {
     overflow-x: auto;
     scrollbar-width: none;
     flex: 1;
+    padding: 5px 8px;
   }
 
   .gallery-thumbs::-webkit-scrollbar {
@@ -2190,11 +2202,11 @@ body.has-float-nav {
   }
 
   .gallery-card.is-prev {
-    transform: translate(calc(-50% - min(36vw, 520px)), -50%);
+    transform: translate(calc(-50% - var(--gallery-side-shift)), -50%);
   }
 
   .gallery-card.is-next {
-    transform: translate(calc(-50% + min(36vw, 520px)), -50%);
+    transform: translate(calc(-50% + var(--gallery-side-shift)), -50%);
   }
 }
 
