@@ -3,7 +3,7 @@
    - 헤더 스크롤 상태 / 모바일 메뉴
    - 와이드 작업 데이터 렌더링, 필터, 상세 모달
    - 프리뷰 영상 IntersectionObserver 재생/일시정지
-   - 비포·애프터 드래그 슬라이더 (마우스 + 터치)
+   - 스크롤 연동 3D 오비탈 갤러리
    - FAQ 아코디언, 하단 플로팅 내비
    - 히어로 등장, 스크롤 리빌, 마이크로 인터랙션
 
@@ -109,24 +109,6 @@
 
   const HERO_WORK_ID = "work-4";
 
-  const PRESETS = {
-    concept: {
-      beforeClass: "scene-before-concept",
-      afterClass: "scene-after-concept",
-      caption: "콘셉트 스케치를 시네마틱 브랜드 프레임으로 확장합니다. 핸들을 드래그해 전후를 비교해 보세요."
-    },
-    still: {
-      beforeClass: "scene-before-still",
-      afterClass: "scene-after-still",
-      caption: "정지 스틸을 움직임이 느껴지는 모션 프레임으로 확장합니다. 핸들을 드래그해 전후를 비교해 보세요."
-    },
-    prompt: {
-      beforeClass: "scene-before-prompt",
-      afterClass: "scene-after-prompt",
-      caption: "프롬프트 문장을 룩북 톤의 완성 화면으로 옮깁니다. 핸들을 드래그해 전후를 비교해 보세요."
-    }
-  };
-
   const body = document.body;
   const header = document.querySelector(".site-header");
   const menuBtn = document.getElementById("menuBtn");
@@ -140,6 +122,9 @@
   const worksGrid = document.getElementById("worksGrid");
   const widescreenBlock = document.getElementById("widescreen-works");
   const shortformBlock = document.getElementById("shortform-works");
+  const gallery = document.getElementById("gallery");
+  const galleryRing = document.getElementById("galleryRing");
+  const galleryCaption = document.getElementById("galleryCaption");
 
   const modal = document.getElementById("projectModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
@@ -403,9 +388,135 @@
     syncFloatNavPill();
   };
 
+  const renderGallery = () => {
+    if (!galleryRing) return;
+
+    galleryRing.innerHTML = WORKS.map((work, index) => `
+      <button
+        type="button"
+        class="gallery-card"
+        data-project-id="${work.id}"
+        style="--i: ${index}"
+        aria-label="${work.title} 영상 재생, ${work.duration}"
+      >
+        <img src="${work.poster}" alt="${work.title}" />
+        <span class="gallery-card-caption">
+          <strong>${work.title}</strong>
+          <span>${work.duration}</span>
+        </span>
+      </button>
+    `).join("");
+  };
+
+  const bindGalleryCards = () => {
+    document.querySelectorAll(".gallery-card[data-project-id]").forEach((card) => {
+      const workId = card.getAttribute("data-project-id");
+      if (!workId) return;
+      card.addEventListener("click", () => openModal(workId, card));
+    });
+  };
+
+  const setGalleryCaption = (work) => {
+    if (!galleryCaption || !work) return;
+    const titleEl = galleryCaption.querySelector(".gallery-caption-title");
+    const metaEl = galleryCaption.querySelector(".gallery-caption-meta");
+    if (titleEl) titleEl.textContent = work.title;
+    if (metaEl) metaEl.textContent = work.duration;
+  };
+
+  const initGalleryOrbit = () => {
+    if (!gallery || !galleryRing) return;
+
+    const cards = Array.from(galleryRing.querySelectorAll(".gallery-card"));
+    if (!cards.length) return;
+
+    if (reduceMotion) {
+      gallery.classList.add("is-static");
+      cards.forEach((card) => {
+        card.style.opacity = "1";
+        card.style.pointerEvents = "auto";
+        card.classList.remove("is-front");
+      });
+      setGalleryCaption(WORKS[0]);
+      return;
+    }
+
+    const STEP = 360 / WORKS.length;
+    const LERP = 0.085;
+    let currentAngle = 0;
+    let targetAngle = 0;
+    let rafId = 0;
+    let running = false;
+
+    const readProgress = () => {
+      const rect = gallery.getBoundingClientRect();
+      const runway = Math.max(1, gallery.offsetHeight - window.innerHeight);
+      const scrolled = Math.min(runway, Math.max(0, -rect.top));
+      return scrolled / runway;
+    };
+
+    const applyOrbit = (angle) => {
+      galleryRing.style.transform = `rotateX(-4deg) rotateY(${-angle}deg)`;
+
+      let frontIndex = 0;
+      let frontScore = -Infinity;
+
+      cards.forEach((card, index) => {
+        const world = ((index * STEP - angle) % 360 + 360) % 360;
+        const signed = world > 180 ? world - 360 : world;
+        const facing = Math.cos((signed * Math.PI) / 180);
+        const depth = (facing + 1) / 2;
+        const opacity = facing > 0.18
+          ? 0.72 + facing * 0.28
+          : Math.max(0.08, 0.22 + facing * 0.18);
+
+        card.style.opacity = opacity.toFixed(3);
+        card.style.pointerEvents = facing > 0.12 ? "auto" : "none";
+        card.classList.toggle("is-front", facing > 0.86);
+        card.setAttribute("aria-hidden", facing > 0.12 ? "false" : "true");
+
+        if (facing > frontScore) {
+          frontScore = facing;
+          frontIndex = index;
+        }
+
+        card.style.filter = facing < 0.2 ? `saturate(${0.72 + depth * 0.28})` : "none";
+      });
+
+      setGalleryCaption(WORKS[frontIndex]);
+    };
+
+    const tick = () => {
+      targetAngle = readProgress() * 360;
+      currentAngle += (targetAngle - currentAngle) * LERP;
+      if (Math.abs(targetAngle - currentAngle) < 0.02) currentAngle = targetAngle;
+      applyOrbit(currentAngle);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (running) return;
+      running = true;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const stop = () => {
+      running = false;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+
+    applyOrbit(0);
+    start();
+    window.addEventListener("pagehide", stop, { once: true });
+  };
+
   renderWorks();
   bindWorkCards();
   bindPreviewObserver();
+  renderGallery();
+  bindGalleryCards();
+  initGalleryOrbit();
 
   const openHeroShowreel = (event) => {
     if (event) event.preventDefault();
@@ -470,7 +581,6 @@
     ".center-head",
     ".stat-card",
     ".work-card",
-    ".compare-stage-wrap",
     ".soft-card",
     ".about-visual",
     ".about-copy",
@@ -660,134 +770,6 @@
     }
   });
 
-  const stage = document.getElementById("compareStage");
-  const beforeLayer = document.getElementById("compareBefore");
-  const afterLayer = document.getElementById("compareAfter");
-  const handle = document.getElementById("compareHandle");
-  const caption = document.getElementById("compareCaption");
-  const presetTabs = Array.from(document.querySelectorAll(".compare .pill-tab"));
-
-  let sliderValue = 50;
-  let dragging = false;
-  let nudgeRaf = 0;
-  let nudgePlayed = false;
-  let nudgeCancelled = false;
-
-  const setSlider = (value) => {
-    sliderValue = Math.min(100, Math.max(0, value));
-    if (beforeLayer) beforeLayer.style.width = `${sliderValue}%`;
-    if (handle) {
-      handle.style.left = `${sliderValue}%`;
-      handle.setAttribute("aria-valuenow", String(Math.round(sliderValue)));
-    }
-  };
-
-  const valueFromPointer = (clientX) => {
-    if (!stage) return sliderValue;
-    const rect = stage.getBoundingClientRect();
-    return ((clientX - rect.left) / rect.width) * 100;
-  };
-
-  const cancelNudge = () => {
-    nudgeCancelled = true;
-    if (nudgeRaf) window.cancelAnimationFrame(nudgeRaf);
-    nudgeRaf = 0;
-    if (stage) stage.classList.remove("is-nudging");
-  };
-
-  const playNudge = () => {
-    if (!stage || nudgePlayed || nudgeCancelled || reduceMotion) return;
-    nudgePlayed = true;
-    stage.classList.add("is-nudging");
-    const start = performance.now();
-    const duration = 1700;
-
-    const tick = (now) => {
-      if (nudgeCancelled) return;
-      const t = Math.min(1, (now - start) / duration);
-      const wave = Math.sin(t * Math.PI * 2) * (1 - t) * 12;
-      setSlider(50 + wave);
-      if (t < 1) {
-        nudgeRaf = window.requestAnimationFrame(tick);
-      } else {
-        setSlider(50);
-        stage.classList.remove("is-nudging");
-      }
-    };
-
-    nudgeRaf = window.requestAnimationFrame(tick);
-  };
-
-  if (stage && handle) {
-    const onPointerMove = (event) => {
-      if (!dragging) return;
-      setSlider(valueFromPointer(event.clientX));
-    };
-
-    const stopDrag = () => {
-      dragging = false;
-    };
-
-    stage.addEventListener("pointerdown", (event) => {
-      cancelNudge();
-      dragging = true;
-      stage.setPointerCapture(event.pointerId);
-      setSlider(valueFromPointer(event.clientX));
-    });
-    stage.addEventListener("pointermove", onPointerMove);
-    stage.addEventListener("pointerup", stopDrag);
-    stage.addEventListener("pointercancel", stopDrag);
-
-    handle.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") cancelNudge();
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        setSlider(sliderValue - 4);
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        setSlider(sliderValue + 4);
-      }
-    });
-
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      const compareObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            playNudge();
-            compareObserver.disconnect();
-          });
-        },
-        { threshold: 0.45 }
-      );
-      compareObserver.observe(stage);
-    }
-  }
-
-  presetTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const preset = tab.getAttribute("data-preset");
-      const data = PRESETS[preset];
-      if (!data || !stage) return;
-
-      presetTabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle("is-active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-
-      stage.setAttribute("data-preset", preset);
-      if (beforeLayer) beforeLayer.className = `compare-layer compare-before ${data.beforeClass}`;
-      if (afterLayer) afterLayer.className = `compare-layer compare-after ${data.afterClass}`;
-      if (caption) caption.textContent = data.caption;
-      cancelNudge();
-      setSlider(50);
-    });
-  });
-
-  setSlider(50);
-
   document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       const expanded = trigger.getAttribute("aria-expanded") === "true";
@@ -805,7 +787,7 @@
   });
 
   const navLinks = Array.from(document.querySelectorAll(".site-nav a, .float-nav a"));
-  const sections = ["works", "shortform-works", "compare", "about", "contact"]
+  const sections = ["works", "shortform-works", "gallery", "about", "contact"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 

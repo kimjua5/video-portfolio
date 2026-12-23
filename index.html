@@ -52,7 +52,7 @@
 
       <nav class="site-nav" aria-label="주요 섹션 이동">
         <a href="#works">영상</a>
-        <a href="#compare">비교</a>
+        <a href="#gallery">갤러리</a>
         <a href="#about">소개</a>
         <a href="#contact">문의</a>
       </nav>
@@ -76,7 +76,7 @@
 
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴" hidden>
       <a href="#works">영상 작업</a>
-      <a href="#compare">비포 · 애프터 비교</a>
+      <a href="#gallery">3D 갤러리</a>
       <a href="#philosophy">제작 철학</a>
       <a href="#about">소개</a>
       <a href="#expertise">핵심 역량</a>
@@ -283,46 +283,25 @@
     </section>
 
     <!-- ================================================================
-         04. 비포 / 애프터 비교
-         이미지 교체: .compare-before / .compare-after 배경을 실제 스틸로 바꾸세요.
+         04. 스크롤 연동 3D 오비탈 갤러리
+         카드는 script.js 의 WORKS 배열에서 렌더링합니다.
          ================================================================ -->
-    <section class="section compare" id="compare" aria-labelledby="compare-title">
-      <div class="container">
-        <div class="center-head">
-          <h2 id="compare-title" class="display-title is-center">
-            <span>새로운 가능성</span>
-            <span>같은 출발점</span>
-          </h2>
-          <div class="filter-row is-center" role="tablist" aria-label="비교 프리셋">
-            <button type="button" class="pill-tab is-active" data-preset="concept" role="tab" aria-selected="true">컨셉 → 시네마틱</button>
-            <button type="button" class="pill-tab" data-preset="still" role="tab" aria-selected="false">스틸 → 모션</button>
-            <button type="button" class="pill-tab" data-preset="prompt" role="tab" aria-selected="false">프롬프트 → 룩북</button>
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-runway">
+        <div class="gallery-stage" id="galleryStage">
+          <div class="gallery-vignette" aria-hidden="true"></div>
+          <div class="gallery-scene" id="galleryScene">
+            <h2 id="gallery-title" class="gallery-title">
+              <span>프레임의 리듬</span>
+              <span>시선을 멈추다</span>
+            </h2>
+            <div class="gallery-ring" id="galleryRing"></div>
           </div>
+          <p class="gallery-caption" id="galleryCaption" aria-live="polite">
+            <span class="gallery-caption-title">작업을 눌러 영상을 재생하세요</span>
+            <span class="gallery-caption-meta">스크롤로 회전</span>
+          </p>
         </div>
-      </div>
-
-      <div class="compare-stage-wrap">
-        <div class="compare-stage" id="compareStage" data-preset="concept">
-          <div class="compare-layer compare-after scene-after-concept" id="compareAfter">
-            <span class="compare-tag">완성 프레임</span>
-          </div>
-          <div class="compare-layer compare-before scene-before-concept" id="compareBefore">
-            <span class="compare-tag">입력 · 콘셉트</span>
-          </div>
-          <div
-            class="compare-handle"
-            id="compareHandle"
-            role="slider"
-            tabindex="0"
-            aria-label="비포 애프터 비교 슬라이더"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="50"
-          >
-            <span class="compare-knob" aria-hidden="true">↔</span>
-          </div>
-        </div>
-        <p class="compare-caption" id="compareCaption">콘셉트 스케치를 시네마틱 브랜드 프레임으로 확장합니다. 핸들을 드래그해 전후를 비교해 보세요.</p>
       </div>
     </section>
 
@@ -654,7 +633,7 @@
     <span class="float-nav-pill" aria-hidden="true"></span>
     <a href="#works">영상</a>
     <a href="#shortform-works">숏폼</a>
-    <a href="#compare">비교</a>
+    <a href="#gallery">갤러리</a>
     <a href="#about">소개</a>
     <a href="#contact">문의</a>
     <a class="float-cta" href="#contact">협업 문의</a>
