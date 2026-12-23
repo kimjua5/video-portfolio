@@ -819,16 +819,26 @@ section[id] {
   background: #0f0f0f;
 }
 
+.work-card.is-short {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-card.is-short .work-card-btn {
+  flex: 1;
+}
+
 .work-card.is-short .work-meta {
-  padding-bottom: 0;
+  padding-bottom: 12px;
 }
 
 .shortform-yt-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: flex-start;
   min-height: 36px;
-  margin: 12px 4px 0;
+  margin: auto 4px 0;
   padding: 0 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
