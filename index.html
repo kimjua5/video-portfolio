@@ -3,63 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FRAME ARCHIVE — 포트폴리오 와이어프레임</title>
+  <title>FRAME ARCHIVE — AI 영상·비주얼 포트폴리오</title>
   <meta
     name="description"
-    content="FRAME ARCHIVE 개인 AI 영상·비주얼 포트폴리오 와이어프레임 및 반응형 레이아웃"
+    content="FRAME ARCHIVE. 브랜드의 아이디어를 감각적인 비주얼로, 상상을 완성도 높은 영상으로 옮기는 개인 AI 영상·비주얼 포트폴리오."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="show-guides">
-  <!-- 와이어프레임 전용 12컬럼 그리드 가이드 오버레이 (토글 가능) -->
-  <div class="grid-overlay" aria-hidden="true">
-    <div class="grid-overlay-inner">
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-    </div>
-  </div>
-
-  <!-- 접근성: 본문 바로가기 -->
+<body>
   <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
-  <!-- 상단 고정 헤더 -->
+  <!-- 히어로 위에 떠 있는 상단 헤더. 스크롤 후에는 밝은 바로 전환됩니다. -->
   <header class="site-header" id="top">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a class="brand" href="#hero" aria-label="FRAME ARCHIVE 홈으로 이동">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">FRAME ARCHIVE</span>
-        <span class="wf-tag header-wf-tag">와이어프레임</span>
       </a>
 
-      <!-- 데스크톱 내비게이션 -->
       <nav class="site-nav" aria-label="주요 섹션 이동">
-        <a href="#widescreen-works">와이드 영상 <span class="nav-count">03</span></a>
-        <a href="#shortform-works">숏폼 <span class="nav-count">02</span></a>
-        <a href="#philosophy">제작 철학</a>
+        <a href="#works">영상</a>
+        <a href="#compare">비교</a>
         <a href="#about">소개</a>
-        <a href="#expertise">핵심 역량</a>
         <a href="#contact">문의</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          type="button"
-          class="wf-toggle-btn"
-          id="toggleGuidesBtn"
-          aria-pressed="true"
-          title="그리드 및 와이어프레임 안내 표시 전환"
-        >
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>가이드 켜짐</span>
-        </button>
-
+        <a class="btn btn-ghost" href="#works">프로젝트</a>
+        <a class="btn btn-solid" href="#contact">협업 문의</a>
         <button
           type="button"
           class="menu-btn"
@@ -74,516 +51,458 @@
       </div>
     </div>
 
-    <!-- 모바일 드로어 내비게이션 -->
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴" hidden>
-      <div class="container mobile-drawer-inner">
-        <a href="#widescreen-works">와이드 영상 프로젝트 (03)</a>
-        <a href="#shortform-works">숏폼 프로젝트 (02)</a>
-        <a href="#philosophy">제작 철학 &amp; 연출 방향</a>
-        <a href="#about">소개</a>
-        <a href="#expertise">핵심 역량</a>
-        <a href="#experience-tools">경험 &amp; 사용 도구</a>
-        <a href="#contact">문의하기</a>
-      </div>
+      <a href="#works">영상 작업</a>
+      <a href="#compare">비포 · 애프터 비교</a>
+      <a href="#philosophy">제작 철학</a>
+      <a href="#about">소개</a>
+      <a href="#expertise">핵심 역량</a>
+      <a href="#experience-tools">경험 &amp; 사용 도구</a>
+      <a href="#contact">문의하기</a>
     </nav>
   </header>
 
-  <!-- 현재 뷰포트 및 반응형 상태 표시 바 (가이드 모드 전용, 콘텐츠 가림 없음) -->
-  <div class="viewport-strip" aria-live="polite" aria-label="현재 화면 반응형 상태">
-    <div class="container viewport-strip-inner">
-      <span class="vp-strip-left">
-        <span class="vp-dot" aria-hidden="true"></span>
-        <span>와이어프레임 모드</span>
-      </span>
-      <span class="vp-strip-right">
-        <span id="viewportMode">와이드스크린</span>
-        <span class="vp-sep">|</span>
-        <span id="viewportSize">0 × 0</span>
-      </span>
-    </div>
-  </div>
-
   <main id="main-content">
-    <!-- 01. 히어로 섹션 -->
-    <section class="section hero-section" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">01 / 히어로 (HERO)</span>
-          <span class="meta-spec">와이드 배경 프레임 · 반응형 비율 자동 조정</span>
+    <!-- ================================================================
+         01. 히어로 쇼릴
+         영상 교체: assets/showreel.mp4 를 넣고 아래 video > source 주석을 해제하세요.
+         포스터 이미지: assets/showreel-poster.jpg
+         ================================================================ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <video
+          class="hero-video"
+          id="heroVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster=""
+          aria-hidden="true"
+        >
+          <!-- <source src="./assets/showreel.mp4" type="video/mp4" /> -->
+        </video>
+        <!-- 실제 쇼릴이 없을 때 보이는 밝은 에디토리얼 플레이스홀더 -->
+        <div class="hero-placeholder" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="hero-stage">
+            <div class="hero-stage-inner">
+              <span class="hero-stage-label">SHOWREEL · 16:9</span>
+            </div>
+          </div>
+          <div class="hero-grain"></div>
+          <div class="hero-vignette"></div>
         </div>
+      </div>
 
-        <div class="hero-frame">
-          <!-- 쇼릴 영상 플레이스홀더 영역 -->
-          <div class="wf-media hero-media" role="img" aria-label="메인 쇼릴 영상 플레이스홀더 영역">
-            <div class="wf-badge-bar">
-              <span class="wf-corner-badge">쇼릴 영상 슬롯 (자동 재생 예정)</span>
-              <span class="wf-corner-badge ratio-badge">와이드 16:9 / 모바일 세로형 대응</span>
-            </div>
-            <div class="wf-crosshair" aria-hidden="true"></div>
-          </div>
+      <!-- Krea 스타일 UI 오버레이: 선택 프레임 + 프롬프트 칩 -->
+      <div class="hero-ui" aria-hidden="true">
+        <div class="prompt-chip">
+          <span class="prompt-dot"></span>
+          브랜드 필름
+        </div>
+        <div class="select-frame">
+          <span class="handle tl"></span>
+          <span class="handle tr"></span>
+          <span class="handle bl"></span>
+          <span class="handle br"></span>
+        </div>
+        <div class="play-orb">
+          <span></span>
+        </div>
+      </div>
 
-          <!-- 히어로 카피 오버레이 영역 -->
-          <div class="hero-content">
-            <p class="eyebrow">개인 AI 영상·비주얼 포트폴리오 아카이브 · Visual Storyteller</p>
-            <h1 id="hero-title" class="hero-title">Where Ideas<br class="only-mobile" /> Become Visuals.</h1>
-            <p class="hero-lead">
-              브랜드의 아이디어를 감각적인 비주얼로, 상상을 완성도 높은 영상으로.
-            </p>
-            <p class="hero-sub">
-              아이디어가 비주얼이 되는 곳 — 디자인과 AI, 영상 제작을 통해 브랜드와 제품의 매력을 구체적인 시각 결과물로 구현합니다.
-            </p>
-
-            <div class="hero-cta-group">
-              <a class="btn btn-primary" href="#widescreen-works">프로젝트 살펴보기</a>
-              <a class="btn btn-secondary" href="#about">크리에이터 소개</a>
-            </div>
-          </div>
-
-          <!-- 히어로 하단 요약 바 -->
-          <div class="hero-footer-bar">
-            <div class="hero-stat">
-              <span class="meta-key">전문 분야</span>
-              <span class="meta-val">AI 기반 브랜드·제품 콘텐츠 제작</span>
-            </div>
-            <div class="hero-stat">
-              <span class="meta-key">수록 작업</span>
-              <span class="meta-val">와이드 영상 3편 · 숏폼 2편</span>
-            </div>
-            <div class="hero-stat">
-              <span class="meta-key">핵심 방향</span>
-              <span class="meta-val">감각적 비주얼 + 명확한 메시지 전달</span>
-            </div>
-            <a class="scroll-hint" href="#widescreen-works">아래로 스크롤 ↓</a>
-          </div>
+      <div class="hero-copy">
+        <div class="hero-copy-left">
+          <p class="hero-kicker">FRAME ARCHIVE · Visual Storyteller</p>
+          <h1 id="hero-title" class="hero-title">
+            <span>Where Ideas</span>
+            <span>Become Visuals.</span>
+          </h1>
+          <p class="hero-lead">브랜드의 아이디어를 감각적인 비주얼로, 상상을 완성도 높은 영상으로.</p>
+        </div>
+        <div class="hero-copy-right">
+          <a class="btn btn-blue" href="#works">프로젝트 살펴보기</a>
+          <a class="btn btn-frost" href="#about">크리에이터 소개</a>
         </div>
       </div>
     </section>
 
-    <!-- 02. 와이드스크린 개인 영상 프로젝트 (3개) -->
-    <section class="section" id="widescreen-works" aria-labelledby="widescreen-title">
+    <!-- 02. 오버뷰 / 핵심 수치 -->
+    <section class="section overview" id="overview" aria-labelledby="overview-title">
       <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">02 / 와이드스크린 영상 (WIDESCREEN PROJECTS)</span>
-          <span class="meta-spec">총 3개 프로젝트 · 16:9 비율 고정 · 모바일 1열 전환</span>
-        </div>
-
-        <div class="section-header">
-          <div>
-            <h2 id="widescreen-title" class="section-title">와이드스크린 개인 영상 프로젝트</h2>
-            <p class="section-desc">
-              브랜드와 제품의 분위기, 디테일, 메시지를 가로형 시네마틱 비율(16:9)로 구성한 개인 영상 아카이브 자리입니다.
-            </p>
-          </div>
-          <span class="wf-pill">레이아웃: 대표 1열 + 하단 2열</span>
-        </div>
-
-        <div class="widescreen-grid">
-          <!-- W-01 대표 프로젝트 -->
-          <article class="project-card is-featured" data-project-id="w-01">
-            <button type="button" class="project-card-btn" aria-label="와이드 프로젝트 01 상세 레이아웃 보기">
-              <div class="wf-media ratio-16-9">
-                <span class="wf-corner-badge top-left">W-01 · 대표 영상</span>
-                <span class="wf-corner-badge top-right">16:9 · 00:00 (임시)</span>
-                <div class="wf-crosshair" aria-hidden="true"></div>
-                <div class="wf-play-placeholder" aria-hidden="true">
-                  <span class="play-triangle"></span>
-                  <span class="play-caption">영상 썸네일 / 프리뷰 영역</span>
-                </div>
-              </div>
-
-              <div class="project-info">
-                <div class="project-info-main">
-                  <div class="project-meta-line">
-                    <span class="project-code">W-01</span>
-                    <span class="meta-divider">·</span>
-                    <span>브랜드·제품 필름 (임시 분류)</span>
-                    <span class="meta-divider">·</span>
-                    <span>2026 (예정)</span>
-                  </div>
-                  <h3 class="project-title">[임시] 와이드스크린 프로젝트 01 제목 자리</h3>
-                  <p class="project-summary">
-                    제품의 핵심 특징과 브랜드 무드를 정돈된 구도·조명·질감으로 담아낸 대표 가로형 AI 영상 프로젝트 설명 문구 영역입니다.
-                  </p>
-                </div>
-
-                <div class="project-info-side">
-                  <ul class="tag-list" aria-label="작업 태그">
-                    <li>AI 영상 제작</li>
-                    <li>비주얼 디렉션</li>
-                    <li>후반 편집</li>
-                  </ul>
-                  <span class="card-action-link">상세 와이어프레임 보기 →</span>
-                </div>
-              </div>
-            </button>
-          </article>
-
-          <!-- W-02 -->
-          <article class="project-card" data-project-id="w-02">
-            <button type="button" class="project-card-btn" aria-label="와이드 프로젝트 02 상세 레이아웃 보기">
-              <div class="wf-media ratio-16-9">
-                <span class="wf-corner-badge top-left">W-02</span>
-                <span class="wf-corner-badge top-right">16:9 · 00:00 (임시)</span>
-                <div class="wf-crosshair" aria-hidden="true"></div>
-                <div class="wf-play-placeholder" aria-hidden="true">
-                  <span class="play-triangle"></span>
-                  <span class="play-caption">영상 썸네일 / 프리뷰 영역</span>
-                </div>
-              </div>
-
-              <div class="project-info">
-                <div class="project-info-main">
-                  <div class="project-meta-line">
-                    <span class="project-code">W-02</span>
-                    <span class="meta-divider">·</span>
-                    <span>제품 콘셉트 영상 (임시 분류)</span>
-                    <span class="meta-divider">·</span>
-                    <span>2026 (예정)</span>
-                  </div>
-                  <h3 class="project-title">[임시] 와이드스크린 프로젝트 02 제목 자리</h3>
-                  <p class="project-summary">
-                    제품의 장점과 사용 맥락을 직관적으로 보여주는 두 번째 개인 가로형 영상 프로젝트 요약 자리입니다.
-                  </p>
-                </div>
-
-                <div class="project-info-side">
-                  <ul class="tag-list" aria-label="작업 태그">
-                    <li>AI 이미지·영상</li>
-                    <li>제품 스토리텔링</li>
-                  </ul>
-                  <span class="card-action-link">상세 와이어프레임 보기 →</span>
-                </div>
-              </div>
-            </button>
-          </article>
-
-          <!-- W-03 -->
-          <article class="project-card" data-project-id="w-03">
-            <button type="button" class="project-card-btn" aria-label="와이드 프로젝트 03 상세 레이아웃 보기">
-              <div class="wf-media ratio-16-9">
-                <span class="wf-corner-badge top-left">W-03</span>
-                <span class="wf-corner-badge top-right">16:9 · 00:00 (임시)</span>
-                <div class="wf-crosshair" aria-hidden="true"></div>
-                <div class="wf-play-placeholder" aria-hidden="true">
-                  <span class="play-triangle"></span>
-                  <span class="play-caption">영상 썸네일 / 프리뷰 영역</span>
-                </div>
-              </div>
-
-              <div class="project-info">
-                <div class="project-info-main">
-                  <div class="project-meta-line">
-                    <span class="project-code">W-03</span>
-                    <span class="meta-divider">·</span>
-                    <span>브랜드 필름 (임시 분류)</span>
-                    <span class="meta-divider">·</span>
-                    <span>2026 (예정)</span>
-                  </div>
-                  <h3 class="project-title">[임시] 와이드스크린 프로젝트 03 제목 자리</h3>
-                  <p class="project-summary">
-                    색감, 미장센, 사운드 리듬을 중심으로 브랜드 세계관을 표현하는 세 번째 개인 가로형 영상 프로젝트 요약 자리입니다.
-                  </p>
-                </div>
-
-                <div class="project-info-side">
-                  <ul class="tag-list" aria-label="작업 태그">
-                    <li>모션그래픽</li>
-                    <li>합성·색보정</li>
-                  </ul>
-                  <span class="card-action-link">상세 와이어프레임 보기 →</span>
-                </div>
-              </div>
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. 숏폼 프로젝트 (2개) -->
-    <section class="section section-tinted" id="shortform-works" aria-labelledby="shortform-title">
-      <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">03 / 숏폼 프로젝트 (SHORT-FORM PROJECTS)</span>
-          <span class="meta-spec">총 2개 프로젝트 · 9:16 세로 비율 고정 · 와이드 비대칭 배치</span>
-        </div>
-
-        <div class="shortform-layout">
-          <!-- 좌측 설명 컬럼 -->
-          <div class="shortform-aside">
-            <h2 id="shortform-title" class="section-title">숏폼 프로젝트</h2>
-            <p class="section-desc">
-              짧은 시간 안에 시선을 사로잡고 브랜드와 제품의 메시지를 명확하게 전달하는 세로형(9:16) 영상 프로젝트 영역입니다.
-            </p>
-
-            <div class="wf-note-box">
-              <p class="wf-note-title">반응형 배치 안내</p>
-              <p>
-                와이드스크린에서는 세로 영상이 과도하게 확대되지 않도록 좌측 설명 + 우측 9:16 카드 2열로 구성하며, 휴대폰에서는 화면 너비에 맞춰 자연스럽게 정렬됩니다.
-              </p>
-            </div>
-
-            <ul class="bullet-meta-list">
-              <li>권장 비율: <code>9:16</code> (1080 × 1920)</li>
-              <li>구성 포인트: 초반 훅(Hook) · 핵심 제품 장점 · 엔딩 메시지</li>
-              <li>플랫폼 대응: 릴스 / 쇼츠 / 틱톡 포맷 호환</li>
-            </ul>
-          </div>
-
-          <!-- 우측 9:16 카드 2개 -->
-          <div class="shortform-grid">
-            <!-- S-01 -->
-            <article class="project-card shortform-card" data-project-id="s-01">
-              <button type="button" class="project-card-btn" aria-label="숏폼 프로젝트 01 상세 레이아웃 보기">
-                <div class="wf-media ratio-9-16">
-                  <span class="wf-corner-badge top-left">S-01</span>
-                  <span class="wf-corner-badge top-right">9:16 · 00:15 (임시)</span>
-                  <div class="wf-crosshair" aria-hidden="true"></div>
-                  <div class="wf-play-placeholder" aria-hidden="true">
-                    <span class="play-triangle"></span>
-                    <span class="play-caption">세로형 숏폼 프리뷰 영역</span>
-                  </div>
-                  <!-- 모바일 UI 안전 영역 가이드 -->
-                  <div class="safe-zone-guide" aria-hidden="true">
-                    <span>하단 캡션 / 플랫폼 UI 안전 영역</span>
-                  </div>
-                </div>
-
-                <div class="project-info shortform-info">
-                  <div class="project-meta-line">
-                    <span class="project-code">S-01</span>
-                    <span class="meta-divider">·</span>
-                    <span>숏폼 콘텐츠 (임시)</span>
-                  </div>
-                  <h3 class="project-title">[임시] 숏폼 프로젝트 01 제목</h3>
-                  <p class="project-summary">
-                    짧은 호흡 안에서 제품의 첫인상과 핵심 포인트를 전달하는 세로형 영상 설명 자리입니다.
-                  </p>
-                  <span class="card-action-link">상세 와이어프레임 보기 →</span>
-                </div>
-              </button>
-            </article>
-
-            <!-- S-02 -->
-            <article class="project-card shortform-card" data-project-id="s-02">
-              <button type="button" class="project-card-btn" aria-label="숏폼 프로젝트 02 상세 레이아웃 보기">
-                <div class="wf-media ratio-9-16">
-                  <span class="wf-corner-badge top-left">S-02</span>
-                  <span class="wf-corner-badge top-right">9:16 · 00:30 (임시)</span>
-                  <div class="wf-crosshair" aria-hidden="true"></div>
-                  <div class="wf-play-placeholder" aria-hidden="true">
-                    <span class="play-triangle"></span>
-                    <span class="play-caption">세로형 숏폼 프리뷰 영역</span>
-                  </div>
-                  <div class="safe-zone-guide" aria-hidden="true">
-                    <span>하단 캡션 / 플랫폼 UI 안전 영역</span>
-                  </div>
-                </div>
-
-                <div class="project-info shortform-info">
-                  <div class="project-meta-line">
-                    <span class="project-code">S-02</span>
-                    <span class="meta-divider">·</span>
-                    <span>AI 캐릭터·제품 숏폼 (임시)</span>
-                  </div>
-                  <h3 class="project-title">[임시] 숏폼 프로젝트 02 제목</h3>
-                  <p class="project-summary">
-                    흥미와 메시지를 균형 있게 연결하여 기억에 남도록 연출한 세로형 영상 설명 자리입니다.
-                  </p>
-                  <span class="card-action-link">상세 와이어프레임 보기 →</span>
-                </div>
-              </button>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. 제작 철학 & 선호 연출 -->
-    <section class="section" id="philosophy" aria-labelledby="philosophy-title">
-      <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">04 / 제작 철학 (PHILOSOPHY &amp; DIRECTION)</span>
-          <span class="meta-spec">핵심 메시지 강조 밴드 + 2축 기준 카드</span>
-        </div>
-
-        <div class="philosophy-banner">
-          <span class="eyebrow">제작 철학</span>
-          <h2 id="philosophy-title" class="philosophy-quote">
-            “예쁘기만 한 영상이 아니라,<br />
-            제품의 매력과 메시지가 함께 전달되는 영상.”
+        <div class="split-head">
+          <h2 id="overview-title" class="display-title">
+            <span>아이디어를</span>
+            <span>화면으로 옮깁니다</span>
           </h2>
-          <p class="philosophy-caption">
-            시각적 완성도와 전달력을 함께 추구합니다.
+          <p class="split-desc">
+            아이디어가 비주얼이 되는 곳. 디자인과 AI, 영상 제작을 통해 브랜드와 제품의 매력을 구체적인 시각 결과물로 구현합니다.
           </p>
         </div>
 
-        <div class="two-col-grid philosophy-pillars">
-          <div class="wf-card">
-            <span class="card-index">01 · 첫인상</span>
-            <h3>감각적이고 고급스럽다.</h3>
-            <p>
-              브랜드의 무드에 맞는 미장센과 색감, 조명, 구도, 질감으로 화면의 첫인상을 정돈되게 설계합니다.
-            </p>
-          </div>
-          <div class="wf-card">
-            <span class="card-index">02 · 시청 후</span>
-            <h3>어떤 제품인지, 무엇이 좋은지 이해된다.</h3>
-            <p>
-              단순한 시각 효과에 그치지 않고, 제품의 특징과 장점이 직관적으로 남는 흐름과 메시지를 구성합니다.
-            </p>
-          </div>
+        <div class="stat-row">
+          <article class="stat-card">
+            <span class="mono-label">전문 분야</span>
+            <strong>AI 기반 브랜드·제품 콘텐츠 제작</strong>
+          </article>
+          <article class="stat-card">
+            <span class="mono-label">수록 작업</span>
+            <strong>와이드 영상 3편 · 숏폼 2편</strong>
+          </article>
+          <article class="stat-card">
+            <span class="mono-label">핵심 방향</span>
+            <strong>감각적 비주얼 + 명확한 메시지 전달</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03. 작업 쇼케이스
+         썸네일 교체: 각 .media-slot 안에 <img> 또는 <video>를 넣으면 됩니다.
+         예) <img src="./assets/w-01.jpg" alt="W-01 썸네일" />
+         ================================================================ -->
+    <section class="section works" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <div class="split-head">
+          <h2 id="works-title" class="display-title">
+            <span>와이드와 숏폼</span>
+            <span>하나의 아카이브</span>
+          </h2>
+          <p class="split-desc">
+            브랜드와 제품의 분위기, 디테일, 메시지를 가로형 시네마틱 비율과 세로형 숏폼으로 구성한 개인 영상 아카이브입니다. 카드를 누르면 상세를 볼 수 있고, 길게 누르면 콘셉트 프레임을 확인할 수 있습니다.
+          </p>
         </div>
 
-        <div class="two-col-grid taste-grid">
-          <div class="wf-panel">
-            <div class="panel-header">
-              <span class="meta-label">선호 콘텐츠</span>
-              <span class="wf-tag">3개 항목</span>
+        <div class="filter-row" role="tablist" aria-label="작업 형식 필터">
+          <button type="button" class="pill-tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
+          <button type="button" class="pill-tab" data-filter="wide" role="tab" aria-selected="false">와이드 16:9</button>
+          <button type="button" class="pill-tab" data-filter="short" role="tab" aria-selected="false">숏폼 9:16</button>
+        </div>
+      </div>
+
+      <div class="works-rail" id="worksRail">
+        <!-- W-01 대표 와이드 -->
+        <article class="work-card is-wide" data-project-id="w-01" data-format="wide" id="widescreen-works">
+          <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 01 상세 보기">
+            <div class="media-slot ratio-16-9 scene-w01">
+              <!-- 썸네일 교체 위치: assets/w-01.jpg -->
+              <div class="media-hold" aria-hidden="true">
+                <span class="mono-label">콘셉트 프레임</span>
+              </div>
+              <div class="media-chips">
+                <span>W-01</span>
+                <span>16:9</span>
+                <span>브랜드·제품</span>
+              </div>
+              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
             </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>AI 영상 제작</span>
+                <span>비주얼 디렉션</span>
+                <span>후반 편집</span>
+              </div>
+              <h3>브랜드·제품 필름</h3>
+              <p>제품의 핵심 특징과 브랜드 무드를 정돈된 구도·조명·질감으로 담아낸 대표 가로형 AI 영상 프로젝트입니다.</p>
+            </div>
+          </button>
+        </article>
+
+        <!-- W-02 -->
+        <article class="work-card is-wide" data-project-id="w-02" data-format="wide">
+          <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 02 상세 보기">
+            <div class="media-slot ratio-16-9 scene-w02">
+              <!-- 썸네일 교체 위치: assets/w-02.jpg -->
+              <div class="media-hold" aria-hidden="true">
+                <span class="mono-label">콘셉트 프레임</span>
+              </div>
+              <div class="media-chips">
+                <span>W-02</span>
+                <span>16:9</span>
+                <span>제품 콘셉트</span>
+              </div>
+              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>AI 이미지·영상</span>
+                <span>제품 스토리텔링</span>
+              </div>
+              <h3>제품 콘셉트 영상</h3>
+              <p>제품의 장점과 사용 맥락을 직관적으로 보여주는 두 번째 개인 가로형 영상 프로젝트입니다.</p>
+            </div>
+          </button>
+        </article>
+
+        <!-- W-03 -->
+        <article class="work-card is-wide" data-project-id="w-03" data-format="wide">
+          <button type="button" class="work-card-btn" aria-label="와이드 프로젝트 03 상세 보기">
+            <div class="media-slot ratio-16-9 scene-w03">
+              <!-- 썸네일 교체 위치: assets/w-03.jpg -->
+              <div class="media-hold" aria-hidden="true">
+                <span class="mono-label">콘셉트 프레임</span>
+              </div>
+              <div class="media-chips">
+                <span>W-03</span>
+                <span>16:9</span>
+                <span>브랜드 필름</span>
+              </div>
+              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>모션그래픽</span>
+                <span>합성·색보정</span>
+              </div>
+              <h3>브랜드 필름</h3>
+              <p>색감, 미장센, 사운드 리듬을 중심으로 브랜드 세계관을 표현하는 세 번째 개인 가로형 영상 프로젝트입니다.</p>
+            </div>
+          </button>
+        </article>
+
+        <!-- S-01 -->
+        <article class="work-card is-short" data-project-id="s-01" data-format="short" id="shortform-works">
+          <button type="button" class="work-card-btn" aria-label="숏폼 프로젝트 01 상세 보기">
+            <div class="media-slot ratio-9-16 scene-s01">
+              <!-- 썸네일 교체 위치: assets/s-01.jpg 또는 s-01.mp4 -->
+              <div class="media-hold" aria-hidden="true">
+                <span class="mono-label">콘셉트 프레임</span>
+              </div>
+              <div class="media-chips">
+                <span>S-01</span>
+                <span>9:16</span>
+                <span>00:15</span>
+              </div>
+              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>숏폼</span>
+                <span>릴스 · 쇼츠</span>
+              </div>
+              <h3>숏폼 프로젝트 01</h3>
+              <p>짧은 호흡 안에서 제품의 첫인상과 핵심 포인트를 전달하는 세로형 영상입니다.</p>
+            </div>
+          </button>
+        </article>
+
+        <!-- S-02 -->
+        <article class="work-card is-short" data-project-id="s-02" data-format="short">
+          <button type="button" class="work-card-btn" aria-label="숏폼 프로젝트 02 상세 보기">
+            <div class="media-slot ratio-9-16 scene-s02">
+              <!-- 썸네일 교체 위치: assets/s-02.jpg 또는 s-02.mp4 -->
+              <div class="media-hold" aria-hidden="true">
+                <span class="mono-label">콘셉트 프레임</span>
+              </div>
+              <div class="media-chips">
+                <span>S-02</span>
+                <span>9:16</span>
+                <span>00:30</span>
+              </div>
+              <span class="hold-hint">길게 눌러 콘셉트 보기</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>AI 캐릭터</span>
+                <span>제품 숏폼</span>
+              </div>
+              <h3>숏폼 프로젝트 02</h3>
+              <p>흥미와 메시지를 균형 있게 연결하여 기억에 남도록 연출한 세로형 영상입니다.</p>
+            </div>
+          </button>
+        </article>
+      </div>
+
+      <div class="container works-foot">
+        <p class="works-note">
+          권장 숏폼 비율은 <code>9:16</code> (1080 × 1920)이며, 초반 훅 · 핵심 제품 장점 · 엔딩 메시지 흐름으로 릴스 / 쇼츠 / 틱톡에 맞춥니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. 비포 / 애프터 비교
+         이미지 교체: .compare-before / .compare-after 배경을 실제 스틸로 바꾸세요.
+         ================================================================ -->
+    <section class="section compare" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="center-head">
+          <h2 id="compare-title" class="display-title is-center">
+            <span>새로운 가능성</span>
+            <span>같은 출발점</span>
+          </h2>
+          <div class="filter-row is-center" role="tablist" aria-label="비교 프리셋">
+            <button type="button" class="pill-tab is-active" data-preset="concept" role="tab" aria-selected="true">컨셉 → 시네마틱</button>
+            <button type="button" class="pill-tab" data-preset="still" role="tab" aria-selected="false">스틸 → 모션</button>
+            <button type="button" class="pill-tab" data-preset="prompt" role="tab" aria-selected="false">프롬프트 → 룩북</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-stage-wrap">
+        <div class="compare-stage" id="compareStage" data-preset="concept">
+          <div class="compare-layer compare-after scene-after-concept" id="compareAfter">
+            <span class="compare-tag">완성 프레임</span>
+          </div>
+          <div class="compare-layer compare-before scene-before-concept" id="compareBefore">
+            <span class="compare-tag">입력 · 콘셉트</span>
+          </div>
+          <div
+            class="compare-handle"
+            id="compareHandle"
+            role="slider"
+            tabindex="0"
+            aria-label="비포 애프터 비교 슬라이더"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          >
+            <span class="compare-knob" aria-hidden="true">↔</span>
+          </div>
+        </div>
+        <p class="compare-caption" id="compareCaption">콘셉트 스케치를 시네마틱 브랜드 프레임으로 확장합니다. 핸들을 드래그해 전후를 비교해 보세요.</p>
+      </div>
+    </section>
+
+    <!-- 05. 제작 철학 -->
+    <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="container">
+        <div class="split-head">
+          <h2 id="philosophy-title" class="display-title">
+            <span>예쁘기만 한 영상보다</span>
+            <span>메시지까지 남는 화면</span>
+          </h2>
+          <p class="split-desc">
+            “예쁘기만 한 영상이 아니라, 제품의 매력과 메시지가 함께 전달되는 영상.” 시각적 완성도와 전달력을 함께 추구합니다.
+          </p>
+        </div>
+
+        <div class="card-grid two">
+          <article class="soft-card">
+            <span class="mono-label">01 · 첫인상</span>
+            <h3>감각적이고 고급스럽다.</h3>
+            <p>브랜드의 무드에 맞는 미장센과 색감, 조명, 구도, 질감으로 화면의 첫인상을 정돈되게 설계합니다.</p>
+          </article>
+          <article class="soft-card">
+            <span class="mono-label">02 · 시청 후</span>
+            <h3>어떤 제품인지, 무엇이 좋은지 이해된다.</h3>
+            <p>단순한 시각 효과에 그치지 않고, 제품의 특징과 장점이 직관적으로 남는 흐름과 메시지를 구성합니다.</p>
+          </article>
+        </div>
+
+        <div class="card-grid two taste-grid">
+          <article class="soft-card">
+            <span class="mono-label">선호 콘텐츠</span>
             <ul class="clean-list">
               <li>감각적이고 고급스러운 브랜드·제품 광고</li>
               <li>제품의 특징과 장점을 직관적으로 보여주는 광고</li>
               <li>짧은 시간 안에 흥미와 메시지를 전달하는 숏폼 콘텐츠</li>
             </ul>
-          </div>
-
-          <div class="wf-panel">
-            <div class="panel-header">
-              <span class="meta-label">비주얼 취향</span>
-              <span class="wf-tag">4개 요소</span>
-            </div>
+          </article>
+          <article class="soft-card">
+            <span class="mono-label">비주얼 취향</span>
             <ul class="clean-list">
               <li>미장센과 색감</li>
               <li>조명, 구도, 질감</li>
               <li>세밀한 디테일과 전체적인 완성도</li>
               <li>제품의 매력을 돋보이게 하는 정돈된 연출</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 05. 소개 (About) -->
-    <section class="section section-tinted" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">05 / 소개 (ABOUT)</span>
-          <span class="meta-spec">좌측 이미지 슬롯(4:5) + 우측 소개 카피 전문</span>
+    <!-- 06. 소개 -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <div class="about-visual">
+          <!-- 프로필/무드보드 교체: assets/about.jpg 를 .about-photo 안에 넣으세요. -->
+          <div class="about-photo scene-about" role="img" aria-label="크리에이터 프로필 또는 무드보드 이미지 자리">
+            <span class="mono-label">프로필 / 무드보드 · 4:5</span>
+          </div>
+          <dl class="identity-list">
+            <div>
+              <dt>이름</dt>
+              <dd>FRAME ARCHIVE</dd>
+            </div>
+            <div>
+              <dt>형태</dt>
+              <dd>개인 AI 영상·비주얼 포트폴리오 아카이브</dd>
+            </div>
+            <div>
+              <dt>정체성</dt>
+              <dd>Visual Storyteller</dd>
+            </div>
+            <div>
+              <dt>전문 분야</dt>
+              <dd>AI 기반 브랜드·제품 콘텐츠 제작</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="about-layout">
-          <div class="about-visual">
-            <div class="wf-media ratio-4-5" role="img" aria-label="크리에이터 프로필 또는 무드보드 이미지 자리">
-              <span class="wf-corner-badge top-left">프로필 / 무드보드</span>
-              <span class="wf-corner-badge top-right">4:5 비율</span>
-              <div class="wf-crosshair" aria-hidden="true"></div>
-              <span class="wf-center-label">인물 사진 또는 작업 무드 이미지 영역</span>
-            </div>
-
-            <div class="identity-box">
-              <dl>
-                <div>
-                  <dt>이름</dt>
-                  <dd>FRAME ARCHIVE</dd>
-                </div>
-                <div>
-                  <dt>형태</dt>
-                  <dd>개인 AI 영상·비주얼 포트폴리오 아카이브</dd>
-                </div>
-                <div>
-                  <dt>정체성</dt>
-                  <dd>Visual Storyteller</dd>
-                </div>
-                <div>
-                  <dt>전문 분야</dt>
-                  <dd>AI 기반 브랜드·제품 콘텐츠 제작</dd>
-                </div>
-              </dl>
-            </div>
+        <div class="about-copy">
+          <h2 id="about-title" class="display-title">
+            <span>시각디자인에서</span>
+            <span>AI 영상까지</span>
+          </h2>
+          <div class="copy-body">
+            <p>숏폼 콘텐츠가 새로운 소통 방식이자 중요한 마케팅 수단으로 자리 잡으면서 영상 콘텐츠 제작에 관심을 갖게 되었습니다.</p>
+            <p>짧은 시간 안에 브랜드와 제품의 매력을 효과적으로 전달하는 영상에 흥미를 느꼈으며, 특히 감각적인 비주얼과 명확한 메시지가 조화를 이루는 광고 콘텐츠를 지향합니다.</p>
+            <p>시각디자인을 바탕으로 색감과 조명, 구도와 질감 등 화면을 구성하는 요소에 집중하며, 생성형 AI와 다양한 디자인 도구를 활용해 제품의 특징과 브랜드의 분위기를 시각적으로 구현합니다.</p>
+            <p>단순히 시선을 끄는 것을 넘어, 제품이 가진 매력을 자연스럽게 전달하고 오래 기억되는 비주얼 콘텐츠를 만들어가고자 합니다.</p>
           </div>
 
-          <div class="about-copy">
-            <span class="eyebrow">About · 소개</span>
-            <h2 id="about-title" class="section-title">시각디자인에서 AI 영상까지,<br />확장된 스토리텔링</h2>
-
-            <div class="copy-body">
-              <p>
-                숏폼 콘텐츠가 새로운 소통 방식이자 중요한 마케팅 수단으로 자리 잡으면서 영상 콘텐츠 제작에 관심을 갖게 되었습니다.
-              </p>
-              <p>
-                짧은 시간 안에 브랜드와 제품의 매력을 효과적으로 전달하는 영상에 흥미를 느꼈으며, 특히 감각적인 비주얼과 명확한 메시지가 조화를 이루는 광고 콘텐츠를 지향합니다.
-              </p>
-              <p>
-                시각디자인을 바탕으로 색감과 조명, 구도와 질감 등 화면을 구성하는 요소에 집중하며, 생성형 AI와 다양한 디자인 도구를 활용해 제품의 특징과 브랜드의 분위기를 시각적으로 구현합니다.
-              </p>
-              <p>
-                단순히 시선을 끄는 것을 넘어, 제품이 가진 매력을 자연스럽게 전달하고 오래 기억되는 비주얼 콘텐츠를 만들어가고자 합니다.
-              </p>
-            </div>
-
-            <div class="wf-panel origin-panel">
-              <div class="panel-header">
-                <span class="meta-label">관심 계기 요약</span>
-                <span class="wf-tag">카피 가이드 03</span>
-              </div>
-              <ol class="step-inline-list">
-                <li>
-                  <span class="step-num">01</span>
-                  <span>숏폼 콘텐츠가 일상적인 소비 방식이자 주요 마케팅·바이럴 수단으로 자리 잡는 흐름에 자연스럽게 관심을 가짐</span>
-                </li>
-                <li>
-                  <span class="step-num">02</span>
-                  <span>짧은 시간 안에 브랜드와 제품의 매력을 전달하는 영상에 흥미를 느낌</span>
-                </li>
-                <li>
-                  <span class="step-num">03</span>
-                  <span>기존 시각디자인 경험을 바탕으로 영상 제작과 생성형 AI까지 관심과 제작 영역을 확장</span>
-                </li>
-              </ol>
-            </div>
-          </div>
+          <ol class="origin-list">
+            <li>
+              <span>01</span>
+              <p>숏폼 콘텐츠가 일상적인 소비 방식이자 주요 마케팅·바이럴 수단으로 자리 잡는 흐름에 자연스럽게 관심을 가짐</p>
+            </li>
+            <li>
+              <span>02</span>
+              <p>짧은 시간 안에 브랜드와 제품의 매력을 전달하는 영상에 흥미를 느낌</p>
+            </li>
+            <li>
+              <span>03</span>
+              <p>기존 시각디자인 경험을 바탕으로 영상 제작과 생성형 AI까지 관심과 제작 영역을 확장</p>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- 06. 핵심 역량 (Core Expertise) -->
-    <section class="section" id="expertise" aria-labelledby="expertise-title">
+    <!-- 07. 핵심 역량 -->
+    <section class="section expertise" id="expertise" aria-labelledby="expertise-title">
       <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">06 / 핵심 역량 (CORE EXPERTISE)</span>
-          <span class="meta-spec">와이드 4열 → 태블릿 2열 → 모바일 1열</span>
+        <div class="split-head">
+          <h2 id="expertise-title" class="display-title">
+            <span>네 가지 역량</span>
+            <span>하나의 완성도</span>
+          </h2>
+          <p class="split-desc">
+            AI 도구 사용 자체보다 디자인적 해석, 제품 표현, 영상 완성도에 집중하는 4가지 핵심 영역입니다.
+          </p>
         </div>
 
-        <div class="section-header">
-          <div>
-            <h2 id="expertise-title" class="section-title">Core Expertise</h2>
-            <p class="section-desc">
-              AI 도구 사용 자체보다 디자인적 해석, 제품 표현, 영상 완성도에 집중하는 4가지 핵심 영역입니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="four-col-grid">
-          <article class="wf-card expertise-card">
-            <span class="card-index">01</span>
+        <div class="card-grid four">
+          <article class="soft-card expertise-card">
+            <span class="mono-label">01</span>
             <h3>Visual Direction</h3>
             <p>브랜드 콘셉트에 맞는 색감, 조명, 구도 및 미장센 설계</p>
           </article>
-
-          <article class="wf-card expertise-card">
-            <span class="card-index">02</span>
+          <article class="soft-card expertise-card">
+            <span class="mono-label">02</span>
             <h3>AI Content Creation</h3>
             <p>생성형 AI를 활용한 이미지 및 영상 제작</p>
           </article>
-
-          <article class="wf-card expertise-card">
-            <span class="card-index">03</span>
+          <article class="soft-card expertise-card">
+            <span class="mono-label">03</span>
             <h3>Video Production</h3>
             <p>영상 편집, 모션그래픽, 합성 및 후반 작업</p>
           </article>
-
-          <article class="wf-card expertise-card">
-            <span class="card-index">04</span>
+          <article class="soft-card expertise-card">
+            <span class="mono-label">04</span>
             <h3>Brand Storytelling</h3>
             <p>브랜드와 제품의 특징을 시각적인 이야기로 표현</p>
           </article>
@@ -591,24 +510,22 @@
       </div>
     </section>
 
-    <!-- 07. 경험 및 사용 도구 -->
-    <section class="section section-tinted" id="experience-tools" aria-labelledby="exp-tools-title">
+    <!-- 08. 경험 & 사용 도구 -->
+    <section class="section experience" id="experience-tools" aria-labelledby="exp-tools-title">
       <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">07 / 경험 및 사용 도구 (EXPERIENCE &amp; TOOLS)</span>
-          <span class="meta-spec">2열 분할 · 상세 숙련도·기여도는 추후 프로젝트별 표기</span>
+        <div class="split-head">
+          <h2 id="exp-tools-title" class="display-title">
+            <span>쌓아온 경험</span>
+            <span>쓰는 도구</span>
+          </h2>
+          <p class="split-desc">
+            패션·시각디자인에서 디지털 디자인, AI 캐릭터와 브랜드 영상까지. 각 도구의 숙련도와 프로젝트별 기여도는 실제 결과물에 맞춰 추후 표기합니다.
+          </p>
         </div>
 
-        <div class="section-header">
-          <h2 id="exp-tools-title" class="section-title">경험 및 사용 도구</h2>
-        </div>
-
-        <div class="two-col-grid">
-          <div class="wf-panel">
-            <div class="panel-header">
-              <span class="meta-label">경험 (EXPERIENCE)</span>
-              <span class="wf-tag">확인된 이력</span>
-            </div>
+        <div class="card-grid two">
+          <article class="soft-card">
+            <span class="mono-label">경험</span>
             <ul class="line-list">
               <li>패션디자인 및 시각디자인 교육</li>
               <li>디지털 디자인 업무</li>
@@ -616,86 +533,163 @@
               <li>AI 캐릭터 콘텐츠 기획 및 영상 제작</li>
               <li>브랜드·제품 중심의 AI 이미지 및 영상 프로젝트 작업</li>
             </ul>
-          </div>
-
-          <div class="wf-panel">
-            <div class="panel-header">
-              <span class="meta-label">사용 도구 (TOOLS)</span>
-              <span class="wf-tag">제작 환경</span>
-            </div>
-            <ul class="tool-grid">
-              <li><span class="tool-abbr">Ps</span>Adobe Photoshop</li>
-              <li><span class="tool-abbr">Ai</span>Adobe Illustrator</li>
-              <li><span class="tool-abbr">Pr</span>Adobe Premiere Pro</li>
-              <li><span class="tool-abbr">Ae</span>Adobe After Effects</li>
-              <li class="tool-wide"><span class="tool-abbr">AI</span>생성형 AI 이미지·영상 도구</li>
+          </article>
+          <article class="soft-card">
+            <span class="mono-label">사용 도구</span>
+            <ul class="tool-pills">
+              <li>Adobe Photoshop</li>
+              <li>Adobe Illustrator</li>
+              <li>Adobe Premiere Pro</li>
+              <li>Adobe After Effects</li>
+              <li>생성형 AI 이미지·영상 도구</li>
             </ul>
-            <p class="panel-footnote">
-              ※ 각 도구의 숙련도와 구체적인 프로젝트별 기여도는 실제 결과물 및 작업 이력에 맞춰 별도 표기할 예정입니다.
-            </p>
-          </div>
+            <p class="panel-footnote">각 도구의 숙련도와 구체적인 프로젝트별 기여도는 실제 결과물 및 작업 이력에 맞춰 별도 표기할 예정입니다.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 08. 클로징 & 문의 (Closing / Contact) -->
-    <section class="section closing-section" id="contact" aria-labelledby="closing-title">
+    <!-- 09. 문의 + 프로세스 FAQ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-meta-bar">
-          <span class="meta-label">08 / 클로징 및 문의 (CLOSING &amp; CONTACT)</span>
-          <span class="meta-spec">최종 메시지 + 연락처 와이어프레임 슬롯</span>
-        </div>
-
-        <div class="closing-frame">
-          <span class="eyebrow">Closing</span>
-          <h2 id="closing-title" class="closing-title">Let's Bring Your Vision to Life.</h2>
-          <p class="closing-lead">
-            브랜드가 가진 가능성을 새로운 시각으로 발견하고, 기억에 남는 비주얼로 만들어갑니다.
-          </p>
-
-          <div class="contact-slots" aria-label="임시 연락처 링크 자리">
-            <div class="contact-slot">
-              <span class="meta-key">이메일</span>
-              <span class="meta-val">[임시] email@example.com</span>
-            </div>
-            <div class="contact-slot">
-              <span class="meta-key">인스타그램 / 릴스</span>
-              <span class="meta-val">[임시] @frame.archive</span>
-            </div>
-            <div class="contact-slot">
-              <span class="meta-key">유튜브 / 비메오</span>
-              <span class="meta-val">[임시] 채널 링크 자리</span>
-            </div>
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="mono-label">Contact</p>
+            <h2 id="contact-title" class="display-title">
+              <span>비전을</span>
+              <span>함께 완성합니다</span>
+            </h2>
+            <p class="contact-lead">
+              브랜드가 가진 가능성을 새로운 시각으로 발견하고, 기억에 남는 비주얼로 만들어갑니다.
+            </p>
+            <ul class="contact-slots">
+              <li>
+                <span class="mono-label">이메일</span>
+                <!-- 실제 이메일로 교체하세요 -->
+                <a href="mailto:email@example.com">email@example.com</a>
+              </li>
+              <li>
+                <span class="mono-label">인스타그램 / 릴스</span>
+                <!-- 실제 계정으로 교체하세요 -->
+                <a href="https://instagram.com/frame.archive" rel="noopener noreferrer" target="_blank">@frame.archive</a>
+              </li>
+              <li>
+                <span class="mono-label">유튜브 / 비메오</span>
+                <!-- 실제 채널 링크로 교체하세요 -->
+                <span>채널 링크 자리</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="closing-actions">
-            <button type="button" class="btn btn-primary" disabled title="실제 이메일 연동 전 임시 버튼">
-              협업 문의하기 (연결 예정)
-            </button>
-            <a class="btn btn-secondary" href="#widescreen-works">다시 프로젝트 보기</a>
+          <form class="contact-form" id="contactForm" action="mailto:email@example.com" method="get">
+            <label>
+              이름
+              <input type="text" name="name" autocomplete="name" placeholder="성함 또는 브랜드명" required />
+            </label>
+            <label>
+              이메일
+              <input type="email" name="email" autocomplete="email" placeholder="회신 받을 이메일" required />
+            </label>
+            <label>
+              프로젝트 유형
+              <select name="type">
+                <option>브랜드·제품 필름</option>
+                <option>숏폼 콘텐츠</option>
+                <option>비주얼 디렉션</option>
+                <option>기타 협업</option>
+              </select>
+            </label>
+            <label>
+              메시지
+              <textarea name="body" rows="4" placeholder="원하시는 분위기, 제품, 일정 등을 알려주세요." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-solid">문의 보내기</button>
+            <p class="form-note">이메일 또는 인스타그램으로 연락해 주세요.</p>
+          </form>
+        </div>
+
+        <div class="faq-block">
+          <h2 class="display-title is-center" id="faq-title">
+            <span>자주 묻는</span>
+            <span>질문</span>
+          </h2>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                FRAME ARCHIVE는 어떤 작업을 하나요?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>AI 기반 브랜드·제품 콘텐츠를 중심으로, 와이드 시네마틱 영상과 숏폼, 비주얼 디렉션을 함께 다룹니다.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                와이드 영상과 숏폼은 어떻게 다른가요?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>와이드 16:9는 브랜드 무드와 제품 디테일을 가로 시네마틱으로 담고, 숏폼 9:16은 짧은 시간 안에 훅과 메시지를 전달합니다.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                협업은 어떻게 시작하나요?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>이메일 또는 인스타그램으로 제품, 원하는 분위기, 활용 채널을 보내주시면 브리프를 정리한 뒤 비주얼 방향을 제안합니다.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                어떤 도구를 사용하나요?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>Adobe Photoshop, Illustrator, Premiere Pro, After Effects와 생성형 AI 이미지·영상 도구를 사용합니다.</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false">
+                제작은 어떤 순서로 진행되나요?
+                <span aria-hidden="true">+</span>
+              </button>
+              <div class="accordion-panel" hidden>
+                <p>브리프 정리 → 비주얼 디렉션 → AI 제작과 후반 편집 → 납품 순으로 진행하며, 각 단계에서 제품의 매력과 메시지가 함께 남는지 확인합니다.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 푸터 -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong class="footer-brand">FRAME ARCHIVE</strong>
-        <p class="footer-note">
-          현재 문서는 최종 시각 디자인 적용 전 와이어프레임·반응형 레이아웃 검토용 초안입니다.
-        </p>
+        <strong>FRAME ARCHIVE</strong>
+        <p>개인 AI 영상·비주얼 포트폴리오 아카이브</p>
       </div>
       <div class="footer-right">
-        <span class="footer-copy">© 2026 FRAME ARCHIVE</span>
-        <a href="#top" class="back-to-top">맨 위로 ↑</a>
+        <span>© 2026 FRAME ARCHIVE</span>
+        <a href="#top">맨 위로</a>
       </div>
     </div>
+    <div class="footer-watermark" aria-hidden="true">FRAME ARCHIVE</div>
   </footer>
 
-  <!-- 프로젝트 상세 페이지 와이어프레임 모달 -->
+  <!-- 히어로를 지난 뒤 나타나는 하단 플로팅 내비 -->
+  <nav class="float-nav" id="floatNav" aria-label="빠른 섹션 이동" hidden>
+    <a href="#works">영상</a>
+    <a href="#shortform-works">숏폼</a>
+    <a href="#compare">비교</a>
+    <a href="#about">소개</a>
+    <a href="#contact">문의</a>
+    <a class="float-cta" href="#contact">협업 문의</a>
+  </nav>
+
+  <!-- 프로젝트 상세 모달 -->
   <div
     class="modal-backdrop"
     id="projectModal"
@@ -707,62 +701,57 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-header-meta">
-          <span class="project-code" id="modalCode">W-01</span>
-          <span class="wf-tag" id="modalFormat">와이드 16:9</span>
+          <span class="code-chip" id="modalCode">W-01</span>
+          <span class="mono-label" id="modalFormat">와이드 16:9</span>
         </div>
-        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="상세 창 닫기">
-          닫기 ✕
-        </button>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="상세 창 닫기">닫기</button>
       </div>
 
       <div class="modal-body">
         <div class="modal-media-wrap" id="modalMediaWrap">
-          <div class="wf-media ratio-16-9" id="modalMediaBox">
-            <span class="wf-corner-badge top-left">상세 영상 플레이어 영역</span>
-            <span class="wf-corner-badge top-right" id="modalRatioLabel">16:9</span>
-            <div class="wf-crosshair" aria-hidden="true"></div>
-            <div class="wf-play-placeholder" aria-hidden="true">
-              <span class="play-triangle"></span>
-              <span class="play-caption">최종 영상 임베드 자리</span>
+          <!-- 상세 영상 교체: 모달이 열릴 때 script.js에서 video/img를 연결할 수 있습니다. -->
+          <div class="media-slot ratio-16-9" id="modalMediaBox">
+            <div class="media-chips">
+              <span>상세 영상</span>
+              <span id="modalRatioLabel">16:9</span>
             </div>
           </div>
         </div>
 
         <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
-        <p class="modal-desc" id="modalDesc">프로젝트 설명 자리</p>
+        <p class="modal-desc" id="modalDesc">프로젝트 설명</p>
 
         <div class="modal-meta-grid">
-          <div class="wf-subbox">
-            <span class="meta-key">프로젝트 유형</span>
-            <span class="meta-val" id="modalType">임시 유형</span>
+          <div>
+            <span class="mono-label">프로젝트 유형</span>
+            <strong id="modalType">유형</strong>
           </div>
-          <div class="wf-subbox">
-            <span class="meta-key">영상 규격 / 러닝타임</span>
-            <span class="meta-val" id="modalDuration">16:9 · 00:00</span>
+          <div>
+            <span class="mono-label">영상 규격 / 러닝타임</span>
+            <strong id="modalDuration">16:9</strong>
           </div>
-          <div class="wf-subbox">
-            <span class="meta-key">역할 / 기여도</span>
-            <span class="meta-val">기획·비주얼 디렉션·제작 (별도 표기 예정)</span>
+          <div>
+            <span class="mono-label">역할 / 기여도</span>
+            <strong>기획·비주얼 디렉션·제작</strong>
           </div>
-          <div class="wf-subbox">
-            <span class="meta-key">사용 도구</span>
-            <span class="meta-val" id="modalTools">도구 목록 자리</span>
+          <div>
+            <span class="mono-label">사용 도구</span>
+            <strong id="modalTools">도구 목록</strong>
           </div>
         </div>
 
         <div class="modal-section">
-          <h4 class="modal-section-title">상세 스토리 / 연출 노트 자리</h4>
-          <p class="modal-note">
-            실제 결과물 등록 시 이곳에 브랜드 콘셉트, 핵심 전달 메시지, 색감·조명·구도 의도, AI 이미지/영상 생성 및 후반 작업 과정을 정리해 배치합니다.
-          </p>
+          <h4>연출 노트</h4>
+          <p id="modalNote">브랜드 콘셉트, 핵심 전달 메시지, 색감·조명·구도 의도, AI 이미지/영상 생성 및 후반 작업 과정을 이곳에 정리합니다.</p>
         </div>
 
         <div class="modal-section">
-          <h4 class="modal-section-title">스틸컷 프레임 슬롯 (3컷 예시)</h4>
+          <h4>스틸컷</h4>
+          <!-- 스틸컷 교체: assets/w-01-still-01.jpg 등 -->
           <div class="still-grid">
-            <div class="wf-media ratio-16-9"><span class="wf-corner-badge top-left">컷 01</span></div>
-            <div class="wf-media ratio-16-9"><span class="wf-corner-badge top-left">컷 02</span></div>
-            <div class="wf-media ratio-16-9"><span class="wf-corner-badge top-left">컷 03</span></div>
+            <div class="media-slot ratio-16-9 scene-still"></div>
+            <div class="media-slot ratio-16-9 scene-still"></div>
+            <div class="media-slot ratio-16-9 scene-still"></div>
           </div>
         </div>
       </div>
