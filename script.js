@@ -107,6 +107,12 @@
   const mobileDrawer = document.getElementById("mobileDrawer");
   const floatNav = document.getElementById("floatNav");
   const hero = document.getElementById("hero");
+  const heroVideo = document.getElementById("heroVideo");
+
+  // 쇼릴 source가 없으면 빈 video의 검은 화면을 숨기고 밝은 플레이스홀더를 보여 줍니다.
+  if (heroVideo && !heroVideo.getAttribute("src") && !heroVideo.querySelector("source")) {
+    heroVideo.hidden = true;
+  }
 
   const modal = document.getElementById("projectModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
