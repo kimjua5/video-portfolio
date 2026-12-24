@@ -1425,9 +1425,9 @@ section[id] {
   pointer-events: none;
   cursor: pointer;
   transition:
-    transform 0.62s var(--ease-out),
-    opacity 0.45s ease,
-    box-shadow 0.45s ease;
+    transform 0.28s var(--ease-out),
+    opacity 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .gallery-card img,
