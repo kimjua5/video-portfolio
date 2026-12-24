@@ -15,5 +15,7 @@
 3. 와이드 작업 제목·설명·파일 경로·외부 링크는 `script.js`의 `WORKS` 배열에서 수정합니다.
 4. YouTube 또는 Google Drive 백업 링크는 각 항목의 `externalUrl`에 붙여 넣습니다. 비어 있으면 모달에 `외부 링크 준비 중` 슬롯이 표시됩니다.
 5. 숏폼 카드 3편은 `assets/shortform/`의 두배기 AI 캐릭터 영상을 재생합니다. 제목·설명·YouTube Shorts 링크는 `index.html` 카드와 `script.js`의 `SHORTS` 배열에서 수정합니다.
-6. 소개 이미지: `.about-photo` 안에 프로필 또는 무드보드 이미지를 넣습니다.
-7. Selected Reels 캐러셀은 `WORKS`의 포스터·프리뷰·제목·러닝타임을 사용하며, 가운데 카드를 누르면 해당 작업 모달이 열립니다.
+6. 편집·애니메이션 카드 8편은 `assets/video-archive/` 썸네일을 쓰며, 카드를 누르면 YouTube로 이동합니다.
+7. 디자인 아카이브 5편은 `assets/design/` 커버를 쓰며, 카드를 누르면 라이트박스로 크게 봅니다.
+8. 소개 이미지: `.about-photo` 안에 프로필 또는 무드보드 이미지를 넣습니다.
+9. Selected Reels 캐러셀은 `WORKS`의 포스터·프리뷰·제목·러닝타임을 사용하며, 가운데 카드를 누르면 해당 작업 모달이 열립니다.

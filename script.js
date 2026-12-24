@@ -165,6 +165,7 @@
   const worksGrid = document.getElementById("worksGrid");
   const widescreenBlock = document.getElementById("widescreen-works");
   const shortformBlock = document.getElementById("shortform-works");
+  const editingBlock = document.getElementById("editing-works");
   const gallery = document.getElementById("gallery");
   const galleryStage = document.getElementById("galleryStage");
   const galleryTrack = document.getElementById("galleryTrack");
@@ -736,6 +737,8 @@
     ".center-head",
     ".stat-card",
     ".work-card",
+    ".edit-card",
+    ".design-card",
     ".soft-card",
     ".about-visual",
     ".about-copy",
@@ -855,9 +858,11 @@
   const applyFilter = (filter) => {
     const showWide = filter === "all" || filter === "wide";
     const showShort = filter === "all" || filter === "short";
+    const showEdit = filter === "all" || filter === "edit";
 
     if (widescreenBlock) widescreenBlock.hidden = !showWide;
     if (shortformBlock) shortformBlock.hidden = !showShort;
+    if (editingBlock) editingBlock.hidden = !showEdit;
 
     document.querySelectorAll(".work-card").forEach((card) => {
       const format = card.getAttribute("data-format");
@@ -889,6 +894,7 @@
 
     pausePreviewVideos();
     if (showWide || showShort) resumeVisiblePreviews();
+    window.requestAnimationFrame(syncFilterPill);
     window.requestAnimationFrame(revealVisibleNow);
   };
 
@@ -916,15 +922,59 @@
     });
   }
 
+  const lightbox = document.getElementById("designLightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxSubtitle = document.getElementById("lightboxSubtitle");
+  const lightboxClose = document.getElementById("lightboxClose");
+  let lastLightboxTrigger = null;
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    body.style.overflow = "";
+    if (lightboxImage) {
+      lightboxImage.removeAttribute("src");
+      lightboxImage.alt = "";
+    }
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+      lastLightboxTrigger.focus();
+    }
+  };
+
+  const openLightbox = (card) => {
+    if (!lightbox || !lightboxImage || !card) return;
+    lastLightboxTrigger = card;
+    lightboxImage.src = card.getAttribute("data-design-src") || "";
+    lightboxImage.alt = card.getAttribute("data-design-title") || "디자인 작업";
+    if (lightboxTitle) lightboxTitle.textContent = card.getAttribute("data-design-title") || "디자인 작업";
+    if (lightboxSubtitle) lightboxSubtitle.textContent = card.getAttribute("data-design-subtitle") || "";
+    lightbox.hidden = false;
+    body.style.overflow = "hidden";
+    if (lightboxClose) lightboxClose.focus();
+  };
+
+  document.querySelectorAll(".design-card").forEach((card) => {
+    card.addEventListener("click", () => openLightbox(card));
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      closeLightbox();
       closeModal();
       setMenuOpen(false);
     }
   });
 
   const navLinks = Array.from(document.querySelectorAll(".site-nav a, .float-nav a"));
-  const sections = ["gallery", "works", "shortform-works", "about", "expertise"]
+  const sections = ["gallery", "works", "shortform-works", "design", "about", "expertise"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
