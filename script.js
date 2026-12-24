@@ -4,7 +4,7 @@
    - 와이드 작업 데이터 렌더링, 필터, 상세 모달
    - 프리뷰 영상 IntersectionObserver 재생/일시정지
    - Krea 스타일 커브드 가로 캐러셀
-   - FAQ 아코디언, 하단 플로팅 내비
+   - 하단 플로팅 내비
    - 히어로 등장, 스크롤 리빌, 마이크로 인터랙션
 
    작업 제목·설명·외부 링크를 바꾸려면 아래 WORKS 배열만 수정하면 됩니다.
@@ -434,7 +434,7 @@
 
   const syncFloatNavPill = () => {
     if (!floatNav || !floatNavPill) return;
-    const active = floatNav.querySelector("a.is-active:not(.float-cta)");
+    const active = floatNav.querySelector("a.is-active");
     if (!active || !floatNav.classList.contains("is-visible")) {
       floatNavPill.classList.remove("is-ready");
       return;
@@ -739,8 +739,6 @@
     ".soft-card",
     ".about-visual",
     ".about-copy",
-    ".contact-panel",
-    ".faq-block",
     ".origin-list li"
   ].join(",");
 
@@ -925,24 +923,8 @@
     }
   });
 
-  document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const expanded = trigger.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".accordion-item").forEach((item) => {
-        const itemTrigger = item.querySelector(".accordion-trigger");
-        item.classList.remove("is-open");
-        if (itemTrigger) itemTrigger.setAttribute("aria-expanded", "false");
-      });
-      if (!expanded) {
-        trigger.setAttribute("aria-expanded", "true");
-        const item = trigger.closest(".accordion-item");
-        if (item) item.classList.add("is-open");
-      }
-    });
-  });
-
   const navLinks = Array.from(document.querySelectorAll(".site-nav a, .float-nav a"));
-  const sections = ["works", "shortform-works", "gallery", "about", "contact"]
+  const sections = ["gallery", "works", "shortform-works", "about", "expertise"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -970,17 +952,4 @@
   }
 
   window.addEventListener("resize", syncFloatNavPill, { passive: true });
-
-  const contactForm = document.getElementById("contactForm");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(contactForm);
-      const subject = encodeURIComponent(`[FRAME ARCHIVE] ${data.get("type") || "협업 문의"}`);
-      const bodyText = encodeURIComponent(
-        `이름: ${data.get("name")}\n이메일: ${data.get("email")}\n유형: ${data.get("type")}\n\n${data.get("body")}`
-      );
-      window.location.href = `mailto:email@example.com?subject=${subject}&body=${bodyText}`;
-    });
-  }
 })();
