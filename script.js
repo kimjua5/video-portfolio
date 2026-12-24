@@ -438,7 +438,8 @@
   };
 
   const updateChrome = () => {
-    const pastHero = window.scrollY > (hero ? hero.offsetHeight * 0.72 : 480);
+    const isDesignPage = body.classList.contains("design-page");
+    const pastHero = isDesignPage || window.scrollY > (hero ? hero.offsetHeight * 0.72 : 480);
     if (header) header.classList.toggle("is-scrolled", pastHero);
     if (floatNav) {
       floatNav.hidden = false;
@@ -982,6 +983,35 @@
   document.querySelectorAll(".design-card").forEach((card) => {
     card.addEventListener("click", () => openLightbox(card));
   });
+
+  const designFilter = document.getElementById("designFilter");
+  if (designFilter) {
+    const designFilterTabs = Array.from(designFilter.querySelectorAll("[data-design-filter]"));
+    const archiveCards = Array.from(document.querySelectorAll(".archive-card"));
+
+    const applyDesignFilter = (filter) => {
+      archiveCards.forEach((card) => {
+        const category = card.getAttribute("data-design-category");
+        const show = filter === "all" || category === filter;
+        card.classList.toggle("is-hidden", !show);
+        card.toggleAttribute("hidden", !show);
+        if (show) card.removeAttribute("aria-hidden");
+        else card.setAttribute("aria-hidden", "true");
+      });
+
+      designFilterTabs.forEach((tab) => {
+        const active = tab.getAttribute("data-design-filter") === filter;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+    };
+
+    designFilterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        applyDesignFilter(tab.getAttribute("data-design-filter") || "all");
+      });
+    });
+  }
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightbox) {
