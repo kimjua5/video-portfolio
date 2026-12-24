@@ -15,7 +15,7 @@
     rel="stylesheet"
   />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261224c" />
   <script>
     document.documentElement.classList.add("motion-ready");
     window.setTimeout(function () {
@@ -51,15 +51,15 @@
       </a>
 
       <nav class="site-nav" aria-label="주요 섹션 이동">
+        <a href="#gallery">프로젝트</a>
         <a href="#works">영상</a>
-        <a href="#gallery">갤러리</a>
         <a href="#about">소개</a>
-        <a href="#contact">문의</a>
+        <a href="#expertise">핵심 역량</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-ghost" href="#works">프로젝트</a>
-        <a class="btn btn-solid" href="#contact">협업 문의</a>
+        <a class="btn btn-ghost" href="#about">소개</a>
+        <a class="btn btn-solid" href="#gallery">프로젝트</a>
         <button
           type="button"
           class="menu-btn"
@@ -75,13 +75,13 @@
     </div>
 
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴" hidden>
-      <a href="#works">영상 작업</a>
-      <a href="#gallery">갤러리</a>
+      <a href="#gallery">프로젝트</a>
+      <a href="#works">영상</a>
+      <a href="#design">디자인</a>
       <a href="#philosophy">제작 철학</a>
       <a href="#about">소개</a>
       <a href="#expertise">핵심 역량</a>
       <a href="#experience-tools">경험 &amp; 사용 도구</a>
-      <a href="#contact">문의하기</a>
     </nav>
   </header>
 
@@ -161,7 +161,7 @@
           </article>
           <article class="stat-card">
             <span class="mono-label">수록 작업</span>
-            <strong>와이드 영상 <span class="stat-num" data-count="6">6</span>편 · 숏폼 <span class="stat-num" data-count="3">3</span>편</strong>
+            <strong>와이드 <span class="stat-num" data-count="6">6</span>편 · 숏폼 <span class="stat-num" data-count="3">3</span>편 · 편집 <span class="stat-num" data-count="8">8</span>편</strong>
           </article>
           <article class="stat-card">
             <span class="mono-label">핵심 방향</span>
@@ -172,7 +172,44 @@
     </section>
 
     <!-- ================================================================
-         03. 작업 쇼케이스
+         03. Krea 스타일 커브드 가로 캐러셀
+         카드·썸네일은 script.js 의 WORKS 배열에서 렌더링합니다.
+         ================================================================ -->
+    <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="0">
+      <div class="gallery-head">
+        <h2 id="gallery-title" class="gallery-title">Selected Reels</h2>
+        <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="프로젝트 카테고리">
+          <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-gallery-tab="all">전체</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="0">침구 · 브랜드</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="1">일상 스토리</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="2">뷰티 · 커머셜</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="3">뷰티 디바이스</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="4">스킨케어</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="5">카페 필름</button>
+        </div>
+      </div>
+
+      <div class="gallery-stage" id="galleryStage">
+        <button type="button" class="gallery-arrow gallery-arrow-prev" id="galleryPrev" aria-label="이전 작업">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div class="gallery-track" id="galleryTrack"></div>
+        <button type="button" class="gallery-arrow gallery-arrow-next" id="galleryNext" aria-label="다음 작업">
+          <span aria-hidden="true">›</span>
+        </button>
+
+        <div class="gallery-switcher" id="gallerySwitcher">
+          <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="작업 썸네일"></div>
+          <div class="gallery-switcher-meta">
+            <strong id="galleryActiveTitle">HAU 침구 브랜드 광고</strong>
+            <span id="galleryActiveIndex">01 / 06</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04. 작업 쇼케이스
          와이드 카드는 script.js 의 WORKS 배열에서 렌더링합니다.
          제목·설명·외부 링크는 그 배열만 수정하면 됩니다.
          ================================================================ -->
@@ -180,11 +217,11 @@
       <div class="container">
         <div class="split-head">
           <h2 id="works-title" class="display-title">
-            <span>와이드와 숏폼</span>
+            <span>와이드, 숏폼, 편집</span>
             <span>하나의 아카이브</span>
           </h2>
           <p class="split-desc">
-            브랜드와 제품의 분위기, 디테일, 메시지를 가로형 시네마틱 비율과 세로형 숏폼으로 구성한 개인 영상 아카이브입니다. 와이드 카드를 누르면 전체 영상을 재생합니다.
+            브랜드와 제품의 분위기, 디테일, 메시지를 가로형 시네마틱 비율과 세로형 숏폼으로 구성하고, 편집·애니메이션 작업까지 한곳에 모은 개인 영상 아카이브입니다. 와이드 카드를 누르면 전체 영상을 재생합니다.
           </p>
         </div>
 
@@ -193,6 +230,7 @@
           <button type="button" class="pill-tab is-active" data-filter="all" role="tab" aria-selected="true">전체</button>
           <button type="button" class="pill-tab" data-filter="wide" role="tab" aria-selected="false">와이드 16:9</button>
           <button type="button" class="pill-tab" data-filter="short" role="tab" aria-selected="false">숏폼 9:16</button>
+          <button type="button" class="pill-tab" data-filter="edit" role="tab" aria-selected="false">편집 · 애니메이션</button>
         </div>
       </div>
 
@@ -311,6 +349,127 @@
         </div>
       </div>
 
+      <div class="container editing-block" id="editing-works">
+        <div class="works-block-head">
+          <p class="mono-label">EDITING &amp; ANIMATION · 8 WORKS</p>
+          <h3 class="works-block-title">편집 · 애니메이션 작업</h3>
+        </div>
+        <div class="editing-grid" id="editingGrid" data-format="edit">
+          <a class="edit-card" href="https://www.youtube.com/watch?v=tPT7h4FDXYQ" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v03.jpg" alt="Adventure of Beads (구슬의 모험) 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-01</span>
+                <span>숭의여자대학교 · 2024</span>
+              </div>
+              <h3>Adventure of Beads (구슬의 모험)</h3>
+              <p>숭의여자대학교 · 2024</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=4JxQurbAZ_Y" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v01.jpg" alt="10th SUM WORSHIP : 2주년 축하 영상_유치부 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-02</span>
+                <span>숏폼 영상</span>
+              </div>
+              <h3>10th SUM WORSHIP : 2주년 축하 영상_유치부</h3>
+              <p>숏폼 영상</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=2lIsLyWkvfM" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v02.jpg" alt="2026 성락여름수련회 성락 썸머 BOOM_교역자 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-03</span>
+                <span>숏폼 영상</span>
+              </div>
+              <h3>2026 성락여름수련회 성락 썸머 "BOOM"_교역자</h3>
+              <p>숏폼 영상</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=GwErzQlylBg" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v04.jpg" alt="홀리핏_하나님을 우상과 바꾸는 인간의 본성 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-04</span>
+                <span>어린이 예배 애니메이션</span>
+              </div>
+              <h3>홀리핏_하나님을 우상과 바꾸는 인간의 본성(롬1:21~24)</h3>
+              <p>어린이 예배 애니메이션</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=f3oBAOePPQ0" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v05.jpg" alt="홀리핏_하나님의 인내를 악용하는 자 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-05</span>
+                <span>어린이 예배 애니메이션</span>
+              </div>
+              <h3>홀리핏_하나님의 인내를 악용하는 자(롬2:4)</h3>
+              <p>어린이 예배 애니메이션</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=4n6Ru99wHuE" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v06.jpg" alt="홀리핏_행한대로 보응하신다 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-06</span>
+                <span>어린이 예배 애니메이션</span>
+              </div>
+              <h3>홀리핏_행한대로 보응하신다(롬2:6)</h3>
+              <p>어린이 예배 애니메이션</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=6xUuVaT4FCI" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v07.jpg" alt="사랑 날 구하네 2026 여름수련회 율동 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-07</span>
+                <span>어린이찬양 율동</span>
+              </div>
+              <h3>사랑 날 구하네 | 2026 여름수련회(율동)</h3>
+              <p>어린이찬양 율동</p>
+            </div>
+          </a>
+          <a class="edit-card" href="https://www.youtube.com/watch?v=c9EcknKdBdE" target="_blank" rel="noopener noreferrer">
+            <div class="media-slot ratio-16-9">
+              <img src="assets/video-archive/v08.jpg" alt="팡팡 나눠줘요 2026 여름수련회 율동 썸네일" />
+              <span class="yt-badge">YouTube ↗</span>
+            </div>
+            <div class="work-meta">
+              <div class="chip-row">
+                <span>E-08</span>
+                <span>어린이찬양 율동</span>
+              </div>
+              <h3>팡팡 나눠줘요 | 2026 여름수련회(율동)</h3>
+              <p>어린이찬양 율동</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
       <div class="container works-foot">
         <p class="works-note">
           권장 숏폼 비율은 <code>9:16</code> (1080 × 1920)이며, 초반 훅 · 핵심 제품 장점 · 엔딩 메시지 흐름으로 릴스 / 쇼츠 / 틱톡에 맞춥니다.
@@ -318,44 +477,64 @@
       </div>
     </section>
 
-    <!-- ================================================================
-         04. Krea 스타일 커브드 가로 캐러셀
-         카드·썸네일은 script.js 의 WORKS 배열에서 렌더링합니다.
-         ================================================================ -->
-    <section class="gallery" id="gallery" aria-labelledby="gallery-title" tabindex="0">
-      <div class="gallery-head">
-        <h2 id="gallery-title" class="gallery-title">Selected Reels</h2>
-        <div class="gallery-tabs" id="galleryTabs" role="tablist" aria-label="갤러리 카테고리">
-          <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-gallery-tab="all">전체</button>
-          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="0">침구 · 브랜드</button>
-          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="1">일상 스토리</button>
-          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="2">뷰티 · 커머셜</button>
-          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="3">뷰티 디바이스</button>
-          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="4">스킨케어</button>
-          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="5">카페 필름</button>
-        </div>
-      </div>
-
-      <div class="gallery-stage" id="galleryStage">
-        <button type="button" class="gallery-arrow gallery-arrow-prev" id="galleryPrev" aria-label="이전 작업">
-          <span aria-hidden="true">‹</span>
-        </button>
-        <div class="gallery-track" id="galleryTrack"></div>
-        <button type="button" class="gallery-arrow gallery-arrow-next" id="galleryNext" aria-label="다음 작업">
-          <span aria-hidden="true">›</span>
-        </button>
-
-        <div class="gallery-switcher" id="gallerySwitcher">
-          <div class="gallery-thumbs" id="galleryThumbs" role="tablist" aria-label="작업 썸네일"></div>
-          <div class="gallery-switcher-meta">
-            <strong id="galleryActiveTitle">HAU 침구 브랜드 광고</strong>
-            <span id="galleryActiveIndex">01 / 06</span>
+    <!-- 05. 디자인 아카이브 -->
+    <section class="section design-archive" id="design" aria-labelledby="design-title">
+      <div class="container">
+        <div class="split-head">
+          <div>
+            <p class="mono-label">DESIGN ARCHIVE · 05</p>
+            <h2 id="design-title" class="display-title">디자인 아카이브</h2>
           </div>
+          <p class="split-desc">
+            시각디자인 전공과 실무에서 진행한 패션·편집·패키지·UX/UI·웹 디자인 대표 작업입니다.
+          </p>
+        </div>
+
+        <div class="design-grid" id="designGrid">
+          <button type="button" class="design-card" data-design-src="assets/design/g1_01.jpg" data-design-slug="fieldnine-25ss" data-design-pages="12" data-design-title="25SS 우븐 라인 디자인" data-design-subtitle="(주)필드나인 · 2024">
+            <img src="assets/design/g1_01.jpg" alt="25SS 우븐 라인 디자인" />
+            <span class="design-card-copy">
+              <strong>25SS 우븐 라인 디자인</strong>
+              <span>(주)필드나인 · 2024</span>
+            </span>
+          </button>
+          <button type="button" class="design-card" data-design-src="assets/design/g1_02.jpg" data-design-slug="fieldnine-24fw" data-design-pages="13" data-design-title="24FW 실무 운영 및 제품개발" data-design-subtitle="(주)필드나인 · 2024">
+            <img src="assets/design/g1_02.jpg" alt="24FW 실무 운영 및 제품개발" />
+            <span class="design-card-copy">
+              <strong>24FW 실무 운영 및 제품개발</strong>
+              <span>(주)필드나인 · 2024</span>
+            </span>
+          </button>
+          <button type="button" class="design-card" data-design-src="assets/design/g2_01.jpg" data-design-slug="artbook" data-design-pages="9" data-design-title="왼손잡이 디자이너 SYEMOUR CHWST" data-design-subtitle="편집디자인 · 숭의여자대학교 2024">
+            <img src="assets/design/g2_01.jpg" alt="왼손잡이 디자이너 SYEMOUR CHWST" />
+            <span class="design-card-copy">
+              <strong>왼손잡이 디자이너 SYEMOUR CHWST</strong>
+              <span>편집디자인 · 숭의여자대학교 2024</span>
+            </span>
+          </button>
+          <button type="button" class="design-card" data-design-src="assets/design/g2_02.jpg" data-design-slug="yumyummy" data-design-pages="4" data-design-title="Yum Yummy Toy" data-design-subtitle="패키지디자인 · 숭의여자대학교 2024">
+            <img src="assets/design/g2_02.jpg" alt="Yum Yummy Toy" />
+            <span class="design-card-copy">
+              <strong>Yum Yummy Toy</strong>
+              <span>패키지디자인 · 숭의여자대학교 2024</span>
+            </span>
+          </button>
+          <button type="button" class="design-card" data-design-src="assets/design/g2_03.jpg" data-design-slug="uxui" data-design-pages="6" data-design-title="우리아이공감 UX UI design" data-design-subtitle="장난감 공유 서비스 앱 · 숭의여자대학교 2024">
+            <img src="assets/design/g2_03.jpg" alt="우리아이공감 UX UI design" />
+            <span class="design-card-copy">
+              <strong>우리아이공감 UX UI design</strong>
+              <span>장난감 공유 서비스 앱 · 숭의여자대학교 2024</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="design-cta-row">
+          <a class="btn btn-solid" href="https://kimjua-portfolio.web.app/" target="_blank" rel="noopener noreferrer">디자인 포트폴리오 전체 보기 ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 05. 제작 철학 -->
+    <!-- 06. 제작 철학 -->
     <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
       <div class="container">
         <div class="split-head">
@@ -403,7 +582,7 @@
       </div>
     </section>
 
-    <!-- 06. 소개 -->
+    <!-- 07. 소개 -->
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container about-layout">
         <div class="about-visual">
@@ -461,7 +640,7 @@
       </div>
     </section>
 
-    <!-- 07. 핵심 역량 -->
+    <!-- 08. 핵심 역량 -->
     <section class="section expertise" id="expertise" aria-labelledby="expertise-title">
       <div class="container">
         <div class="split-head">
@@ -499,7 +678,7 @@
       </div>
     </section>
 
-    <!-- 08. 경험 & 사용 도구 -->
+    <!-- 09. 경험 & 사용 도구 -->
     <section class="section experience" id="experience-tools" aria-labelledby="exp-tools-title">
       <div class="container">
         <div class="split-head">
@@ -508,19 +687,29 @@
             <span>쓰는 도구</span>
           </h2>
           <p class="split-desc">
-            패션·시각디자인에서 디지털 디자인, AI 캐릭터와 브랜드 영상까지. 각 도구의 숙련도와 프로젝트별 기여도는 실제 결과물에 맞춰 추후 표기합니다.
+            숭의여자대학교 시각디자인에서 필드나인 디자인팀, 마셈 디지털디자인까지. 패션·편집·패키지·UX/UI와 AI 캐릭터 영상 작업을 이어 왔습니다.
           </p>
         </div>
 
         <div class="card-grid two">
           <article class="soft-card">
             <span class="mono-label">경험</span>
-            <ul class="line-list">
-              <li>패션디자인 및 시각디자인 교육</li>
-              <li>디지털 디자인 업무</li>
-              <li>EBOOK·아이콘 디자인</li>
-              <li>AI 캐릭터 콘텐츠 기획 및 영상 제작</li>
-              <li>브랜드·제품 중심의 AI 이미지 및 영상 프로젝트 작업</li>
+            <ul class="career-list">
+              <li>
+                <span class="mono-label">2025.06 — 2025.11 · 6개월</span>
+                <strong>마셈(주) 디지털디자인</strong>
+                <p>AI 캐릭터 이미지·영상 제작, 상품 상세페이지 디자인, e-book 아이콘 및 페이지 디자인</p>
+              </li>
+              <li>
+                <span class="mono-label">2024.05 — 2024.11 · 7개월</span>
+                <strong>(주)필드나인 디자인팀</strong>
+                <p>25SS 우븐 라인 디자인 및 제품 개발, 24FW 실무 운영 및 샘플·작업지시서 구축</p>
+              </li>
+              <li>
+                <span class="mono-label">2022.03 — 2024.02</span>
+                <strong>숭의여자대학교 시각디자인과</strong>
+                <p>편집·패키지·UX/UI·웹 디자인 및 영상 제작 프로젝트</p>
+              </li>
             </ul>
           </article>
           <article class="soft-card">
@@ -538,130 +727,6 @@
       </div>
     </section>
 
-    <!-- 09. 문의 + 프로세스 FAQ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <p class="mono-label">Contact</p>
-            <h2 id="contact-title" class="display-title">
-              <span>비전을</span>
-              <span>함께 완성합니다</span>
-            </h2>
-            <p class="contact-lead">
-              브랜드가 가진 가능성을 새로운 시각으로 발견하고, 기억에 남는 비주얼로 만들어갑니다.
-            </p>
-            <ul class="contact-slots">
-              <li>
-                <span class="mono-label">이메일</span>
-                <!-- 실제 이메일로 교체하세요 -->
-                <a href="mailto:email@example.com">email@example.com</a>
-              </li>
-              <li>
-                <span class="mono-label">인스타그램 / 릴스</span>
-                <!-- 실제 계정으로 교체하세요 -->
-                <a href="https://instagram.com/frame.archive" rel="noopener noreferrer" target="_blank">@frame.archive</a>
-              </li>
-              <li>
-                <span class="mono-label">유튜브 / 비메오</span>
-                <!-- 실제 채널 링크로 교체하세요 -->
-                <span>채널 링크 자리</span>
-              </li>
-            </ul>
-          </div>
-
-          <form class="contact-form" id="contactForm" action="mailto:email@example.com" method="get">
-            <label>
-              이름
-              <input type="text" name="name" autocomplete="name" placeholder="성함 또는 브랜드명" required />
-            </label>
-            <label>
-              이메일
-              <input type="email" name="email" autocomplete="email" placeholder="회신 받을 이메일" required />
-            </label>
-            <label>
-              프로젝트 유형
-              <select name="type">
-                <option>브랜드·제품 필름</option>
-                <option>숏폼 콘텐츠</option>
-                <option>비주얼 디렉션</option>
-                <option>기타 협업</option>
-              </select>
-            </label>
-            <label>
-              메시지
-              <textarea name="body" rows="4" placeholder="원하시는 분위기, 제품, 일정 등을 알려주세요." required></textarea>
-            </label>
-            <button type="submit" class="btn btn-solid">문의 보내기</button>
-            <p class="form-note">이메일 또는 인스타그램으로 연락해 주세요.</p>
-          </form>
-        </div>
-
-        <div class="faq-block">
-          <h2 class="display-title is-center" id="faq-title">
-            <span>자주 묻는</span>
-            <span>질문</span>
-          </h2>
-          <div class="accordion" id="faqAccordion">
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                FRAME ARCHIVE는 어떤 작업을 하나요?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>AI 기반 브랜드·제품 콘텐츠를 중심으로, 와이드 시네마틱 영상과 숏폼, 비주얼 디렉션을 함께 다룹니다.</p>
-                </div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                와이드 영상과 숏폼은 어떻게 다른가요?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>와이드 16:9는 브랜드 무드와 제품 디테일을 가로 시네마틱으로 담고, 숏폼 9:16은 짧은 시간 안에 훅과 메시지를 전달합니다.</p>
-                </div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                협업은 어떻게 시작하나요?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>이메일 또는 인스타그램으로 제품, 원하는 분위기, 활용 채널을 보내주시면 브리프를 정리한 뒤 비주얼 방향을 제안합니다.</p>
-                </div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                어떤 도구를 사용하나요?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>Adobe Photoshop, Illustrator, Premiere Pro, After Effects와 생성형 AI 이미지·영상 도구를 사용합니다.</p>
-                </div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <button type="button" class="accordion-trigger" aria-expanded="false">
-                제작은 어떤 순서로 진행되나요?
-                <span aria-hidden="true">+</span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>브리프 정리 → 비주얼 디렉션 → AI 제작과 후반 편집 → 납품 순으로 진행하며, 각 단계에서 제품의 매력과 메시지가 함께 남는지 확인합니다.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -681,12 +746,12 @@
   <!-- 히어로를 지난 뒤 나타나는 하단 플로팅 내비 -->
   <nav class="float-nav" id="floatNav" aria-label="빠른 섹션 이동" hidden>
     <span class="float-nav-pill" aria-hidden="true"></span>
+    <a href="#gallery">프로젝트</a>
     <a href="#works">영상</a>
     <a href="#shortform-works">숏폼</a>
-    <a href="#gallery">갤러리</a>
+    <a href="#design">디자인</a>
     <a href="#about">소개</a>
-    <a href="#contact">문의</a>
-    <a class="float-cta" href="#contact">협업 문의</a>
+    <a href="#expertise">핵심 역량</a>
   </nav>
 
   <!-- 프로젝트 상세 모달 -->
@@ -752,6 +817,21 @@
     </div>
   </div>
 
-  <script src="./script.js"></script>
+  <!-- 디자인 아카이브 멀티페이지 모달 -->
+  <div class="lightbox design-modal" id="designLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="design-modal-dialog">
+      <header class="design-modal-header">
+        <div class="design-modal-copy">
+          <strong id="lightboxTitle">디자인 작업</strong>
+          <span id="lightboxSubtitle"></span>
+        </div>
+        <span class="design-modal-pages" id="lightboxPages">0P</span>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="디자인 상세 닫기">×</button>
+      </header>
+      <div class="design-modal-body" id="lightboxBody"></div>
+    </div>
+  </div>
+
+  <script src="./script.js?v=20261224c"></script>
 </body>
 </html>

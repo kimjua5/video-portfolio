@@ -4,7 +4,7 @@
    - 와이드 작업 데이터 렌더링, 필터, 상세 모달
    - 프리뷰 영상 IntersectionObserver 재생/일시정지
    - Krea 스타일 커브드 가로 캐러셀
-   - FAQ 아코디언, 하단 플로팅 내비
+   - 하단 플로팅 내비
    - 히어로 등장, 스크롤 리빌, 마이크로 인터랙션
 
    작업 제목·설명·외부 링크를 바꾸려면 아래 WORKS 배열만 수정하면 됩니다.
@@ -165,6 +165,7 @@
   const worksGrid = document.getElementById("worksGrid");
   const widescreenBlock = document.getElementById("widescreen-works");
   const shortformBlock = document.getElementById("shortform-works");
+  const editingBlock = document.getElementById("editing-works");
   const gallery = document.getElementById("gallery");
   const galleryStage = document.getElementById("galleryStage");
   const galleryTrack = document.getElementById("galleryTrack");
@@ -434,7 +435,7 @@
 
   const syncFloatNavPill = () => {
     if (!floatNav || !floatNavPill) return;
-    const active = floatNav.querySelector("a.is-active:not(.float-cta)");
+    const active = floatNav.querySelector("a.is-active");
     if (!active || !floatNav.classList.contains("is-visible")) {
       floatNavPill.classList.remove("is-ready");
       return;
@@ -736,11 +737,11 @@
     ".center-head",
     ".stat-card",
     ".work-card",
+    ".edit-card",
+    ".design-card",
     ".soft-card",
     ".about-visual",
     ".about-copy",
-    ".contact-panel",
-    ".faq-block",
     ".origin-list li"
   ].join(",");
 
@@ -857,9 +858,11 @@
   const applyFilter = (filter) => {
     const showWide = filter === "all" || filter === "wide";
     const showShort = filter === "all" || filter === "short";
+    const showEdit = filter === "all" || filter === "edit";
 
     if (widescreenBlock) widescreenBlock.hidden = !showWide;
     if (shortformBlock) shortformBlock.hidden = !showShort;
+    if (editingBlock) editingBlock.hidden = !showEdit;
 
     document.querySelectorAll(".work-card").forEach((card) => {
       const format = card.getAttribute("data-format");
@@ -891,6 +894,7 @@
 
     pausePreviewVideos();
     if (showWide || showShort) resumeVisiblePreviews();
+    window.requestAnimationFrame(syncFilterPill);
     window.requestAnimationFrame(revealVisibleNow);
   };
 
@@ -918,31 +922,66 @@
     });
   }
 
+  const lightbox = document.getElementById("designLightbox");
+  const lightboxBody = document.getElementById("lightboxBody");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxSubtitle = document.getElementById("lightboxSubtitle");
+  const lightboxPages = document.getElementById("lightboxPages");
+  const lightboxClose = document.getElementById("lightboxClose");
+  let lastLightboxTrigger = null;
+
+  const closeLightbox = () => {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    body.style.overflow = "";
+    if (lightboxBody) lightboxBody.innerHTML = "";
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
+      lastLightboxTrigger.focus();
+    }
+  };
+
+  const openLightbox = (card) => {
+    if (!lightbox || !lightboxBody || !card) return;
+    const title = card.getAttribute("data-design-title") || "디자인 작업";
+    const subtitle = card.getAttribute("data-design-subtitle") || "";
+    const slug = card.getAttribute("data-design-slug") || "";
+    const pages = Number(card.getAttribute("data-design-pages") || "0");
+    lastLightboxTrigger = card;
+    if (lightboxTitle) lightboxTitle.textContent = title;
+    if (lightboxSubtitle) lightboxSubtitle.textContent = subtitle;
+    if (lightboxPages) lightboxPages.textContent = `${pages}P`;
+    lightboxBody.innerHTML = Array.from({ length: pages }, (_, index) => {
+      const page = String(index + 1).padStart(2, "0");
+      const loading = index >= 2 ? ' loading="lazy"' : "";
+      return `<img src="assets/design/proj/${slug}/${page}.jpg" alt="${title} ${page}페이지"${loading} />`;
+    }).join("");
+    lightbox.hidden = false;
+    body.style.overflow = "hidden";
+    lightboxBody.scrollTop = 0;
+    if (lightboxClose) lightboxClose.focus();
+  };
+
+  document.querySelectorAll(".design-card").forEach((card) => {
+    card.addEventListener("click", () => openLightbox(card));
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      closeLightbox();
       closeModal();
       setMenuOpen(false);
     }
   });
 
-  document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const expanded = trigger.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".accordion-item").forEach((item) => {
-        const itemTrigger = item.querySelector(".accordion-trigger");
-        item.classList.remove("is-open");
-        if (itemTrigger) itemTrigger.setAttribute("aria-expanded", "false");
-      });
-      if (!expanded) {
-        trigger.setAttribute("aria-expanded", "true");
-        const item = trigger.closest(".accordion-item");
-        if (item) item.classList.add("is-open");
-      }
-    });
-  });
-
   const navLinks = Array.from(document.querySelectorAll(".site-nav a, .float-nav a"));
-  const sections = ["works", "shortform-works", "gallery", "about", "contact"]
+  const sections = ["gallery", "works", "shortform-works", "design", "about", "expertise"]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -970,17 +1009,4 @@
   }
 
   window.addEventListener("resize", syncFloatNavPill, { passive: true });
-
-  const contactForm = document.getElementById("contactForm");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const data = new FormData(contactForm);
-      const subject = encodeURIComponent(`[FRAME ARCHIVE] ${data.get("type") || "협업 문의"}`);
-      const bodyText = encodeURIComponent(
-        `이름: ${data.get("name")}\n이메일: ${data.get("email")}\n유형: ${data.get("type")}\n\n${data.get("body")}`
-      );
-      window.location.href = `mailto:email@example.com?subject=${subject}&body=${bodyText}`;
-    });
-  }
 })();
