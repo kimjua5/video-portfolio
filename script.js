@@ -923,9 +923,10 @@
   }
 
   const lightbox = document.getElementById("designLightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxBody = document.getElementById("lightboxBody");
   const lightboxTitle = document.getElementById("lightboxTitle");
   const lightboxSubtitle = document.getElementById("lightboxSubtitle");
+  const lightboxPages = document.getElementById("lightboxPages");
   const lightboxClose = document.getElementById("lightboxClose");
   let lastLightboxTrigger = null;
 
@@ -933,24 +934,30 @@
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
     body.style.overflow = "";
-    if (lightboxImage) {
-      lightboxImage.removeAttribute("src");
-      lightboxImage.alt = "";
-    }
+    if (lightboxBody) lightboxBody.innerHTML = "";
     if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
       lastLightboxTrigger.focus();
     }
   };
 
   const openLightbox = (card) => {
-    if (!lightbox || !lightboxImage || !card) return;
+    if (!lightbox || !lightboxBody || !card) return;
+    const title = card.getAttribute("data-design-title") || "디자인 작업";
+    const subtitle = card.getAttribute("data-design-subtitle") || "";
+    const slug = card.getAttribute("data-design-slug") || "";
+    const pages = Number(card.getAttribute("data-design-pages") || "0");
     lastLightboxTrigger = card;
-    lightboxImage.src = card.getAttribute("data-design-src") || "";
-    lightboxImage.alt = card.getAttribute("data-design-title") || "디자인 작업";
-    if (lightboxTitle) lightboxTitle.textContent = card.getAttribute("data-design-title") || "디자인 작업";
-    if (lightboxSubtitle) lightboxSubtitle.textContent = card.getAttribute("data-design-subtitle") || "";
+    if (lightboxTitle) lightboxTitle.textContent = title;
+    if (lightboxSubtitle) lightboxSubtitle.textContent = subtitle;
+    if (lightboxPages) lightboxPages.textContent = `${pages}P`;
+    lightboxBody.innerHTML = Array.from({ length: pages }, (_, index) => {
+      const page = String(index + 1).padStart(2, "0");
+      const loading = index >= 2 ? ' loading="lazy"' : "";
+      return `<img src="assets/design/proj/${slug}/${page}.jpg" alt="${title} ${page}페이지"${loading} />`;
+    }).join("");
     lightbox.hidden = false;
     body.style.overflow = "hidden";
+    lightboxBody.scrollTop = 0;
     if (lightboxClose) lightboxClose.focus();
   };
 

@@ -941,43 +941,92 @@ section[id] {
   display: none;
 }
 
-.lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.92);
-  border-radius: var(--radius-pill);
-  padding: 6px 12px;
-}
-
-.lightbox-figure {
-  margin: 0;
-  width: min(980px, 100%);
+.design-modal-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(960px, 100%);
+  max-width: 960px;
+  max-height: 90vh;
+  overflow: hidden;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 22px;
-  overflow: hidden;
   box-shadow: var(--shadow-soft);
 }
 
-.lightbox-figure img {
-  width: 100%;
-  max-height: min(74vh, 760px);
-  object-fit: contain;
-  background: #111;
+.design-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.lightbox-figure figcaption {
+.design-modal-copy {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 16px 18px 18px;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
 }
 
-.lightbox-figure figcaption span {
+.design-modal-copy strong {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.design-modal-copy span {
   color: var(--ink-soft);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
+}
+
+.design-modal-pages {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.lightbox-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.design-modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #f7f7f7;
+}
+
+.design-modal-body img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: #ececec;
 }
 
 .preview-video,
