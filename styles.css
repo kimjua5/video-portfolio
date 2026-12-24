@@ -10,7 +10,6 @@
   --ink-soft: #737373;
   --ink-mute: #8a8a8a;
   --line: rgba(0, 0, 0, 0.08);
-  --blue: #1e63ff;
   --white: #ffffff;
   --hero-ink: #111111;
   --glass: rgba(255, 255, 255, 0.62);
@@ -85,7 +84,7 @@ code {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -241,8 +240,12 @@ section[id] {
 }
 
 .btn-solid {
-  background: var(--ink);
-  color: var(--white);
+  background: #111111;
+  color: #ffffff;
+}
+
+.btn-solid:hover {
+  background: #2a2a2a;
 }
 
 .btn-white {
@@ -257,11 +260,6 @@ section[id] {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--glass-shadow);
-}
-
-.btn-blue {
-  background: var(--blue);
-  color: var(--white);
 }
 
 .menu-btn {
@@ -326,7 +324,7 @@ section[id] {
   min-height: 100dvh;
   color: var(--hero-ink);
   overflow: hidden;
-  background: #f7f8fb;
+  background: #f5f5f5;
 }
 
 .hero-media,
@@ -361,10 +359,10 @@ section[id] {
 .hero-placeholder {
   z-index: 0;
   background:
-    radial-gradient(ellipse 70% 55% at 78% 12%, rgba(186, 214, 255, 0.42), transparent 58%),
-    radial-gradient(ellipse 55% 45% at 16% 78%, rgba(226, 232, 240, 0.9), transparent 62%),
+    radial-gradient(ellipse 70% 55% at 78% 12%, rgba(17, 17, 17, 0.06), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 16% 78%, rgba(17, 17, 17, 0.04), transparent 62%),
     radial-gradient(ellipse 40% 35% at 52% 42%, rgba(255, 255, 255, 0.95), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #f4f7fb 48%, #eef2f7 100%);
+    linear-gradient(180deg, #ffffff 0%, #f5f5f5 48%, #eeeeee 100%);
 }
 
 .hero-glow {
@@ -372,7 +370,7 @@ section[id] {
   inset: 0;
   background:
     radial-gradient(circle at 70% 22%, rgba(255, 255, 255, 0.85), transparent 28%),
-    radial-gradient(circle at 38% 58%, rgba(214, 228, 255, 0.28), transparent 26%),
+    radial-gradient(circle at 38% 58%, rgba(17, 17, 17, 0.05), transparent 26%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 42%, rgba(255, 255, 255, 0.55));
 }
 
@@ -390,7 +388,7 @@ section[id] {
   height: min(42vw, 480px);
   top: -8%;
   right: -6%;
-  background: radial-gradient(circle, rgba(186, 214, 255, 0.55), rgba(255, 255, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(17, 17, 17, 0.08), rgba(255, 255, 255, 0) 70%);
   animation: wash-drift-a 18s ease-in-out infinite;
 }
 
@@ -399,7 +397,7 @@ section[id] {
   height: min(38vw, 420px);
   left: -10%;
   bottom: 8%;
-  background: radial-gradient(circle, rgba(226, 232, 240, 0.72), rgba(255, 255, 255, 0) 72%);
+  background: radial-gradient(circle, rgba(17, 17, 17, 0.06), rgba(255, 255, 255, 0) 72%);
   animation: wash-drift-b 22s ease-in-out infinite;
 }
 
@@ -408,7 +406,7 @@ section[id] {
   height: min(28vw, 300px);
   left: 38%;
   top: 28%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(214, 228, 255, 0) 68%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(17, 17, 17, 0) 68%);
   animation: wash-drift-c 16s ease-in-out infinite;
 }
 
@@ -426,7 +424,7 @@ section[id] {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow:
-    0 18px 50px rgba(148, 163, 184, 0.18),
+    0 18px 50px rgba(17, 17, 17, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
   will-change: transform;
 }
@@ -439,8 +437,8 @@ section[id] {
   padding: 18px;
   background:
     radial-gradient(circle at 74% 26%, rgba(255, 255, 255, 0.9), transparent 30%),
-    radial-gradient(circle at 28% 72%, rgba(186, 214, 255, 0.38), transparent 34%),
-    linear-gradient(145deg, #f8fbff, #e7eef8 52%, #f4f7fb);
+    radial-gradient(circle at 28% 72%, rgba(17, 17, 17, 0.06), transparent 34%),
+    linear-gradient(145deg, #fafafa, #f0f0f0 52%, #f5f5f5);
 }
 
 .hero-stage-label {
@@ -1293,16 +1291,6 @@ section[id] {
   font-size: 0.92rem;
 }
 
-.works-foot {
-  margin-top: 8px;
-}
-
-.works-note {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-}
-
 /* 프로젝트별 시네마틱 플레이스홀더. 실제 썸네일을 넣으면 이 배경 위에 덮입니다. */
 .scene-w01 {
   background:
@@ -1311,8 +1299,8 @@ section[id] {
 }
 .scene-w02 {
   background:
-    radial-gradient(circle at 30% 70%, rgba(180, 210, 230, 0.4), transparent 34%),
-    linear-gradient(160deg, #1c2833, #3d5a6c 50%, #10161c);
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.16), transparent 34%),
+    linear-gradient(160deg, #2a2a2a, #4a4a4a 50%, #141414);
 }
 .scene-w03 {
   background:
@@ -1326,17 +1314,8 @@ section[id] {
 }
 .scene-s02 {
   background:
-    radial-gradient(circle at 40% 30%, rgba(190, 220, 255, 0.35), transparent 30%),
-    linear-gradient(180deg, #1b2430, #3d5470 50%, #10151c);
-}
-.scene-about {
-  aspect-ratio: 4 / 5;
-  display: grid;
-  place-items: end start;
-  padding: 16px;
-  background:
-    radial-gradient(ellipse 70% 40% at 50% 22%, rgba(255, 236, 214, 0.35), transparent 60%),
-    linear-gradient(180deg, #8d847a, #4a453f 48%, #2a2724);
+    radial-gradient(circle at 40% 30%, rgba(255, 255, 255, 0.14), transparent 30%),
+    linear-gradient(180deg, #242424, #4f4f4f 50%, #121212);
 }
 .scene-still {
   background: linear-gradient(135deg, #ececec, #d5d5d5);
@@ -1346,12 +1325,12 @@ section[id] {
    Krea 스타일 커브드 가로 캐러셀
    -------------------------------------------------------------------------- */
 .gallery {
-  --gallery-center-w: min(56vw, 960px);
+  --gallery-center-w: min(66vw, 920px, calc((100vh - 300px) * 16 / 9));
   --gallery-side-w: min(34vw, 520px);
   --gallery-side-shift: calc(var(--gallery-center-w) / 2 + var(--gallery-side-w) / 2 + 20px);
   background: #fff;
   padding: clamp(84px, 8vw, 104px) 0 clamp(108px, 12vw, 140px);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
 }
 
@@ -1360,7 +1339,7 @@ section[id] {
 }
 
 .gallery:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 
@@ -1386,7 +1365,7 @@ section[id] {
   max-width: 100%;
   margin-top: 22px;
   padding: 5px;
-  background: #f3f4f6;
+  background: #f5f5f5;
   border-radius: 999px;
 }
 
@@ -1397,7 +1376,7 @@ section[id] {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #5f6368;
+  color: #737373;
   font-size: 0.86rem;
   font-weight: 500;
   white-space: nowrap;
@@ -1413,11 +1392,12 @@ section[id] {
 
 .gallery-stage {
   position: relative;
-  height: min(72vh, 700px);
+  height: max(min(72vh, 700px), calc(var(--gallery-center-w) * 9 / 16 + 160px));
+  min-height: calc(var(--gallery-center-w) * 9 / 16 + 160px);
   padding: 48px 0 40px;
   perspective: 1100px;
   transform-style: flat;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
 }
 
@@ -1458,6 +1438,7 @@ section[id] {
   height: 100%;
   object-fit: cover;
   border-radius: 24px;
+  overflow: hidden;
   transform: translateZ(0);
   clip-path: inset(0 round 24px);
   -webkit-clip-path: inset(0 round 24px);
@@ -1548,27 +1529,6 @@ section[id] {
   opacity: 1;
 }
 
-.gallery-arrow {
-  position: absolute;
-  top: 48%;
-  z-index: 6;
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  color: #111;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  font-size: 1.7rem;
-  line-height: 1;
-}
-
-.gallery-arrow-prev { left: clamp(12px, 3vw, 36px); }
-.gallery-arrow-next { right: clamp(12px, 3vw, 36px); }
-
 .gallery-switcher {
   position: absolute;
   left: 50%;
@@ -1655,18 +1615,39 @@ section[id] {
   align-items: start;
 }
 
-.about-photo {
-  border-radius: var(--radius-card);
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.identity-list {
-  margin: 16px 0 0;
-  padding: 18px 20px;
+.about-profile {
+  padding: 18px 20px 10px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
+}
+
+.about-profile-head {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-profile-copy {
+  min-width: 0;
+}
+
+.about-profile-copy strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.about-profile-copy span {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.identity-list {
+  margin: 0;
+  padding: 6px 0 0;
 }
 
 .identity-list > div {
@@ -1758,12 +1739,6 @@ section[id] {
   font-size: 0.76rem;
 }
 
-.panel-footnote {
-  margin: 16px 0 0;
-  font-size: 0.84rem;
-  color: var(--ink-mute);
-}
-
 /* --------------------------------------------------------------------------
    푸터 / 플로팅 내비
    -------------------------------------------------------------------------- */
@@ -1789,7 +1764,18 @@ section[id] {
 
 .footer-right {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 16px;
+}
+
+.footer-right a {
+  color: var(--ink-soft);
+}
+
+.footer-right a:hover,
+.footer-right a:focus-visible {
+  color: var(--ink);
 }
 
 .footer-watermark {
@@ -2009,17 +1995,6 @@ body.has-float-nav {
   border-color: var(--ink);
 }
 
-.external-link-btn.is-pending {
-  color: var(--ink-soft);
-  background: rgba(255, 255, 255, 0.7);
-  border-style: dashed;
-}
-
-.external-link-btn.is-pending span {
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--ink-mute);
-}
 
 .modal-meta-grid {
   margin-top: 20px;
@@ -2175,6 +2150,10 @@ body.has-float-nav {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .footer-right {
+    justify-content: flex-start;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2302,9 +2281,11 @@ body.has-float-nav {
   }
 
   .gallery-stage {
-    height: min(108vw, 540px);
-    min-height: 400px;
+    height: max(min(108vw, 540px), calc(var(--gallery-center-w) * 9 / 16 + 160px));
+    min-height: max(400px, calc(var(--gallery-center-w) * 9 / 16 + 160px));
     padding: 32px 0 28px;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .gallery-track {
@@ -2333,12 +2314,6 @@ body.has-float-nav {
 
   .gallery-card.is-next {
     transform: translate(calc(-50% + var(--gallery-side-shift)), -50%) translateZ(-120px) rotateY(34deg);
-  }
-
-  .gallery-arrow {
-    width: 42px;
-    height: 42px;
-    top: 42%;
   }
 
   .gallery-switcher {
