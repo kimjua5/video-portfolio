@@ -171,8 +171,6 @@
   const galleryTrack = document.getElementById("galleryTrack");
   const galleryTabs = document.getElementById("galleryTabs");
   const galleryThumbs = document.getElementById("galleryThumbs");
-  const galleryPrev = document.getElementById("galleryPrev");
-  const galleryNext = document.getElementById("galleryNext");
   const galleryActiveTitle = document.getElementById("galleryActiveTitle");
   const galleryActiveIndex = document.getElementById("galleryActiveIndex");
 
@@ -296,6 +294,7 @@
     const label = work.externalLabel || "외부 링크로 보기";
 
     if (url) {
+      modalExternalSlot.hidden = false;
       modalExternalSlot.innerHTML = `
         <a
           class="external-link-btn is-ready"
@@ -307,12 +306,8 @@
       return;
     }
 
-    modalExternalSlot.innerHTML = `
-      <div class="external-link-btn is-pending" aria-disabled="true">
-        <strong>외부 링크 준비 중</strong>
-        <span>유튜브·드라이브 링크 추가 예정</span>
-      </div>
-    `;
+    modalExternalSlot.hidden = true;
+    modalExternalSlot.innerHTML = "";
   };
 
   const stopModalVideo = () => {
@@ -346,9 +341,7 @@
       ? "생성형 AI · 캐릭터 영상"
       : "Adobe Premiere Pro · After Effects · 생성형 AI";
     if (modalNote) {
-      modalNote.textContent = isShort
-        ? work.description
-        : `${work.title}의 브랜드 콘셉트, 핵심 전달 메시지, 색감·조명·구도 의도를 이 자리에 이어서 정리할 수 있습니다.`;
+      modalNote.textContent = work.description;
     }
 
     modalMediaBox.className = isShort
@@ -603,9 +596,6 @@
       });
     }
 
-    if (galleryPrev) galleryPrev.addEventListener("click", () => goToGallery(galleryIndex - 1));
-    if (galleryNext) galleryNext.addEventListener("click", () => goToGallery(galleryIndex + 1));
-
     if (galleryThumbs) {
       galleryThumbs.querySelectorAll(".gallery-thumb").forEach((thumb) => {
         thumb.addEventListener("click", () => goToGallery(Number(thumb.getAttribute("data-index"))));
@@ -661,7 +651,7 @@
     let swiping = false;
     let suppressCardClick = false;
     swipeTarget.addEventListener("pointerdown", (event) => {
-      if (event.target.closest(".gallery-arrow, .gallery-switcher, .gallery-tabs")) return;
+      if (event.target.closest(".gallery-switcher, .gallery-tabs")) return;
       swiping = true;
       swipeX = event.clientX;
     });
