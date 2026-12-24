@@ -17,5 +17,5 @@
 5. 숏폼 카드 3편은 `assets/shortform/`의 두배기 AI 캐릭터 영상을 재생합니다. 제목·설명·YouTube Shorts 링크는 `index.html` 카드와 `script.js`의 `SHORTS` 배열에서 수정합니다.
 6. 편집·애니메이션 카드 8편은 `assets/video-archive/` 썸네일을 쓰며, 카드를 누르면 YouTube로 이동합니다.
 7. 디자인 아카이브 5편은 `assets/design/` 커버를 쓰며, 카드를 누르면 `assets/design/proj/<slug>/`의 상세 페이지를 모달에서 세로로 이어서 봅니다.
-8. 소개 이미지는 `assets/about-profile.jpg`를 `.about-photo` 안에 표시합니다.
+8. 소개 이미지는 `assets/about-profile.jpg`를 왼쪽 프로필 카드의 `.about-avatar`로 표시합니다.
 9. Selected Reels 캐러셀은 `WORKS`의 포스터·프리뷰·제목·러닝타임을 사용하며, 가운데 카드를 누르면 해당 작업 모달이 열립니다.

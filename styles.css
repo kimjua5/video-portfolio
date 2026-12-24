@@ -1617,27 +1617,53 @@ section[id] {
   align-items: start;
 }
 
-.about-photo {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  background: #f3e6ea;
-}
-
-.about-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-}
-
-.identity-list {
-  margin: 16px 0 0;
-  padding: 18px 20px;
+.about-profile {
+  padding: 18px 20px 10px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
+}
+
+.about-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-avatar {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #f3e6ea;
+}
+
+.about-profile-copy {
+  min-width: 0;
+}
+
+.about-profile-copy strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.about-profile-copy span {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.identity-list {
+  margin: 0;
+  padding: 6px 0 0;
 }
 
 .identity-list > div {
