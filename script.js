@@ -30,10 +30,10 @@
     {
       id: "work-1",
       code: "W-01",
-      title: "HAU 침구 브랜드 광고",
-      description: "침구 브랜드의 촉감과 공간 무드를 정돈된 조명과 컷 리듬으로 담아낸 커머셜 필름입니다.",
+      title: "HUA 수면&알람 인형 광고",
+      description: "따뜻한 침실 무드 속에서 포근한 수면과 알람 인형의 쓰임을 이야기로 풀어낸 HUA 브랜드 광고입니다.",
       duration: "0:30",
-      type: "Commercial / Brand Film",
+      type: "Sleep Doll / Brand Film",
       video: "assets/videos/work-1.mp4",
       preview: "assets/videos/preview-1.mp4",
       poster: "assets/videos/poster-1.jpg",
@@ -43,10 +43,10 @@
     {
       id: "work-2",
       code: "W-02",
-      title: "일상·출근길 스토리 필름",
-      description: "하루의 시작과 이동 장면을 따라가며 제품이 일상에 스며드는 방식을 보여주는 라이프스타일 필름입니다.",
+      title: "SCENT TOUCH 핸드크림 광고",
+      description: "바쁜 사무실과 출근의 순간이 향기로운 핸드크림 무드로 바뀌는 전환을 담은 SCENT TOUCH 광고입니다.",
       duration: "0:21",
-      type: "Narrative / Lifestyle",
+      type: "Hand Cream / Commercial",
       video: "assets/videos/work-2.mp4",
       preview: "assets/videos/preview-2.mp4",
       poster: "assets/videos/poster-2.jpg",
@@ -82,10 +82,10 @@
     {
       id: "work-5",
       code: "W-05",
-      title: "스킨케어 브랜드 필름",
-      description: "스킨케어의 텍스처와 루틴을 차분한 내러티브로 연결해 브랜드 무드를 쌓아 가는 필름입니다.",
+      title: "BLOOM DROP 바디스크럽 광고",
+      description: "텍스처와 리추얼, 차분한 감각의 바디케어 흐름으로 BLOOM DROP 바디스크럽의 사용감을 전하는 브랜드 광고입니다.",
       duration: "0:33",
-      type: "Beauty / Narrative",
+      type: "Body Scrub / Brand Film",
       video: "assets/videos/work-5.mp4",
       preview: "assets/videos/preview-5.mp4",
       poster: "assets/videos/poster-5.jpg",
@@ -95,10 +95,10 @@
     {
       id: "work-6",
       code: "W-06",
-      title: "카페 무드 스토리 필름",
-      description: "카페의 빛, 소리, 머무는 시간을 따라가며 브랜드 스토리를 길게 풀어낸 라이프스타일 필름입니다.",
+      title: "THE ETHER 카페",
+      description: "THE ETHER 카페의 빛, 소리, 머무는 시간을 따라가며 브랜드 스토리를 길게 풀어낸 라이프스타일 필름입니다.",
       duration: "0:53",
-      type: "Lifestyle / Brand Story",
+      type: "Cafe / Brand Story",
       video: "assets/videos/work-6.mp4",
       preview: "assets/videos/preview-6.mp4",
       poster: "assets/videos/poster-6.jpg",
@@ -438,7 +438,8 @@
   };
 
   const updateChrome = () => {
-    const pastHero = window.scrollY > (hero ? hero.offsetHeight * 0.72 : 480);
+    const isDesignPage = body.classList.contains("design-page");
+    const pastHero = isDesignPage || window.scrollY > (hero ? hero.offsetHeight * 0.72 : 480);
     if (header) header.classList.toggle("is-scrolled", pastHero);
     if (floatNav) {
       floatNav.hidden = false;
@@ -559,20 +560,12 @@
     playCenterPreview();
   };
 
-  let galleryHoverTimer = 0;
-  let galleryHoverCooldownUntil = 0;
-  const GALLERY_HOVER_DELAY_MS = 180;
-  const GALLERY_HOVER_COOLDOWN_MS = 650;
-
-  const clearGalleryHoverSlide = () => {
-    window.clearTimeout(galleryHoverTimer);
-    galleryHoverTimer = 0;
-  };
+  let galleryHoverLockUntil = 0;
+  const GALLERY_HOVER_LOCK_MS = 280;
 
   const goToGallery = (index, tabMode) => {
-    clearGalleryHoverSlide();
     galleryIndex = wrapIndex(index);
-    galleryHoverCooldownUntil = performance.now() + GALLERY_HOVER_COOLDOWN_MS;
+    galleryHoverLockUntil = performance.now() + GALLERY_HOVER_LOCK_MS;
     if (tabMode !== undefined) setGalleryTab(tabMode);
     else setGalleryTab(String(galleryIndex));
     applyGalleryState();
@@ -621,17 +614,8 @@
       card.addEventListener("pointerenter", (event) => {
         if (event.pointerType !== "mouse") return;
         if (!card.classList.contains("is-prev") && !card.classList.contains("is-next")) return;
-        clearGalleryHoverSlide();
-        galleryHoverTimer = window.setTimeout(() => {
-          galleryHoverTimer = 0;
-          if (performance.now() < galleryHoverCooldownUntil) return;
-          if (!card.classList.contains("is-prev") && !card.classList.contains("is-next")) return;
-          goToGallery(Number(card.getAttribute("data-index")));
-        }, GALLERY_HOVER_DELAY_MS);
-      });
-
-      card.addEventListener("pointerleave", () => {
-        clearGalleryHoverSlide();
+        if (performance.now() < galleryHoverLockUntil) return;
+        goToGallery(Number(card.getAttribute("data-index")));
       });
     });
 
@@ -982,6 +966,35 @@
   document.querySelectorAll(".design-card").forEach((card) => {
     card.addEventListener("click", () => openLightbox(card));
   });
+
+  const designFilter = document.getElementById("designFilter");
+  if (designFilter) {
+    const designFilterTabs = Array.from(designFilter.querySelectorAll("[data-design-filter]"));
+    const archiveCards = Array.from(document.querySelectorAll(".archive-card"));
+
+    const applyDesignFilter = (filter) => {
+      archiveCards.forEach((card) => {
+        const category = card.getAttribute("data-design-category");
+        const show = filter === "all" || category === filter;
+        card.classList.toggle("is-hidden", !show);
+        card.toggleAttribute("hidden", !show);
+        if (show) card.removeAttribute("aria-hidden");
+        else card.setAttribute("aria-hidden", "true");
+      });
+
+      designFilterTabs.forEach((tab) => {
+        const active = tab.getAttribute("data-design-filter") === filter;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+    };
+
+    designFilterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        applyDesignFilter(tab.getAttribute("data-design-filter") || "all");
+      });
+    });
+  }
 
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightbox) {
