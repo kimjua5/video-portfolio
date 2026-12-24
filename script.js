@@ -566,8 +566,20 @@
     playCenterPreview();
   };
 
+  let galleryHoverTimer = 0;
+  let galleryHoverCooldownUntil = 0;
+  const GALLERY_HOVER_DELAY_MS = 180;
+  const GALLERY_HOVER_COOLDOWN_MS = 650;
+
+  const clearGalleryHoverSlide = () => {
+    window.clearTimeout(galleryHoverTimer);
+    galleryHoverTimer = 0;
+  };
+
   const goToGallery = (index, tabMode) => {
+    clearGalleryHoverSlide();
     galleryIndex = wrapIndex(index);
+    galleryHoverCooldownUntil = performance.now() + GALLERY_HOVER_COOLDOWN_MS;
     if (tabMode !== undefined) setGalleryTab(tabMode);
     else setGalleryTab(String(galleryIndex));
     applyGalleryState();
@@ -614,6 +626,22 @@
         if (card.classList.contains("is-prev") || card.classList.contains("is-next")) {
           goToGallery(index);
         }
+      });
+
+      card.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        if (!card.classList.contains("is-prev") && !card.classList.contains("is-next")) return;
+        clearGalleryHoverSlide();
+        galleryHoverTimer = window.setTimeout(() => {
+          galleryHoverTimer = 0;
+          if (performance.now() < galleryHoverCooldownUntil) return;
+          if (!card.classList.contains("is-prev") && !card.classList.contains("is-next")) return;
+          goToGallery(Number(card.getAttribute("data-index")));
+        }, GALLERY_HOVER_DELAY_MS);
+      });
+
+      card.addEventListener("pointerleave", () => {
+        clearGalleryHoverSlide();
       });
     });
 

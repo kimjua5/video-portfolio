@@ -1346,12 +1346,12 @@ section[id] {
    Krea 스타일 커브드 가로 캐러셀
    -------------------------------------------------------------------------- */
 .gallery {
-  --gallery-center-w: min(56vw, 960px);
+  --gallery-center-w: min(66vw, 920px, calc((100vh - 300px) * 16 / 9));
   --gallery-side-w: min(34vw, 520px);
   --gallery-side-shift: calc(var(--gallery-center-w) / 2 + var(--gallery-side-w) / 2 + 20px);
   background: #fff;
   padding: clamp(84px, 8vw, 104px) 0 clamp(108px, 12vw, 140px);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
 }
 
@@ -1413,11 +1413,12 @@ section[id] {
 
 .gallery-stage {
   position: relative;
-  height: min(72vh, 700px);
+  height: max(min(72vh, 700px), calc(var(--gallery-center-w) * 9 / 16 + 160px));
+  min-height: calc(var(--gallery-center-w) * 9 / 16 + 160px);
   padding: 48px 0 40px;
   perspective: 1100px;
   transform-style: flat;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: visible;
 }
 
@@ -1458,6 +1459,7 @@ section[id] {
   height: 100%;
   object-fit: cover;
   border-radius: 24px;
+  overflow: hidden;
   transform: translateZ(0);
   clip-path: inset(0 round 24px);
   -webkit-clip-path: inset(0 round 24px);
@@ -2302,9 +2304,11 @@ body.has-float-nav {
   }
 
   .gallery-stage {
-    height: min(108vw, 540px);
-    min-height: 400px;
+    height: max(min(108vw, 540px), calc(var(--gallery-center-w) * 9 / 16 + 160px));
+    min-height: max(400px, calc(var(--gallery-center-w) * 9 / 16 + 160px));
     padding: 32px 0 28px;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .gallery-track {
