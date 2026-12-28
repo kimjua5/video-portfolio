@@ -21,7 +21,7 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='7' y='10' width='18' height='12' rx='2' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261224i" />
+  <link rel="stylesheet" href="./styles.css?v=20261228b" />
   <script>
     document.documentElement.classList.add("motion-ready");
     window.setTimeout(function () {
@@ -64,7 +64,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-ghost" href="#about">소개</a>
+        <a class="btn btn-ghost" href="./design.html">디자인 포트폴리오 ↗</a>
         <a class="btn btn-solid" href="#gallery">프로젝트</a>
         <button
           type="button"
@@ -83,7 +83,8 @@
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴" hidden>
       <a href="#gallery">프로젝트</a>
       <a href="#works">영상</a>
-      <a href="#design">디자인</a>
+      <a href="#design">디자인 아카이브</a>
+      <a href="./design.html">디자인 포트폴리오 ↗</a>
       <a href="#philosophy">제작 철학</a>
       <a href="#about">소개</a>
       <a href="#expertise">핵심 역량</a>
@@ -192,6 +193,10 @@
           <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="3">뷰티 디바이스</button>
           <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="4">바디스크럽</button>
           <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-gallery-tab="5">THE ETHER 카페</button>
+        </div>
+        <div class="gallery-preview-controls">
+          <span>선택한 영상은 무음으로 미리보기 · 카드를 누르면 전체 영상</span>
+          <button type="button" id="galleryPreviewToggle" class="gallery-preview-toggle" aria-label="선택 영상 미리보기 재생">미리보기 재생</button>
         </div>
       </div>
 
@@ -350,9 +355,12 @@
       </div>
 
       <div class="container editing-block" id="editing-works">
-        <div class="works-block-head">
-          <p class="mono-label">EDITING &amp; ANIMATION · 8 WORKS</p>
-          <h3 class="works-block-title">편집 · 애니메이션 작업</h3>
+        <div class="works-block-head editing-block-head">
+          <div>
+            <p class="mono-label">ADDITIONAL WORKS · EDITING &amp; ANIMATION</p>
+            <h3 class="works-block-title">편집 · 애니메이션 작업</h3>
+          </div>
+          <p class="editing-intro">브랜드 영상 외에도 모션그래픽, 행사·숏폼 편집, 어린이 콘텐츠 등 다양한 형식의 영상 작업을 경험했습니다. 공개 가능한 일부 작업을 정리했습니다.</p>
         </div>
         <div class="editing-grid" id="editingGrid" data-format="edit">
           <a class="edit-card" href="https://www.youtube.com/watch?v=tPT7h4FDXYQ" target="_blank" rel="noopener noreferrer">
@@ -367,20 +375,6 @@
               </div>
               <h3>Adventure of Beads (구슬의 모험)</h3>
               <p>숭의여자대학교 · 2024</p>
-            </div>
-          </a>
-          <a class="edit-card" href="https://www.youtube.com/watch?v=4JxQurbAZ_Y" target="_blank" rel="noopener noreferrer">
-            <div class="media-slot ratio-16-9">
-              <img src="assets/video-archive/v01.jpg" alt="10th SUM WORSHIP : 2주년 축하 영상_유치부 썸네일" />
-              <span class="yt-badge">YouTube ↗</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>E-02</span>
-                <span>숏폼 영상</span>
-              </div>
-              <h3>10th SUM WORSHIP : 2주년 축하 영상_유치부</h3>
-              <p>숏폼 영상</p>
             </div>
           </a>
           <a class="edit-card" href="https://www.youtube.com/watch?v=2lIsLyWkvfM" target="_blank" rel="noopener noreferrer">
@@ -411,63 +405,35 @@
               <p>어린이 예배 애니메이션</p>
             </div>
           </a>
-          <a class="edit-card" href="https://www.youtube.com/watch?v=f3oBAOePPQ0" target="_blank" rel="noopener noreferrer">
-            <div class="media-slot ratio-16-9">
-              <img src="assets/video-archive/v05.jpg" alt="홀리핏_하나님의 인내를 악용하는 자 썸네일" />
-              <span class="yt-badge">YouTube ↗</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>E-05</span>
-                <span>어린이 예배 애니메이션</span>
-              </div>
-              <h3>홀리핏_하나님의 인내를 악용하는 자(롬2:4)</h3>
-              <p>어린이 예배 애니메이션</p>
-            </div>
-          </a>
-          <a class="edit-card" href="https://www.youtube.com/watch?v=4n6Ru99wHuE" target="_blank" rel="noopener noreferrer">
-            <div class="media-slot ratio-16-9">
-              <img src="assets/video-archive/v06.jpg" alt="홀리핏_행한대로 보응하신다 썸네일" />
-              <span class="yt-badge">YouTube ↗</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>E-06</span>
-                <span>어린이 예배 애니메이션</span>
-              </div>
-              <h3>홀리핏_행한대로 보응하신다(롬2:6)</h3>
-              <p>어린이 예배 애니메이션</p>
-            </div>
-          </a>
-          <a class="edit-card" href="https://www.youtube.com/watch?v=6xUuVaT4FCI" target="_blank" rel="noopener noreferrer">
-            <div class="media-slot ratio-16-9">
-              <img src="assets/video-archive/v07.jpg" alt="사랑 날 구하네 2026 여름수련회 율동 썸네일" />
-              <span class="yt-badge">YouTube ↗</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>E-07</span>
-                <span>어린이찬양 율동</span>
-              </div>
-              <h3>사랑 날 구하네 | 2026 여름수련회(율동)</h3>
-              <p>어린이찬양 율동</p>
-            </div>
-          </a>
-          <a class="edit-card" href="https://www.youtube.com/watch?v=c9EcknKdBdE" target="_blank" rel="noopener noreferrer">
-            <div class="media-slot ratio-16-9">
-              <img src="assets/video-archive/v08.jpg" alt="팡팡 나눠줘요 2026 여름수련회 율동 썸네일" />
-              <span class="yt-badge">YouTube ↗</span>
-            </div>
-            <div class="work-meta">
-              <div class="chip-row">
-                <span>E-08</span>
-                <span>어린이찬양 율동</span>
-              </div>
-              <h3>팡팡 나눠줘요 | 2026 여름수련회(율동)</h3>
-              <p>어린이찬양 율동</p>
-            </div>
-          </a>
         </div>
+        <details class="editing-archive-list">
+          <summary><span>전체 공개 작업 보기 <small>8편</small></span><span class="editing-list-action" aria-hidden="true">＋</span></summary>
+          <div class="editing-list-content">
+            <section class="editing-list-group">
+              <h4>모션그래픽 · 애니메이션</h4>
+              <ul>
+                <li><a href="https://www.youtube.com/watch?v=tPT7h4FDXYQ" target="_blank" rel="noopener noreferrer"><span>E-01</span><strong>Adventure of Beads (구슬의 모험)</strong><span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </section>
+            <section class="editing-list-group">
+              <h4>행사 · 숏폼 편집</h4>
+              <ul>
+                <li><a href="https://www.youtube.com/watch?v=4JxQurbAZ_Y" target="_blank" rel="noopener noreferrer"><span>E-02</span><strong>10th SUM WORSHIP : 2주년 축하 영상_유치부</strong><span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.youtube.com/watch?v=2lIsLyWkvfM" target="_blank" rel="noopener noreferrer"><span>E-03</span><strong>2026 성락여름수련회 성락 썸머 "BOOM"_교역자</strong><span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </section>
+            <section class="editing-list-group">
+              <h4>어린이 교육 · 예배 콘텐츠</h4>
+              <ul>
+                <li><a href="https://www.youtube.com/watch?v=GwErzQlylBg" target="_blank" rel="noopener noreferrer"><span>E-04</span><strong>홀리핏_하나님을 우상과 바꾸는 인간의 본성(롬1:21~24)</strong><span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.youtube.com/watch?v=f3oBAOePPQ0" target="_blank" rel="noopener noreferrer"><span>E-05</span><strong>홀리핏_하나님의 인내를 악용하는 자(롬2:4)</strong><span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.youtube.com/watch?v=4n6Ru99wHuE" target="_blank" rel="noopener noreferrer"><span>E-06</span><strong>홀리핏_행한대로 보응하신다(롬2:6)</strong><span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.youtube.com/watch?v=6xUuVaT4FCI" target="_blank" rel="noopener noreferrer"><span>E-07</span><strong>사랑 날 구하네 | 2026 여름수련회(율동)</strong><span aria-hidden="true">↗</span></a></li>
+                <li><a href="https://www.youtube.com/watch?v=c9EcknKdBdE" target="_blank" rel="noopener noreferrer"><span>E-08</span><strong>팡팡 나눠줘요 | 2026 여름수련회(율동)</strong><span aria-hidden="true">↗</span></a></li>
+              </ul>
+            </section>
+          </div>
+        </details>
       </div>
 
     </section>
@@ -734,6 +700,7 @@
         <p>개인 AI 영상·비주얼 포트폴리오 아카이브</p>
       </div>
       <div class="footer-right">
+        <a href="./design.html">디자인 포트폴리오 ↗</a>
         <a href="mailto:juua0812@gmail.com">juua0812@gmail.com</a>
         <a href="https://instagram.com/juua__k" target="_blank" rel="noopener noreferrer">@juua__k</a>
         <span>© 2026 FRAME ARCHIVE</span>
@@ -749,7 +716,7 @@
     <a href="#gallery">프로젝트</a>
     <a href="#works">영상</a>
     <a href="#shortform-works">숏폼</a>
-    <a href="#design">디자인</a>
+    <a href="./design.html" aria-label="디자인 포트폴리오 전체 페이지">디자인</a>
     <a href="#about">소개</a>
     <a href="#expertise">핵심 역량</a>
   </nav>
@@ -788,6 +755,26 @@
         <h3 class="modal-title" id="modalTitle">프로젝트 제목</h3>
         <p class="modal-desc" id="modalDesc">프로젝트 설명</p>
 
+        <section class="project-plan" aria-labelledby="projectPlanHeading">
+          <div class="project-plan-heading">
+            <div>
+              <span class="mono-label">PROJECT PLAN / 01</span>
+              <h4 id="projectPlanHeading">기획서</h4>
+            </div>
+            <span id="projectPlanStatus" class="project-plan-status"></span>
+          </div>
+          <button type="button" class="project-plan-preview" id="projectPlanOpen" aria-haspopup="dialog" aria-controls="projectPlanViewer">
+            <span class="project-plan-cover" id="projectPlanCover" aria-hidden="true">
+              <span class="project-plan-paper"><span>PLAN</span><i></i><i></i><i></i></span>
+            </span>
+            <span class="project-plan-summary">
+              <strong id="projectPlanTitle">프로젝트 기획서</strong>
+              <span id="projectPlanSummary"></span>
+              <span class="project-plan-action">전체화면으로 보기 <span aria-hidden="true">↗</span></span>
+            </span>
+          </button>
+        </section>
+
         <div class="modal-external" id="modalExternalSlot"></div>
 
         <div class="modal-meta-grid">
@@ -817,6 +804,21 @@
     </div>
   </div>
 
+  <!-- 프로젝트 기획서: 전체 화면 문서 뷰어 -->
+  <dialog class="project-plan-viewer" id="projectPlanViewer" aria-labelledby="projectPlanViewerTitle">
+    <header class="project-plan-viewer-header">
+      <div class="project-plan-viewer-heading">
+        <span class="mono-label" id="projectPlanViewerCode">PROJECT PLAN</span>
+        <h2 id="projectPlanViewerTitle">기획서</h2>
+      </div>
+      <div class="project-plan-viewer-actions">
+        <a id="projectPlanPdfLink" class="project-plan-secondary" target="_blank" rel="noopener noreferrer" hidden>PDF 새 창 ↗</a>
+        <button type="button" id="projectPlanClose" class="project-plan-close">영상으로 돌아가기 <span aria-hidden="true">×</span></button>
+      </div>
+    </header>
+    <div class="project-plan-viewer-body" id="projectPlanViewerBody" tabindex="0" aria-label="기획서 본문"></div>
+  </dialog>
+
   <!-- 디자인 아카이브 멀티페이지 모달 -->
   <div class="lightbox design-modal" id="designLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
     <div class="design-modal-dialog">
@@ -832,6 +834,6 @@
     </div>
   </div>
 
-  <script src="./script.js?v=20261224i"></script>
+  <script src="./script.js?v=20261228b"></script>
 </body>
 </html>

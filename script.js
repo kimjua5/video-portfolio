@@ -150,6 +150,14 @@
     }
   ];
 
+  // 기획서가 준비되면 프로젝트 ID에 맞춰 등록합니다.
+  // 이미지 페이지 또는 PDF 중 하나(혹은 둘 다)를 사용할 수 있습니다.
+  // 예: "work-1": { cover: "assets/plans/work-1/01.jpg",
+  //   pages: ["assets/plans/work-1/01.jpg", "assets/plans/work-1/02.jpg"],
+  //   pdf: "assets/plans/work-1/plan.pdf", summary: "기획 의도 요약" }
+  // 공개용으로 검토한 기획서만 추가하세요. 실제 문서가 없으면 프로젝트 개요를 보여줍니다.
+  const PROJECT_PLANS = {};
+
   const HERO_WORK_ID = "work-4";
 
   const body = document.body;
@@ -173,6 +181,7 @@
   const galleryThumbs = document.getElementById("galleryThumbs");
   const galleryActiveTitle = document.getElementById("galleryActiveTitle");
   const galleryActiveIndex = document.getElementById("galleryActiveIndex");
+  const galleryPreviewToggle = document.getElementById("galleryPreviewToggle");
 
   const modal = document.getElementById("projectModal");
   const modalCloseBtn = document.getElementById("modalCloseBtn");
@@ -188,6 +197,20 @@
   const modalTools = document.getElementById("modalTools");
   const modalNote = document.getElementById("modalNote");
   const modalExternalSlot = document.getElementById("modalExternalSlot");
+
+  const planOpen = document.getElementById("projectPlanOpen");
+  const planCover = document.getElementById("projectPlanCover");
+  const planTitle = document.getElementById("projectPlanTitle");
+  const planSummary = document.getElementById("projectPlanSummary");
+  const planStatus = document.getElementById("projectPlanStatus");
+  const planViewer = document.getElementById("projectPlanViewer");
+  const planViewerTitle = document.getElementById("projectPlanViewerTitle");
+  const planViewerCode = document.getElementById("projectPlanViewerCode");
+  const planViewerBody = document.getElementById("projectPlanViewerBody");
+  const planPdfLink = document.getElementById("projectPlanPdfLink");
+  const planClose = document.getElementById("projectPlanClose");
+  let activePlanWork = null;
+  let planCoverDefault = planCover ? planCover.innerHTML : "";
 
   let lastFocusedEl = null;
   let previewObserver = null;
@@ -310,6 +333,117 @@
     modalExternalSlot.innerHTML = "";
   };
 
+  const getPlan = (work) => PROJECT_PLANS[work.id] || {};
+  const getPlanPages = (plan) => Array.isArray(plan.pages) ? plan.pages.filter(Boolean) : [];
+  const renderPlanPreview = (work) => {
+    if (!planOpen) return;
+    activePlanWork = work;
+    const plan = getPlan(work);
+    const pages = getPlanPages(plan);
+    const hasDocument = pages.length > 0 || Boolean(plan.pdf);
+    planTitle.textContent = work.title + " · " + (hasDocument ? "기획서" : "프로젝트 개요");
+    planSummary.textContent = plan.summary || work.description;
+    planStatus.textContent = pages.length ? pages.length + " PAGES" : plan.pdf ? "PDF" : "개요 · 기획서 연결 예정";
+    planCover.innerHTML = planCoverDefault;
+    const coverSrc = plan.cover || pages[0];
+    if (coverSrc) {
+      const image = document.createElement("img");
+      image.src = coverSrc;
+      image.alt = "";
+      image.addEventListener("error", () => {
+        if (image.parentNode === planCover) planCover.innerHTML = planCoverDefault;
+      }, { once: true });
+      planCover.replaceChildren(image);
+    }
+  };
+
+  const appendPlanText = (parent, tag, className, text) => {
+    const item = document.createElement(tag);
+    if (className) item.className = className;
+    item.textContent = text;
+    parent.appendChild(item);
+    return item;
+  };
+
+  const openPlanViewer = () => {
+    if (!activePlanWork || !planViewer || planViewer.open) return;
+    const work = activePlanWork;
+    const plan = getPlan(work);
+    const pages = getPlanPages(plan);
+    planViewerTitle.textContent = work.title + " · " + (pages.length || plan.pdf ? "기획서" : "프로젝트 개요");
+    planViewerCode.textContent = work.code + " / PROJECT PLAN" + (pages.length ? " · " + pages.length + " PAGES" : "");
+    planViewerBody.replaceChildren();
+    planPdfLink.hidden = !plan.pdf;
+    if (plan.pdf) planPdfLink.href = plan.pdf;
+    else planPdfLink.removeAttribute("href");
+
+    const intro = document.createElement("section");
+    intro.className = "project-plan-intro";
+    appendPlanText(intro, "span", "mono-label", work.type + " / " + work.duration);
+    appendPlanText(intro, "h3", "", work.title);
+    appendPlanText(intro, "p", "", plan.summary || work.description);
+    planViewerBody.appendChild(intro);
+
+    if (pages.length) {
+      const documentPages = document.createElement("div");
+      documentPages.className = "project-plan-pages";
+      pages.forEach((src, index) => {
+        const figure = document.createElement("figure");
+        const image = document.createElement("img");
+        image.src = src;
+        image.alt = work.title + " 기획서 " + (index + 1) + "페이지";
+        image.loading = index < 2 ? "eager" : "lazy";
+        image.addEventListener("error", () => {
+          image.hidden = true;
+          appendPlanText(figure, "p", "project-plan-page-error", "이 페이지를 불러오지 못했습니다.");
+        }, { once: true });
+        figure.appendChild(image);
+        appendPlanText(figure, "figcaption", "mono-label", String(index + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0"));
+        documentPages.appendChild(figure);
+      });
+      planViewerBody.appendChild(documentPages);
+    } else if (plan.pdf) {
+      const pdf = document.createElement("iframe");
+      pdf.className = "project-plan-pdf";
+      pdf.title = work.title + " 기획서 PDF";
+      pdf.src = plan.pdf;
+      planViewerBody.appendChild(pdf);
+      appendPlanText(planViewerBody, "p", "project-plan-hint", "PDF가 표시되지 않으면 상단의 ‘PDF 새 창’을 선택하세요.");
+    } else {
+      const overview = document.createElement("div");
+      overview.className = "project-plan-overview";
+      const image = document.createElement("img");
+      image.src = work.poster;
+      image.alt = work.title + " 영상 대표 이미지";
+      overview.appendChild(image);
+      appendPlanText(overview, "span", "mono-label", "VIDEO STILL / 프로젝트 대표 이미지");
+      appendPlanText(overview, "p", "project-plan-hint", "현재는 프로젝트 개요만 제공됩니다. 상세 기획서는 추후 연결됩니다.");
+      planViewerBody.appendChild(overview);
+    }
+    // 기획서를 읽을 때 영상 소리가 겹치지 않도록 정지 위치를 유지한 채 일시정지합니다.
+    modalVideo.pause();
+    planViewer.showModal();
+    planViewerBody.scrollTop = 0;
+    planClose.focus();
+  };
+
+  const closePlanViewer = () => {
+    if (planViewer && planViewer.open) planViewer.close();
+  };
+
+  if (planOpen) planOpen.addEventListener("click", openPlanViewer);
+  if (planClose) planClose.addEventListener("click", closePlanViewer);
+  if (planViewer) {
+    planViewer.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closePlanViewer();
+    });
+    planViewer.addEventListener("close", () => {
+      planViewerBody.replaceChildren();
+      if (modal && !modal.hidden && planOpen) planOpen.focus({ preventScroll: true });
+    });
+  }
+
   const stopModalVideo = () => {
     if (!modalVideo) return;
     modalVideo.pause();
@@ -356,6 +490,8 @@
     modalVideo.autoplay = true;
 
     renderExternalSlot(work);
+    renderPlanPreview(work);
+    modal.querySelector(".modal-dialog").scrollTop = 0;
     pausePreviewVideos();
     if (heroVideo) heroVideo.pause();
 
@@ -377,6 +513,8 @@
 
   const closeModal = () => {
     if (!modal || modal.hidden) return;
+    closePlanViewer();
+    activePlanWork = null;
     stopModalVideo();
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
@@ -453,6 +591,8 @@
   let galleryIndex = 0;
   let galleryTabMode = "all";
   let galleryInView = false;
+  let galleryPreviewPaused = reduceMotion;
+  let galleryPreviewGeneration = 0;
   let resumeGalleryPreview = () => {};
 
   const wrapIndex = (index) => (index + WORKS.length) % WORKS.length;
@@ -465,7 +605,9 @@
         class="gallery-card"
         data-index="${index}"
         data-project-id="${work.id}"
-        aria-label="${work.title} 영상 재생, ${work.duration}"
+        role="button"
+        tabindex="-1"
+        aria-label="${work.title} 전체 영상 재생, ${work.duration}"
       >
         <img src="${work.poster}" alt="${work.title}" />
         <video
@@ -476,6 +618,7 @@
           loop
           playsinline
           preload="metadata"
+          aria-hidden="true"
         ></video>
         <div class="gallery-card-tint" aria-hidden="true"></div>
         <div class="gallery-card-pills">
@@ -507,24 +650,69 @@
     });
   };
 
+  const syncGalleryPreviewToggle = (isPlaying) => {
+    if (!galleryPreviewToggle) return;
+    const label = isPlaying ? "미리보기 일시정지" : "미리보기 재생";
+    galleryPreviewToggle.textContent = label;
+    galleryPreviewToggle.setAttribute("aria-label", `선택 영상 ${label}`);
+  };
+
   const pauseGalleryVideos = () => {
+    galleryPreviewGeneration += 1;
     document.querySelectorAll(".gallery-preview").forEach((video) => {
       video.pause();
       video.classList.remove("is-ready");
     });
+    syncGalleryPreviewToggle(false);
+  };
+
+  const galleryVisibleNow = () => {
+    const target = galleryTrack || galleryStage || gallery;
+    if (!target || document.hidden) return false;
+    const rect = target.getBoundingClientRect();
+    return rect.bottom > 0 && rect.top < window.innerHeight && rect.height > 0;
   };
 
   const playCenterPreview = () => {
-    pauseGalleryVideos();
-    if (!galleryInView || (modal && !modal.hidden)) return;
-    const card = galleryTrack ? galleryTrack.querySelector(`.gallery-card[data-index="${galleryIndex}"]`) : null;
-    const video = card ? card.querySelector(".gallery-preview") : null;
+    galleryInView = galleryVisibleNow();
+    if (galleryPreviewPaused || !galleryInView || (modal && !modal.hidden)) {
+      pauseGalleryVideos();
+      return;
+    }
+    const card = galleryTrack?.querySelector(`.gallery-card[data-index="${galleryIndex}"]`);
+    const video = card?.querySelector(".gallery-preview");
     if (!video) return;
-    const markReady = () => video.classList.add("is-ready");
+    const generation = ++galleryPreviewGeneration;
+    document.querySelectorAll(".gallery-preview").forEach((other) => {
+      if (other === video) return;
+      other.pause();
+      other.classList.remove("is-ready");
+      if (other.readyState > 0) other.currentTime = 0;
+    });
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    const stillSelected = () => generation === galleryPreviewGeneration &&
+      card.classList.contains("is-center") && galleryVisibleNow() &&
+      !galleryPreviewPaused && (!modal || modal.hidden);
+    const markReady = () => {
+      if (!stillSelected()) return;
+      video.classList.add("is-ready");
+      syncGalleryPreviewToggle(true);
+    };
     video.addEventListener("playing", markReady, { once: true });
+    if (!video.paused && video.readyState >= 2) {
+      markReady();
+      return;
+    }
     const playPromise = video.play();
     if (playPromise && typeof playPromise.then === "function") {
-      playPromise.then(markReady).catch(() => {});
+      playPromise.then(markReady).catch(() => {
+        if (!stillSelected()) return;
+        video.classList.remove("is-ready");
+        syncGalleryPreviewToggle(false);
+      });
     }
   };
 
@@ -542,7 +730,9 @@
       card.classList.toggle("is-center", index === galleryIndex);
       card.classList.toggle("is-prev", index === prev);
       card.classList.toggle("is-next", index === next);
-      card.setAttribute("aria-hidden", index === galleryIndex || index === prev || index === next ? "false" : "true");
+      const visible = index === galleryIndex || index === prev || index === next;
+      card.setAttribute("aria-hidden", visible ? "false" : "true");
+      card.tabIndex = visible ? 0 : -1;
     });
 
     if (galleryThumbs) {
@@ -575,6 +765,19 @@
     if (!gallery || !galleryTrack) return;
 
     applyGalleryState();
+
+    if (galleryPreviewToggle) {
+      galleryPreviewToggle.addEventListener("click", () => {
+        const video = galleryTrack.querySelector(".gallery-card.is-center .gallery-preview");
+        if (video && !video.paused) {
+          galleryPreviewPaused = true;
+          pauseGalleryVideos();
+        } else {
+          galleryPreviewPaused = false;
+          playCenterPreview();
+        }
+      });
+    }
 
     if (galleryTabs) {
       galleryTabs.querySelectorAll(".gallery-tab").forEach((tab) => {
@@ -609,6 +812,12 @@
         if (card.classList.contains("is-prev") || card.classList.contains("is-next")) {
           goToGallery(index);
         }
+      });
+
+      card.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        card.click();
       });
 
       card.addEventListener("pointerenter", (event) => {
@@ -653,21 +862,20 @@
     });
 
     if ("IntersectionObserver" in window) {
-      const galleryObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            galleryInView = entry.isIntersecting;
-            if (galleryInView) playCenterPreview();
-            else pauseGalleryVideos();
-          });
-        },
-        { threshold: 0.28 }
-      );
-      galleryObserver.observe(gallery);
+      const galleryObserver = new IntersectionObserver(() => {
+        galleryInView = galleryVisibleNow();
+        if (galleryInView) playCenterPreview();
+        else pauseGalleryVideos();
+      }, { threshold: 0 });
+      galleryObserver.observe(galleryTrack || galleryStage || gallery);
     } else {
-      galleryInView = true;
+      window.addEventListener("scroll", playCenterPreview, { passive: true });
       playCenterPreview();
     }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseGalleryVideos();
+      else playCenterPreview();
+    });
   };
 
   renderWorks();
@@ -1005,6 +1213,11 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      if (planViewer && planViewer.open) {
+        event.preventDefault();
+        closePlanViewer();
+        return;
+      }
       closeLightbox();
       closeModal();
       setMenuOpen(false);
@@ -1021,7 +1234,8 @@
     navLinks.forEach((link) => {
       const href = link.getAttribute("href");
       const isShortAlias = id === "shortform-works" && href === "#works" && link.closest(".site-nav");
-      link.classList.toggle("is-active", href === targetId || isShortAlias);
+      const isDesignAlias = id === "design" && href === "./design.html" && link.closest(".float-nav");
+      link.classList.toggle("is-active", href === targetId || isShortAlias || isDesignAlias);
     });
     syncFloatNavPill();
   };

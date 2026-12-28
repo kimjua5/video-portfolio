@@ -784,7 +784,7 @@ section[id] {
 
 .editing-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -2674,3 +2674,251 @@ body.has-float-nav {
     padding-bottom: 36px;
   }
 }
+
+
+/* Secondary viewing archive: three featured examples and a compact complete list. */
+.editing-block-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.editing-intro {
+  max-width: 460px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.editing-archive-list {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.editing-archive-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 2px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.editing-archive-list summary::-webkit-details-marker { display: none; }
+.editing-archive-list summary small {
+  margin-left: 8px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.editing-list-action { font-size: 1.25rem; transition: transform 0.2s ease; }
+.editing-archive-list[open] .editing-list-action { transform: rotate(45deg); }
+.editing-list-content { padding: 0 2px 16px; }
+.editing-list-group { padding: 12px 0 16px; }
+.editing-list-group h4 {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.editing-list-group ul { list-style: none; margin: 0; padding: 0; }
+.editing-list-group li a {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+.editing-list-group li a:hover strong,
+.editing-list-group li a:focus-visible strong { text-decoration: underline; }
+.editing-list-group li a > span { color: var(--ink-soft); font-family: var(--font-mono); font-size: 0.75rem; }
+.editing-list-group li a strong { font-size: 0.88rem; font-weight: 500; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .editing-block-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .editing-list-group li a { gap: 8px; }
+}
+.gallery-preview-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding-top: 10px;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+}
+.gallery-preview-toggle {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: #111;
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.gallery-preview-toggle:hover, .gallery-preview-toggle:focus-visible { border-color: #111; }
+
+/* Project plan: compact preview and independent full-viewport reader. */
+.modal-header { z-index: 2; }
+.project-plan {
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: clamp(14px, 3vw, 22px);
+  background: var(--bg-soft);
+}
+.project-plan-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.project-plan-heading h4 {
+  margin: 3px 0 0;
+  font-size: 1.14rem;
+  letter-spacing: -.035em;
+}
+.project-plan-status {
+  flex: 0 1 auto;
+  color: var(--ink-soft);
+  font-size: .72rem;
+  text-align: right;
+}
+.project-plan-preview {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  align-items: center;
+  text-align: left;
+  gap: clamp(12px, 3vw, 24px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+}
+.project-plan-preview:hover { border-color: #999; }
+.project-plan-preview:focus-visible, .project-plan-close:focus-visible,
+.project-plan-secondary:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.project-plan-cover {
+  height: 90px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #e9e9e9;
+}
+.project-plan-cover img { width: 100%; height: 100%; object-fit: contain; }
+.project-plan-paper {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  width: 56px;
+  height: 72px;
+  padding: 11px 9px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid #d5d5d5;
+  box-shadow: 2px 3px 0 #ccc;
+}
+.project-plan-paper span { font: 700 .6rem var(--font-mono); margin-bottom: 2px; }
+.project-plan-paper i { display: block; height: 1px; background: #aaa; }
+.project-plan-paper i:last-child { width: 62%; }
+.project-plan-summary { display: grid; gap: 4px; min-width: 0; }
+.project-plan-summary strong { font-size: .95rem; }
+.project-plan-summary > span:not(.project-plan-action) {
+  color: var(--ink-soft);
+  font-size: .82rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.project-plan-action { margin-top: 4px; font-size: .82rem; font-weight: 700; }
+.project-plan-action span { padding-left: 4px; }
+.project-plan-viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.project-plan-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.project-plan-viewer::backdrop { background: #111; }
+.project-plan-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px clamp(16px, 4vw, 48px);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.project-plan-viewer-heading { min-width: 0; }
+.project-plan-viewer-heading h2 {
+  margin: 3px 0 0;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+.project-plan-viewer-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.project-plan-close, .project-plan-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.project-plan-close { background: var(--ink); color: var(--white); }
+.project-plan-secondary { background: var(--white); }
+.project-plan-secondary[hidden] { display: none; }
+.project-plan-viewer-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 5vw, 52px) clamp(16px, 4vw, 48px);
+}
+.project-plan-intro, .project-plan-pages, .project-plan-overview,
+.project-plan-pdf, .project-plan-hint {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+}
+.project-plan-intro { margin-bottom: 28px; }
+.project-plan-intro h3 { font-size: clamp(1.5rem, 3.8vw, 2.6rem); margin: 8px 0; letter-spacing: -.045em; }
+.project-plan-intro p { margin: 0; color: var(--ink-soft); }
+.project-plan-pages { display: grid; gap: 24px; }
+.project-plan-pages figure { margin: 0; }
+.project-plan-pages img { width: 100%; height: auto; background: white; box-shadow: var(--shadow-soft); }
+.project-plan-pages figcaption { text-align: right; margin-top: 8px; }
+.project-plan-overview img { width: 100%; max-height: 62vh; object-fit: contain; background: #111; }
+.project-plan-overview > span { display: block; margin-top: 12px; }
+.project-plan-hint, .project-plan-page-error { color: var(--ink-soft); font-size: .85rem; }
+.project-plan-pdf { display: block; height: 72vh; border: 1px solid var(--line); background: white; }
+@media (max-width: 600px) {
+  .project-plan-preview { grid-template-columns: 76px minmax(0, 1fr); }
+  .project-plan-cover { height: 76px; }
+  .project-plan-viewer-header { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .project-plan-viewer-actions { width: 100%; justify-content: flex-end; }
+  .project-plan-intro { margin-bottom: 20px; }
+}
+.project-plan-pages img[hidden] { display: none; }
