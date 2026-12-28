@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "my-calendar-d2db7"
+  },
+  "targets": {
+    "my-calendar-d2db7": {
+      "hosting": {
+        "portfolio-video": [
+          "kimjua-video-portfolio"
+        ]
+      }
+    }
+  }
+}

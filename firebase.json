@@ -1,0 +1,12 @@
+{
+  "hosting": [
+    {
+      "target": "portfolio-video",
+      "public": "hosting-public",
+      "ignore": [
+        "**/.*",
+        "**/node_modules/**"
+      ]
+    }
+  ]
+}
